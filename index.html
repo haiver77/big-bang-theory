@@ -521,8 +521,11 @@ async function loadManifest() {
     }
     throw new Error(`The local episode catalogue could not be loaded. Run "npm run build" and open index.html from the generated dist folder. ${failures.join(' ')}`);
   }
-  const response = await fetch(new URL('content/manifest.json', document.baseURI), { cache: 'no-store' });
-  if (!response.ok) throw new Error('The episode catalogue could not be loaded.');
+  const manifestUrl = new URL('content/manifest.json', document.baseURI);
+  const response = await fetch(manifestUrl, { cache: 'no-store' });
+  if (!response.ok) {
+    throw new Error(`The episode catalogue could not be loaded (${response.status}): ${manifestUrl.pathname}`);
+  }
   return response.json();
 }
 
