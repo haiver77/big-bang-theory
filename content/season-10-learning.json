@@ -8,6 +8,17 @@
       "vocabulary": [
         {
           "id": "s10e01-v01",
+          "sourceBlockId": "s10e01-b00032",
+          "expression": "throw in the towel",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Admit defeat and stop trying.",
+          "equivalentEs": "tirar la toalla",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s10e01-v02",
           "sourceBlockId": "s10e01-b00241",
           "expression": "for a change",
           "categories": [
@@ -18,80 +29,70 @@
           "reviewStatus": "reviewed"
         },
         {
-          "id": "s10e01-v02",
-          "sourceBlockId": "s10e01-b00146",
-          "expression": "not at all",
-          "categories": [
-            "idiom"
-          ],
-          "definitionEn": "A strong way to say no or that something did not happen.",
-          "equivalentEs": "en absoluto",
-          "reviewStatus": "reviewed"
-        },
-        {
           "id": "s10e01-v03",
-          "sourceBlockId": "s10e01-b00076",
-          "expression": "after all",
+          "sourceBlockId": "s10e01-b00019",
+          "expression": "pick up",
           "categories": [
-            "idiom"
+            "phrasal verb"
           ],
-          "definitionEn": "Used to add a reason or remind someone of a fact.",
-          "equivalentEs": "después de todo",
+          "definitionEn": "Collect someone or something, or learn something informally.",
+          "equivalentEs": "aprender o captar",
+          "explanationEs": "En este contexto significa adquirir algo de manera informal.",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e01-v04",
-          "sourceBlockId": "s10e01-b00138",
-          "expression": "each other",
+          "sourceBlockId": "s10e01-b00021",
+          "expression": "bring up",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "Used when two or more people do the same thing mutually.",
-          "equivalentEs": "el uno al otro",
+          "definitionEn": "Start talking about a subject.",
+          "equivalentEs": "mencionar",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e01-v05",
-          "sourceBlockId": "s10e01-b00092",
-          "expression": "make sure",
+          "sourceBlockId": "s10e01-b00173",
+          "expression": "turned out",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "Check or do something so that an outcome is certain.",
-          "equivalentEs": "asegurarse",
+          "definitionEn": "Developed or was discovered in a particular way.",
+          "equivalentEs": "resultó",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e01-v06",
-          "sourceBlockId": "s10e01-b00241",
-          "expression": "At least",
+          "sourceBlockId": "s10e01-b00174",
+          "expression": "put up with",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "No less than a stated amount; used to add a qualification.",
-          "equivalentEs": "al menos",
+          "definitionEn": "Tolerate something unpleasant.",
+          "equivalentEs": "soportar",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e01-v07",
-          "sourceBlockId": "s10e01-b00238",
-          "expression": "as well",
+          "sourceBlockId": "s10e01-b00207",
+          "expression": "show off",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "In addition to something else.",
-          "equivalentEs": "también",
+          "definitionEn": "Try to impress others by displaying abilities or possessions.",
+          "equivalentEs": "presumir",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e01-v08",
-          "sourceBlockId": "s10e01-b00016",
-          "expression": "have to",
+          "sourceBlockId": "s10e01-b00244",
+          "expression": "figure out",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "Be required or obliged to do something.",
-          "equivalentEs": "tener que",
+          "definitionEn": "Understand or solve something through thought.",
+          "equivalentEs": "descifrar",
           "reviewStatus": "reviewed"
         }
       ],
@@ -106,7 +107,7 @@
           "sourceBlockId": "s10e02-b00008",
           "expression": "quantum",
           "categories": [
-            "non-obvious word"
+            "advanced vocabulary"
           ],
           "definitionEn": "A discrete amount in physics, especially energy.",
           "equivalentEs": "cuanto",
@@ -114,79 +115,46 @@
         },
         {
           "id": "s10e02-v02",
-          "sourceBlockId": "s10e02-b00199",
-          "expression": "on purpose",
+          "sourceBlockId": "s10e02-b00042",
+          "expression": "find out",
           "categories": [
-            "idiom"
+            "phrasal verb"
           ],
-          "definitionEn": "Intentionally rather than by accident.",
-          "equivalentEs": "a propósito",
+          "definitionEn": "Discover information that was not known.",
+          "equivalentEs": "averiguar",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e02-v03",
-          "sourceBlockId": "s10e02-b00194",
-          "expression": "Never mind",
+          "sourceBlockId": "s10e02-b00064",
+          "expression": "keep up",
           "categories": [
-            "idiom"
+            "phrasal verb"
           ],
-          "definitionEn": "Used to say something is not important or should be forgotten.",
-          "equivalentEs": "no importa",
+          "definitionEn": "Continue at the same speed or level.",
+          "equivalentEs": "mantener el ritmo",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e02-v04",
-          "sourceBlockId": "s10e02-b00023",
-          "expression": "Not at all",
+          "sourceBlockId": "s10e02-b00084",
+          "expression": "came up with",
           "categories": [
-            "idiom"
+            "phrasal verb"
           ],
-          "definitionEn": "A strong way to say no or that something did not happen.",
-          "equivalentEs": "en absoluto",
+          "definitionEn": "Thought of or produced an idea or plan.",
+          "equivalentEs": "se le ocurrió",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e02-v05",
-          "sourceBlockId": "s10e02-b00083",
-          "expression": "no matter",
+          "sourceBlockId": "s10e02-b00111",
+          "expression": "figure out",
           "categories": [
-            "idiom"
+            "phrasal verb"
           ],
-          "definitionEn": "Used to say that something does not change a result.",
-          "equivalentEs": "no importa",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e02-v06",
-          "sourceBlockId": "s10e02-b00236",
-          "expression": "so far",
-          "categories": [
-            "idiom"
-          ],
-          "definitionEn": "Up to the present time.",
-          "equivalentEs": "hasta ahora",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e02-v07",
-          "sourceBlockId": "s10e02-b00073",
-          "expression": "right now",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "At this exact time or without delay.",
-          "equivalentEs": "ahora mismo",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e02-v08",
-          "sourceBlockId": "s10e02-b00193",
-          "expression": "At least",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "No less than a stated amount; used to add a qualification.",
-          "equivalentEs": "al menos",
+          "definitionEn": "Understand or solve something through thought.",
+          "equivalentEs": "descifrar",
           "reviewStatus": "reviewed"
         }
       ],
@@ -198,83 +166,50 @@
       "vocabulary": [
         {
           "id": "s10e03-v01",
-          "sourceBlockId": "s10e03-b00107",
-          "expression": "each other",
+          "sourceBlockId": "s10e03-b00003",
+          "expression": "thermo-acoustic",
           "categories": [
-            "collocation"
+            "advanced vocabulary"
           ],
-          "definitionEn": "Used when two or more people do the same thing mutually.",
-          "equivalentEs": "el uno al otro",
+          "definitionEn": "Related to interactions between heat and sound.",
+          "equivalentEs": "termoacústico",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e03-v02",
-          "sourceBlockId": "s10e03-b00140",
-          "expression": "of course",
+          "sourceBlockId": "s10e03-b00004",
+          "expression": "cerebral spinal fluid",
           "categories": [
-            "collocation"
+            "advanced vocabulary"
           ],
-          "definitionEn": "Used to agree or state something expected.",
-          "equivalentEs": "por supuesto",
+          "definitionEn": "The clear fluid surrounding the brain and spinal cord.",
+          "equivalentEs": "líquido cefalorraquídeo",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e03-v03",
-          "sourceBlockId": "s10e03-b00096",
-          "expression": "right now",
+          "sourceBlockId": "s10e03-b00102",
+          "expression": "faeces",
           "categories": [
-            "collocation"
+            "advanced vocabulary"
           ],
-          "definitionEn": "At this exact time or without delay.",
-          "equivalentEs": "ahora mismo",
+          "definitionEn": "Solid waste discharged from the bowels.",
+          "equivalentEs": "heces",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e03-v04",
-          "sourceBlockId": "s10e03-b00042",
-          "expression": "have to",
+          "sourceBlockId": "s10e03-b00249",
+          "expression": "deployability",
           "categories": [
-            "collocation"
+            "advanced vocabulary"
           ],
-          "definitionEn": "Be required or obliged to do something.",
-          "equivalentEs": "tener que",
+          "definitionEn": "The ability to be put into use or deployed.",
+          "equivalentEs": "capacidad de despliegue",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e03-v05",
-          "sourceBlockId": "s10e03-b00219",
-          "expression": "In fact",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "Used to emphasize or add accurate information.",
-          "equivalentEs": "de hecho",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e03-v06",
-          "sourceBlockId": "s10e03-b00035",
-          "expression": "get together",
-          "categories": [
-            "phrasal verb"
-          ],
-          "definitionEn": "Meet socially or form a group.",
-          "equivalentEs": "reunirse",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e03-v07",
-          "sourceBlockId": "s10e03-b00207",
-          "expression": "figure out",
-          "categories": [
-            "phrasal verb"
-          ],
-          "definitionEn": "Understand or solve something through thought.",
-          "equivalentEs": "descifrar",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e03-v08",
           "sourceBlockId": "s10e03-b00087",
           "expression": "get rid of",
           "categories": [
@@ -282,6 +217,17 @@
           ],
           "definitionEn": "Remove or discard something unwanted.",
           "equivalentEs": "deshacerse de",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s10e03-v06",
+          "sourceBlockId": "s10e03-b00207",
+          "expression": "figure out",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Understand or solve something through thought.",
+          "equivalentEs": "descifrar",
           "reviewStatus": "reviewed"
         }
       ],
@@ -293,17 +239,6 @@
       "vocabulary": [
         {
           "id": "s10e04-v01",
-          "sourceBlockId": "s10e04-b00240",
-          "expression": "variable",
-          "categories": [
-            "non-obvious word"
-          ],
-          "definitionEn": "A quantity or factor that can change.",
-          "equivalentEs": "variable",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e04-v02",
           "sourceBlockId": "s10e04-b00244",
           "expression": "make fun of",
           "categories": [
@@ -314,69 +249,48 @@
           "reviewStatus": "reviewed"
         },
         {
-          "id": "s10e04-v03",
-          "sourceBlockId": "s10e04-b00014",
-          "expression": "not at all",
+          "id": "s10e04-v02",
+          "sourceBlockId": "s10e04-b00009",
+          "expression": "pick up",
           "categories": [
-            "idiom"
+            "phrasal verb"
           ],
-          "definitionEn": "A strong way to say no or that something did not happen.",
-          "equivalentEs": "en absoluto",
+          "definitionEn": "Collect someone or something, or learn something informally.",
+          "equivalentEs": "aprender o captar",
+          "explanationEs": "En este contexto significa adquirir algo de manera informal.",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s10e04-v03",
+          "sourceBlockId": "s10e04-b00028",
+          "expression": "put out",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Cause inconvenience or trouble.",
+          "equivalentEs": "molestar",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e04-v04",
-          "sourceBlockId": "s10e04-b00046",
-          "expression": "No matter",
+          "sourceBlockId": "s10e04-b00066",
+          "expression": "find out",
           "categories": [
-            "idiom"
+            "phrasal verb"
           ],
-          "definitionEn": "Used to say that something does not change a result.",
-          "equivalentEs": "no importa",
+          "definitionEn": "Discover information that was not known.",
+          "equivalentEs": "averiguar",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e04-v05",
-          "sourceBlockId": "s10e04-b00096",
-          "expression": "each other",
+          "sourceBlockId": "s10e04-b00179",
+          "expression": "come up with",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "Used when two or more people do the same thing mutually.",
-          "equivalentEs": "el uno al otro",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e04-v06",
-          "sourceBlockId": "s10e04-b00085",
-          "expression": "would like",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "A polite way to say what someone wants.",
-          "equivalentEs": "quisiera",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e04-v07",
-          "sourceBlockId": "s10e04-b00012",
-          "expression": "Of course",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "Used to agree or state something expected.",
-          "equivalentEs": "por supuesto",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e04-v08",
-          "sourceBlockId": "s10e04-b00066",
-          "expression": "right now",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "At this exact time or without delay.",
-          "equivalentEs": "ahora mismo",
+          "definitionEn": "Think of or produce an idea or plan.",
+          "equivalentEs": "ocurrírsele",
           "reviewStatus": "reviewed"
         }
       ],
@@ -388,90 +302,58 @@
       "vocabulary": [
         {
           "id": "s10e05-v01",
-          "sourceBlockId": "s10e05-b00167",
-          "expression": "No matter",
+          "sourceBlockId": "s10e05-b00039",
+          "expression": "perpetuate",
           "categories": [
-            "idiom"
+            "advanced vocabulary"
           ],
-          "definitionEn": "Used to say that something does not change a result.",
-          "equivalentEs": "no importa",
+          "definitionEn": "Cause something to continue indefinitely.",
+          "equivalentEs": "perpetuar",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e05-v02",
-          "sourceBlockId": "s10e05-b00235",
-          "expression": "would like",
+          "sourceBlockId": "s10e05-b00105",
+          "expression": "high-maintenance",
           "categories": [
-            "collocation"
+            "advanced vocabulary"
           ],
-          "definitionEn": "A polite way to say what someone wants.",
-          "equivalentEs": "quisiera",
+          "definitionEn": "Requiring a great deal of attention, effort, or expense.",
+          "equivalentEs": "exigente",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e05-v03",
-          "sourceBlockId": "s10e05-b00177",
-          "expression": "Of course",
+          "sourceBlockId": "s10e05-b00134",
+          "expression": "subservient",
           "categories": [
-            "collocation"
+            "advanced vocabulary"
           ],
-          "definitionEn": "Used to agree or state something expected.",
-          "equivalentEs": "por supuesto",
+          "definitionEn": "Too willing to obey or serve someone else.",
+          "equivalentEs": "sumiso",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e05-v04",
-          "sourceBlockId": "s10e05-b00051",
-          "expression": "right now",
+          "sourceBlockId": "s10e05-b00164",
+          "expression": "give in",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "At this exact time or without delay.",
-          "equivalentEs": "ahora mismo",
+          "definitionEn": "Stop resisting or surrender.",
+          "equivalentEs": "ceder",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e05-v05",
-          "sourceBlockId": "s10e05-b00209",
-          "expression": "as well",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "In addition to something else.",
-          "equivalentEs": "también",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e05-v06",
-          "sourceBlockId": "s10e05-b00016",
-          "expression": "have to",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "Be required or obliged to do something.",
-          "equivalentEs": "tener que",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e05-v07",
-          "sourceBlockId": "s10e05-b00081",
-          "expression": "In fact",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "Used to emphasize or add accurate information.",
-          "equivalentEs": "de hecho",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e05-v08",
-          "sourceBlockId": "s10e05-b00048",
-          "expression": "came back",
+          "sourceBlockId": "s10e05-b00206",
+          "expression": "pick up",
           "categories": [
             "phrasal verb"
           ],
-          "definitionEn": "Returned to a place or situation.",
-          "equivalentEs": "volvió",
+          "definitionEn": "Collect someone or something, or learn something informally.",
+          "equivalentEs": "aprender o captar",
+          "explanationEs": "En este contexto significa adquirir algo de manera informal.",
           "reviewStatus": "reviewed"
         }
       ],
@@ -483,90 +365,58 @@
       "vocabulary": [
         {
           "id": "s10e06-v01",
-          "sourceBlockId": "s10e06-b00204",
-          "expression": "by the way",
+          "sourceBlockId": "s10e06-b00032",
+          "expression": "baby-proofed",
           "categories": [
-            "idiom"
+            "advanced vocabulary"
           ],
-          "definitionEn": "A phrase used to introduce a related or additional point.",
-          "equivalentEs": "por cierto",
+          "definitionEn": "Made safer for an infant or young child.",
+          "equivalentEs": "adaptado para bebés",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e06-v02",
-          "sourceBlockId": "s10e06-b00013",
-          "expression": "in trouble",
+          "sourceBlockId": "s10e06-b00053",
+          "expression": "atrocious",
           "categories": [
-            "collocation"
+            "advanced vocabulary"
           ],
-          "definitionEn": "In a difficult situation or likely to be punished.",
-          "equivalentEs": "en problemas",
+          "definitionEn": "Extremely bad, unpleasant, or cruel.",
+          "equivalentEs": "atroz",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e06-v03",
-          "sourceBlockId": "s10e06-b00213",
-          "expression": "too much",
+          "sourceBlockId": "s10e06-b00061",
+          "expression": "unsurprising",
           "categories": [
-            "collocation"
+            "advanced vocabulary"
           ],
-          "definitionEn": "More than is wanted or needed.",
-          "equivalentEs": "demasiado",
+          "definitionEn": "Not causing surprise because it is expected.",
+          "equivalentEs": "nada sorprendente",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e06-v04",
-          "sourceBlockId": "s10e06-b00258",
-          "expression": "as well",
+          "sourceBlockId": "s10e06-b00178",
+          "expression": "work out",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "In addition to something else.",
-          "equivalentEs": "también",
+          "definitionEn": "Find a solution or reach a successful result.",
+          "equivalentEs": "resolver",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e06-v05",
-          "sourceBlockId": "s10e06-b00102",
-          "expression": "have to",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "Be required or obliged to do something.",
-          "equivalentEs": "tener que",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e06-v06",
-          "sourceBlockId": "s10e06-b00231",
-          "expression": "in fact",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "Used to emphasize or add accurate information.",
-          "equivalentEs": "de hecho",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e06-v07",
-          "sourceBlockId": "s10e06-b00260",
-          "expression": "calm down",
+          "sourceBlockId": "s10e06-b00191",
+          "expression": "go out",
           "categories": [
             "phrasal verb"
           ],
-          "definitionEn": "Become less upset or excited.",
-          "equivalentEs": "calmarse",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e06-v08",
-          "sourceBlockId": "s10e06-b00186",
-          "expression": "come over",
-          "categories": [
-            "phrasal verb"
-          ],
-          "definitionEn": "Visit someone's home.",
-          "equivalentEs": "venir",
+          "definitionEn": "Leave home to socialize or go on a date.",
+          "equivalentEs": "salir con",
+          "explanationEs": "Se refiere a salir con alguien, a menudo en una cita.",
           "reviewStatus": "reviewed"
         }
       ],
@@ -578,57 +428,57 @@
       "vocabulary": [
         {
           "id": "s10e07-v01",
-          "sourceBlockId": "s10e07-b00233",
-          "expression": "on my own",
+          "sourceBlockId": "s10e07-b00219",
+          "expression": "dungeon",
           "categories": [
-            "idiom"
+            "advanced vocabulary"
           ],
-          "definitionEn": "Alone or without help.",
-          "equivalentEs": "por mi cuenta",
+          "definitionEn": "An underground prison or a dangerous underground area in fantasy games.",
+          "equivalentEs": "mazmorra",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e07-v02",
-          "sourceBlockId": "s10e07-b00074",
-          "expression": "in trouble",
+          "sourceBlockId": "s10e07-b00241",
+          "expression": "equidistant",
           "categories": [
-            "collocation"
+            "advanced vocabulary"
           ],
-          "definitionEn": "In a difficult situation or likely to be punished.",
-          "equivalentEs": "en problemas",
+          "definitionEn": "At an equal distance from two or more points.",
+          "equivalentEs": "equidistante",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e07-v03",
-          "sourceBlockId": "s10e07-b00077",
-          "expression": "of course",
+          "sourceBlockId": "s10e07-b00241",
+          "expression": "thesis",
           "categories": [
-            "collocation"
+            "advanced vocabulary"
           ],
-          "definitionEn": "Used to agree or state something expected.",
-          "equivalentEs": "por supuesto",
+          "definitionEn": "A long piece of academic writing based on original research.",
+          "equivalentEs": "tesis",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e07-v04",
-          "sourceBlockId": "s10e07-b00071",
-          "expression": "right now",
+          "sourceBlockId": "s10e07-b00245",
+          "expression": "plagiarizing",
           "categories": [
-            "collocation"
+            "advanced vocabulary"
           ],
-          "definitionEn": "At this exact time or without delay.",
-          "equivalentEs": "ahora mismo",
+          "definitionEn": "Copying another person's work or ideas without credit.",
+          "equivalentEs": "plagiando",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e07-v05",
-          "sourceBlockId": "s10e07-b00044",
-          "expression": "have to",
+          "sourceBlockId": "s10e07-b00249",
+          "expression": "anti-Aristotelian",
           "categories": [
-            "collocation"
+            "advanced vocabulary"
           ],
-          "definitionEn": "Be required or obliged to do something.",
-          "equivalentEs": "tener que",
+          "definitionEn": "Opposed to the philosophical ideas of Aristotle.",
+          "equivalentEs": "antiaristotélico",
           "reviewStatus": "reviewed"
         },
         {
@@ -641,28 +491,6 @@
           "definitionEn": "Remove or discard something unwanted.",
           "equivalentEs": "deshacerse de",
           "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e07-v07",
-          "sourceBlockId": "s10e07-b00067",
-          "expression": "look like",
-          "categories": [
-            "phrasal verb"
-          ],
-          "definitionEn": "Have a similar appearance or seem to be something.",
-          "equivalentEs": "parecerse a",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e07-v08",
-          "sourceBlockId": "s10e07-b00172",
-          "expression": "hold on",
-          "categories": [
-            "phrasal verb"
-          ],
-          "definitionEn": "Wait, often while something is being checked.",
-          "equivalentEs": "esperar",
-          "reviewStatus": "reviewed"
         }
       ],
       "notApplicableBlockIds": []
@@ -673,90 +501,57 @@
       "vocabulary": [
         {
           "id": "s10e08-v01",
-          "sourceBlockId": "s10e08-b00217",
-          "expression": "a little bit",
+          "sourceBlockId": "s10e08-b00048",
+          "expression": "astrocytes",
           "categories": [
-            "collocation"
+            "advanced vocabulary"
           ],
-          "definitionEn": "A small amount or degree.",
-          "equivalentEs": "un poco",
+          "definitionEn": "Star-shaped brain cells that support neurons and maintain the nervous system.",
+          "equivalentEs": "astrocitos",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e08-v02",
-          "sourceBlockId": "s10e08-b00078",
-          "expression": "in common",
+          "sourceBlockId": "s10e08-b00090",
+          "expression": "microscopic",
           "categories": [
-            "collocation"
+            "advanced vocabulary"
           ],
-          "definitionEn": "Shared by two or more people or things.",
-          "equivalentEs": "en común",
+          "definitionEn": "Too small to be seen without a microscope.",
+          "equivalentEs": "microscópico",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e08-v03",
-          "sourceBlockId": "s10e08-b00052",
-          "expression": "right now",
+          "sourceBlockId": "s10e08-b00115",
+          "expression": "unencumbered",
           "categories": [
-            "collocation"
+            "advanced vocabulary"
           ],
-          "definitionEn": "At this exact time or without delay.",
-          "equivalentEs": "ahora mismo",
+          "definitionEn": "Not restricted, burdened, or obstructed.",
+          "equivalentEs": "libre de cargas",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e08-v04",
-          "sourceBlockId": "s10e08-b00127",
-          "expression": "as well",
+          "sourceBlockId": "s10e08-b00133",
+          "expression": "reconstruct",
           "categories": [
-            "collocation"
+            "advanced vocabulary"
           ],
-          "definitionEn": "In addition to something else.",
-          "equivalentEs": "también",
+          "definitionEn": "Build or form something again from available evidence or parts.",
+          "equivalentEs": "reconstruir",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e08-v05",
-          "sourceBlockId": "s10e08-b00007",
-          "expression": "have to",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "Be required or obliged to do something.",
-          "equivalentEs": "tener que",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e08-v06",
-          "sourceBlockId": "s10e08-b00022",
-          "expression": "come back",
+          "sourceBlockId": "s10e08-b00138",
+          "expression": "Set up",
           "categories": [
             "phrasal verb"
           ],
-          "definitionEn": "Return to a place or situation.",
-          "equivalentEs": "volver",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e08-v07",
-          "sourceBlockId": "s10e08-b00192",
-          "expression": "get back",
-          "categories": [
-            "phrasal verb"
-          ],
-          "definitionEn": "Return to a place or resume something.",
-          "equivalentEs": "volver",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e08-v08",
-          "sourceBlockId": "s10e08-b00091",
-          "expression": "Look at",
-          "categories": [
-            "phrasal verb"
-          ],
-          "definitionEn": "Direct your eyes or attention toward something.",
-          "equivalentEs": "mirar",
+          "definitionEn": "Arrange or establish something.",
+          "equivalentEs": "organizar",
           "reviewStatus": "reviewed"
         }
       ],
@@ -768,28 +563,50 @@
       "vocabulary": [
         {
           "id": "s10e09-v01",
-          "sourceBlockId": "s10e09-b00191",
-          "expression": "right now",
+          "sourceBlockId": "s10e09-b00091",
+          "expression": "surpassed",
           "categories": [
-            "collocation"
+            "advanced vocabulary"
           ],
-          "definitionEn": "At this exact time or without delay.",
-          "equivalentEs": "ahora mismo",
+          "definitionEn": "Exceeded or went beyond a previous level or achievement.",
+          "equivalentEs": "superado",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e09-v02",
-          "sourceBlockId": "s10e09-b00013",
-          "expression": "have to",
+          "sourceBlockId": "s10e09-b00093",
+          "expression": "encapsulates",
           "categories": [
-            "collocation"
+            "advanced vocabulary"
           ],
-          "definitionEn": "Be required or obliged to do something.",
-          "equivalentEs": "tener que",
+          "definitionEn": "Expresses the essential features of something in a concise form.",
+          "equivalentEs": "resume",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e09-v03",
+          "sourceBlockId": "s10e09-b00195",
+          "expression": "professed",
+          "categories": [
+            "advanced vocabulary"
+          ],
+          "definitionEn": "Claimed openly or stated as a belief.",
+          "equivalentEs": "declarado",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s10e09-v04",
+          "sourceBlockId": "s10e09-b00098",
+          "expression": "let go",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Stop holding something or stop trying to control it.",
+          "equivalentEs": "soltar",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s10e09-v05",
           "sourceBlockId": "s10e09-b00190",
           "expression": "come up with",
           "categories": [
@@ -797,61 +614,6 @@
           ],
           "definitionEn": "Think of or produce an idea or plan.",
           "equivalentEs": "ocurrírsele",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e09-v04",
-          "sourceBlockId": "s10e09-b00066",
-          "expression": "calm down",
-          "categories": [
-            "phrasal verb"
-          ],
-          "definitionEn": "Become less upset or excited.",
-          "equivalentEs": "calmarse",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e09-v05",
-          "sourceBlockId": "s10e09-b00142",
-          "expression": "look like",
-          "categories": [
-            "phrasal verb"
-          ],
-          "definitionEn": "Have a similar appearance or seem to be something.",
-          "equivalentEs": "parecerse a",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e09-v06",
-          "sourceBlockId": "s10e09-b00191",
-          "expression": "hang on",
-          "categories": [
-            "phrasal verb"
-          ],
-          "definitionEn": "Wait for a short time.",
-          "equivalentEs": "esperar",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e09-v07",
-          "sourceBlockId": "s10e09-b00030",
-          "expression": "You know",
-          "categories": [
-            "informal expression"
-          ],
-          "definitionEn": "A conversational phrase that appeals to shared knowledge.",
-          "equivalentEs": "ya sabes",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e09-v08",
-          "sourceBlockId": "s10e09-b00074",
-          "expression": "I think",
-          "categories": [
-            "informal expression"
-          ],
-          "definitionEn": "A phrase used to express an opinion or belief.",
-          "equivalentEs": "creo que",
           "reviewStatus": "reviewed"
         }
       ],
@@ -863,83 +625,61 @@
       "vocabulary": [
         {
           "id": "s10e10-v01",
-          "sourceBlockId": "s10e10-b00090",
-          "expression": "would like",
+          "sourceBlockId": "s10e10-b00028",
+          "expression": "commissioned",
           "categories": [
-            "collocation"
+            "advanced vocabulary"
           ],
-          "definitionEn": "A polite way to say what someone wants.",
-          "equivalentEs": "quisiera",
+          "definitionEn": "Ordered or formally requested a piece of work.",
+          "equivalentEs": "encargó",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e10-v02",
-          "sourceBlockId": "s10e10-b00019",
-          "expression": "right now",
+          "sourceBlockId": "s10e10-b00079",
+          "expression": "3-D chess",
           "categories": [
-            "collocation"
+            "advanced vocabulary"
           ],
-          "definitionEn": "At this exact time or without delay.",
-          "equivalentEs": "ahora mismo",
+          "definitionEn": "A chess variant played across several levels or dimensions.",
+          "equivalentEs": "ajedrez tridimensional",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e10-v03",
-          "sourceBlockId": "s10e10-b00197",
-          "expression": "At least",
+          "sourceBlockId": "s10e10-b00133",
+          "expression": "autobiography",
           "categories": [
-            "collocation"
+            "advanced vocabulary"
           ],
-          "definitionEn": "No less than a stated amount; used to add a qualification.",
-          "equivalentEs": "al menos",
+          "definitionEn": "A person's account of their own life.",
+          "equivalentEs": "autobiografía",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e10-v04",
-          "sourceBlockId": "s10e10-b00236",
-          "expression": "as well",
+          "sourceBlockId": "s10e10-b00034",
+          "expression": "go through",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "In addition to something else.",
-          "equivalentEs": "también",
+          "definitionEn": "Experience a difficult situation or examine something carefully.",
+          "equivalentEs": "pasar por",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e10-v05",
-          "sourceBlockId": "s10e10-b00032",
-          "expression": "seem to",
+          "sourceBlockId": "s10e10-b00059",
+          "expression": "broke down",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "Appear to be or do something.",
-          "equivalentEs": "parecer",
+          "definitionEn": "Stopped working; a person may also have lost emotional control.",
+          "equivalentEs": "se averió",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e10-v06",
-          "sourceBlockId": "s10e10-b00044",
-          "expression": "have to",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "Be required or obliged to do something.",
-          "equivalentEs": "tener que",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e10-v07",
-          "sourceBlockId": "s10e10-b00059",
-          "expression": "In fact",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "Used to emphasize or add accurate information.",
-          "equivalentEs": "de hecho",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e10-v08",
           "sourceBlockId": "s10e10-b00086",
           "expression": "come up with",
           "categories": [
@@ -958,90 +698,58 @@
       "vocabulary": [
         {
           "id": "s10e11-v01",
+          "sourceBlockId": "s10e11-b00021",
+          "expression": "orbitofrontal cortex",
+          "categories": [
+            "advanced vocabulary"
+          ],
+          "definitionEn": "A brain region involved in decision-making and evaluating rewards.",
+          "equivalentEs": "corteza orbitofrontal",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s10e11-v02",
+          "sourceBlockId": "s10e11-b00191",
+          "expression": "pharmaceutical",
+          "categories": [
+            "advanced vocabulary"
+          ],
+          "definitionEn": "Related to medicinal drugs or their preparation.",
+          "equivalentEs": "farmacéutico",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s10e11-v03",
           "sourceBlockId": "s10e11-b00195",
           "expression": "quantum",
           "categories": [
-            "non-obvious word"
+            "advanced vocabulary"
           ],
           "definitionEn": "A discrete amount in physics, especially energy.",
           "equivalentEs": "cuanto",
           "reviewStatus": "reviewed"
         },
         {
-          "id": "s10e11-v02",
-          "sourceBlockId": "s10e11-b00159",
-          "expression": "to be fair",
-          "categories": [
-            "idiom"
-          ],
-          "definitionEn": "Used to introduce a balanced or reasonable point.",
-          "equivalentEs": "siendo justos",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e11-v03",
-          "sourceBlockId": "s10e11-b00133",
-          "expression": "in trouble",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "In a difficult situation or likely to be punished.",
-          "equivalentEs": "en problemas",
-          "reviewStatus": "reviewed"
-        },
-        {
           "id": "s10e11-v04",
-          "sourceBlockId": "s10e11-b00075",
-          "expression": "of course",
+          "sourceBlockId": "s10e11-b00180",
+          "expression": "figured out",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "Used to agree or state something expected.",
-          "equivalentEs": "por supuesto",
+          "definitionEn": "Understood or solved something through thought.",
+          "equivalentEs": "descifró",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e11-v05",
-          "sourceBlockId": "s10e11-b00157",
-          "expression": "right now",
+          "sourceBlockId": "s10e11-b00220",
+          "expression": "break up",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "At this exact time or without delay.",
-          "equivalentEs": "ahora mismo",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e11-v06",
-          "sourceBlockId": "s10e11-b00211",
-          "expression": "one more",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "An additional one.",
-          "equivalentEs": "uno más",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e11-v07",
-          "sourceBlockId": "s10e11-b00023",
-          "expression": "seem to",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "Appear to be or do something.",
-          "equivalentEs": "parecer",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e11-v08",
-          "sourceBlockId": "s10e11-b00108",
-          "expression": "have to",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "Be required or obliged to do something.",
-          "equivalentEs": "tener que",
+          "definitionEn": "End a romantic relationship.",
+          "equivalentEs": "terminar con",
+          "explanationEs": "Se refiere a poner fin a una relación.",
           "reviewStatus": "reviewed"
         }
       ],
@@ -1053,90 +761,57 @@
       "vocabulary": [
         {
           "id": "s10e12-v01",
-          "sourceBlockId": "s10e12-b00098",
-          "expression": "in the first place",
+          "sourceBlockId": "s10e12-b00071",
+          "expression": "take over",
           "categories": [
-            "idiom"
+            "phrasal verb"
           ],
-          "definitionEn": "Used to explain the original reason or situation.",
-          "equivalentEs": "en primer lugar",
+          "definitionEn": "Take control of something.",
+          "equivalentEs": "hacerse cargo de",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e12-v02",
-          "sourceBlockId": "s10e12-b00135",
-          "expression": "On purpose",
+          "sourceBlockId": "s10e12-b00099",
+          "expression": "find out",
           "categories": [
-            "idiom"
+            "phrasal verb"
           ],
-          "definitionEn": "Intentionally rather than by accident.",
-          "equivalentEs": "a propósito",
+          "definitionEn": "Discover information that was not known.",
+          "equivalentEs": "averiguar",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e12-v03",
-          "sourceBlockId": "s10e12-b00187",
-          "expression": "By the way",
+          "sourceBlockId": "s10e12-b00139",
+          "expression": "went through",
           "categories": [
-            "idiom"
+            "phrasal verb"
           ],
-          "definitionEn": "A phrase used to introduce a related or additional point.",
-          "equivalentEs": "por cierto",
+          "definitionEn": "Experienced a difficult situation or examined something carefully.",
+          "equivalentEs": "pasó por",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e12-v04",
-          "sourceBlockId": "s10e12-b00153",
-          "expression": "To be fair",
+          "sourceBlockId": "s10e12-b00162",
+          "expression": "let go",
           "categories": [
-            "idiom"
+            "phrasal verb"
           ],
-          "definitionEn": "Used to introduce a balanced or reasonable point.",
-          "equivalentEs": "siendo justos",
+          "definitionEn": "Stop holding something or stop trying to control it.",
+          "equivalentEs": "soltar",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e12-v05",
-          "sourceBlockId": "s10e12-b00109",
-          "expression": "right now",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "At this exact time or without delay.",
-          "equivalentEs": "ahora mismo",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e12-v06",
-          "sourceBlockId": "s10e12-b00018",
-          "expression": "at least",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "No less than a stated amount; used to add a qualification.",
-          "equivalentEs": "al menos",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e12-v07",
-          "sourceBlockId": "s10e12-b00030",
-          "expression": "have to",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "Be required or obliged to do something.",
-          "equivalentEs": "tener que",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e12-v08",
-          "sourceBlockId": "s10e12-b00027",
-          "expression": "take care of",
+          "sourceBlockId": "s10e12-b00230",
+          "expression": "figured out",
           "categories": [
             "phrasal verb"
           ],
-          "definitionEn": "Look after someone or deal with something.",
-          "equivalentEs": "ocuparse de",
+          "definitionEn": "Understood or solved something through thought.",
+          "equivalentEs": "descifró",
           "reviewStatus": "reviewed"
         }
       ],
@@ -1151,7 +826,7 @@
           "sourceBlockId": "s10e13-b00139",
           "expression": "theorem",
           "categories": [
-            "non-obvious word"
+            "advanced vocabulary"
           ],
           "definitionEn": "A statement proved by mathematical reasoning.",
           "equivalentEs": "teorema",
@@ -1159,6 +834,28 @@
         },
         {
           "id": "s10e13-v02",
+          "sourceBlockId": "s10e13-b00139",
+          "expression": "hypotenuse",
+          "categories": [
+            "advanced vocabulary"
+          ],
+          "definitionEn": "The longest side of a right-angled triangle, opposite the right angle.",
+          "equivalentEs": "hipotenusa",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s10e13-v03",
+          "sourceBlockId": "s10e13-b00172",
+          "expression": "effortless",
+          "categories": [
+            "advanced vocabulary"
+          ],
+          "definitionEn": "Appearing to require no effort.",
+          "equivalentEs": "sin esfuerzo",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s10e13-v04",
           "sourceBlockId": "s10e13-b00181",
           "expression": "get the hang of",
           "categories": [
@@ -1169,69 +866,14 @@
           "reviewStatus": "reviewed"
         },
         {
-          "id": "s10e13-v03",
-          "sourceBlockId": "s10e13-b00191",
-          "expression": "on purpose",
-          "categories": [
-            "idiom"
-          ],
-          "definitionEn": "Intentionally rather than by accident.",
-          "equivalentEs": "a propósito",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e13-v04",
-          "sourceBlockId": "s10e13-b00154",
-          "expression": "Never mind",
-          "categories": [
-            "idiom"
-          ],
-          "definitionEn": "Used to say something is not important or should be forgotten.",
-          "equivalentEs": "no importa",
-          "reviewStatus": "reviewed"
-        },
-        {
           "id": "s10e13-v05",
-          "sourceBlockId": "s10e13-b00014",
-          "expression": "each other",
+          "sourceBlockId": "s10e13-b00178",
+          "expression": "check out",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "Used when two or more people do the same thing mutually.",
-          "equivalentEs": "el uno al otro",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e13-v06",
-          "sourceBlockId": "s10e13-b00071",
-          "expression": "At least",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "No less than a stated amount; used to add a qualification.",
-          "equivalentEs": "al menos",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e13-v07",
-          "sourceBlockId": "s10e13-b00146",
-          "expression": "as well",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "In addition to something else.",
-          "equivalentEs": "también",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e13-v08",
-          "sourceBlockId": "s10e13-b00080",
-          "expression": "seem to",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "Appear to be or do something.",
-          "equivalentEs": "parecer",
+          "definitionEn": "Look at or examine something.",
+          "equivalentEs": "echar un vistazo",
           "reviewStatus": "reviewed"
         }
       ],
@@ -1243,90 +885,92 @@
       "vocabulary": [
         {
           "id": "s10e14-v01",
-          "sourceBlockId": "s10e14-b00250",
-          "expression": "by the way",
+          "sourceBlockId": "s10e14-b00098",
+          "expression": "Make up your mind",
           "categories": [
             "idiom"
           ],
-          "definitionEn": "A phrase used to introduce a related or additional point.",
-          "equivalentEs": "por cierto",
+          "definitionEn": "Make a decision.",
+          "equivalentEs": "decidirse",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e14-v02",
-          "sourceBlockId": "s10e14-b00267",
-          "expression": "a little bit",
+          "sourceBlockId": "s10e14-b00003",
+          "expression": "broke up",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "A small amount or degree.",
-          "equivalentEs": "un poco",
+          "definitionEn": "Ended a romantic relationship.",
+          "equivalentEs": "terminar con",
+          "explanationEs": "Se refiere a poner fin a una relación.",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e14-v03",
-          "sourceBlockId": "s10e14-b00112",
-          "expression": "take a look",
+          "sourceBlockId": "s10e14-b00028",
+          "expression": "fall for",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "Look at something briefly.",
-          "equivalentEs": "echar un vistazo",
+          "definitionEn": "Become romantically attracted to someone.",
+          "equivalentEs": "enamorarse de",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e14-v04",
-          "sourceBlockId": "s10e14-b00218",
-          "expression": "each other",
+          "sourceBlockId": "s10e14-b00060",
+          "expression": "find out",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "Used when two or more people do the same thing mutually.",
-          "equivalentEs": "el uno al otro",
+          "definitionEn": "Discover information that was not known.",
+          "equivalentEs": "averiguar",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e14-v05",
-          "sourceBlockId": "s10e14-b00013",
-          "expression": "Of course",
+          "sourceBlockId": "s10e14-b00098",
+          "expression": "Make up",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "Used to agree or state something expected.",
-          "equivalentEs": "por supuesto",
+          "definitionEn": "Invent a story or excuse; also reconcile after an argument.",
+          "equivalentEs": "inventar",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e14-v06",
-          "sourceBlockId": "s10e14-b00243",
-          "expression": "make sure",
+          "sourceBlockId": "s10e14-b00161",
+          "expression": "went out",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "Check or do something so that an outcome is certain.",
-          "equivalentEs": "asegurarse",
+          "definitionEn": "Left home to socialize or go on a date.",
+          "equivalentEs": "salir con",
+          "explanationEs": "Se refiere a salir con alguien, a menudo en una cita.",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e14-v07",
-          "sourceBlockId": "s10e14-b00183",
-          "expression": "right now",
+          "sourceBlockId": "s10e14-b00187",
+          "expression": "get rid of",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "At this exact time or without delay.",
-          "equivalentEs": "ahora mismo",
+          "definitionEn": "Remove or discard something unwanted.",
+          "equivalentEs": "deshacerse de",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e14-v08",
-          "sourceBlockId": "s10e14-b00134",
-          "expression": "have to",
+          "sourceBlockId": "s10e14-b00196",
+          "expression": "go through",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "Be required or obliged to do something.",
-          "equivalentEs": "tener que",
+          "definitionEn": "Experience a difficult situation or examine something carefully.",
+          "equivalentEs": "pasar por",
           "reviewStatus": "reviewed"
         }
       ],
@@ -1338,90 +982,68 @@
       "vocabulary": [
         {
           "id": "s10e15-v01",
-          "sourceBlockId": "s10e15-b00211",
-          "expression": "equation",
+          "sourceBlockId": "s10e15-b00002",
+          "expression": "micro-fluidic",
           "categories": [
-            "non-obvious word"
+            "advanced vocabulary"
           ],
-          "definitionEn": "A mathematical statement that two expressions are equal.",
-          "equivalentEs": "ecuación",
+          "definitionEn": "Related to controlling very small amounts of fluid in tiny channels.",
+          "equivalentEs": "microfluídico",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e15-v02",
-          "sourceBlockId": "s10e15-b00012",
-          "expression": "by the way",
+          "sourceBlockId": "s10e15-b00005",
+          "expression": "inappropriate",
           "categories": [
-            "idiom"
+            "advanced vocabulary"
           ],
-          "definitionEn": "A phrase used to introduce a related or additional point.",
-          "equivalentEs": "por cierto",
+          "definitionEn": "Not suitable or proper in a particular situation.",
+          "equivalentEs": "inapropiado",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e15-v03",
-          "sourceBlockId": "s10e15-b00200",
-          "expression": "after all",
+          "sourceBlockId": "s10e15-b00040",
+          "expression": "back off",
           "categories": [
-            "idiom"
+            "phrasal verb"
           ],
-          "definitionEn": "Used to add a reason or remind someone of a fact.",
-          "equivalentEs": "después de todo",
+          "definitionEn": "Move away or stop pressuring someone.",
+          "equivalentEs": "dar marcha atrás",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e15-v04",
-          "sourceBlockId": "s10e15-b00150",
-          "expression": "in trouble",
+          "sourceBlockId": "s10e15-b00060",
+          "expression": "give up",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "In a difficult situation or likely to be punished.",
-          "equivalentEs": "en problemas",
+          "definitionEn": "Stop trying or stop doing something.",
+          "equivalentEs": "rendirse",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e15-v05",
-          "sourceBlockId": "s10e15-b00141",
-          "expression": "of course",
+          "sourceBlockId": "s10e15-b00068",
+          "expression": "worked out",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "Used to agree or state something expected.",
-          "equivalentEs": "por supuesto",
+          "definitionEn": "Found a solution or reached a successful result.",
+          "equivalentEs": "resolvió",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e15-v06",
-          "sourceBlockId": "s10e15-b00159",
-          "expression": "right now",
+          "sourceBlockId": "s10e15-b00151",
+          "expression": "came up with",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "At this exact time or without delay.",
-          "equivalentEs": "ahora mismo",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e15-v07",
-          "sourceBlockId": "s10e15-b00022",
-          "expression": "At least",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "No less than a stated amount; used to add a qualification.",
-          "equivalentEs": "al menos",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e15-v08",
-          "sourceBlockId": "s10e15-b00027",
-          "expression": "have to",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "Be required or obliged to do something.",
-          "equivalentEs": "tener que",
+          "definitionEn": "Thought of or produced an idea or plan.",
+          "equivalentEs": "se le ocurrió",
           "reviewStatus": "reviewed"
         }
       ],
@@ -1444,79 +1066,68 @@
         },
         {
           "id": "s10e16-v02",
-          "sourceBlockId": "s10e16-b00207",
-          "expression": "keep in mind",
+          "sourceBlockId": "s10e16-b00036",
+          "expression": "broke up",
           "categories": [
-            "idiom"
+            "phrasal verb"
           ],
-          "definitionEn": "Remember or consider something.",
-          "equivalentEs": "tener en cuenta",
+          "definitionEn": "Ended a romantic relationship.",
+          "equivalentEs": "rompió",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e16-v03",
-          "sourceBlockId": "s10e16-b00101",
-          "expression": "Not at all",
+          "sourceBlockId": "s10e16-b00039",
+          "expression": "gave up",
           "categories": [
-            "idiom"
+            "phrasal verb"
           ],
-          "definitionEn": "A strong way to say no or that something did not happen.",
-          "equivalentEs": "en absoluto",
+          "definitionEn": "Stopped trying or stopped doing something.",
+          "equivalentEs": "se rindió",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e16-v04",
-          "sourceBlockId": "s10e16-b00189",
-          "expression": "each other",
+          "sourceBlockId": "s10e16-b00041",
+          "expression": "get by",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "Used when two or more people do the same thing mutually.",
-          "equivalentEs": "el uno al otro",
+          "definitionEn": "Manage with difficulty or with limited resources.",
+          "equivalentEs": "arreglárselas",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e16-v05",
-          "sourceBlockId": "s10e16-b00180",
-          "expression": "of course",
+          "sourceBlockId": "s10e16-b00130",
+          "expression": "found out",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "Used to agree or state something expected.",
-          "equivalentEs": "por supuesto",
+          "definitionEn": "Discovered information that was not known.",
+          "equivalentEs": "averiguó",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e16-v06",
-          "sourceBlockId": "s10e16-b00013",
-          "expression": "right now",
+          "sourceBlockId": "s10e16-b00138",
+          "expression": "come up with",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "At this exact time or without delay.",
-          "equivalentEs": "ahora mismo",
+          "definitionEn": "Think of or produce an idea or plan.",
+          "equivalentEs": "ocurrírsele",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e16-v07",
-          "sourceBlockId": "s10e16-b00041",
-          "expression": "too much",
+          "sourceBlockId": "s10e16-b00143",
+          "expression": "go over",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "More than is wanted or needed.",
-          "equivalentEs": "demasiado",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e16-v08",
-          "sourceBlockId": "s10e16-b00181",
-          "expression": "as well",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "In addition to something else.",
-          "equivalentEs": "también",
+          "definitionEn": "Review or examine something.",
+          "equivalentEs": "repasar",
           "reviewStatus": "reviewed"
         }
       ],
@@ -1528,83 +1139,51 @@
       "vocabulary": [
         {
           "id": "s10e17-v01",
-          "sourceBlockId": "s10e17-b00117",
-          "expression": "no big deal",
+          "sourceBlockId": "s10e17-b00123",
+          "expression": "demographic",
           "categories": [
-            "idiom"
+            "advanced vocabulary"
           ],
-          "definitionEn": "Something that is not important or difficult.",
-          "equivalentEs": "no es para tanto",
+          "definitionEn": "Related to a population group defined by shared characteristics.",
+          "equivalentEs": "demográfico",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e17-v02",
-          "sourceBlockId": "s10e17-b00069",
-          "expression": "in trouble",
+          "sourceBlockId": "s10e17-b00011",
+          "expression": "figure out",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "In a difficult situation or likely to be punished.",
-          "equivalentEs": "en problemas",
+          "definitionEn": "Understand or solve something through thought.",
+          "equivalentEs": "descifrar",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e17-v03",
-          "sourceBlockId": "s10e17-b00178",
-          "expression": "each other",
+          "sourceBlockId": "s10e17-b00082",
+          "expression": "make up",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "Used when two or more people do the same thing mutually.",
-          "equivalentEs": "el uno al otro",
+          "definitionEn": "Invent a story or excuse; also reconcile after an argument.",
+          "equivalentEs": "compensar",
+          "explanationEs": "Aquí expresa reparar o equilibrar una falta.",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e17-v04",
-          "sourceBlockId": "s10e17-b00140",
-          "expression": "of course",
+          "sourceBlockId": "s10e17-b00082",
+          "expression": "make up for",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "Used to agree or state something expected.",
-          "equivalentEs": "por supuesto",
+          "definitionEn": "Do something to balance a loss or mistake.",
+          "equivalentEs": "compensar",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e17-v05",
-          "sourceBlockId": "s10e17-b00044",
-          "expression": "have to",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "Be required or obliged to do something.",
-          "equivalentEs": "tener que",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e17-v06",
-          "sourceBlockId": "s10e17-b00228",
-          "expression": "take care of",
-          "categories": [
-            "phrasal verb"
-          ],
-          "definitionEn": "Look after someone or deal with something.",
-          "equivalentEs": "ocuparse de",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e17-v07",
-          "sourceBlockId": "s10e17-b00099",
-          "expression": "figured out",
-          "categories": [
-            "phrasal verb"
-          ],
-          "definitionEn": "Understood or solved something through thought.",
-          "equivalentEs": "descifró",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e17-v08",
           "sourceBlockId": "s10e17-b00117",
           "expression": "put up with",
           "categories": [
@@ -1623,50 +1202,39 @@
       "vocabulary": [
         {
           "id": "s10e18-v01",
-          "sourceBlockId": "s10e18-b00162",
-          "expression": "at least",
+          "sourceBlockId": "s10e18-b00145",
+          "expression": "defensiveness",
           "categories": [
-            "collocation"
+            "advanced vocabulary"
           ],
-          "definitionEn": "No less than a stated amount; used to add a qualification.",
-          "equivalentEs": "al menos",
+          "definitionEn": "A tendency to react as if under attack or criticism.",
+          "equivalentEs": "actitud defensiva",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e18-v02",
-          "sourceBlockId": "s10e18-b00175",
-          "expression": "as well",
+          "sourceBlockId": "s10e18-b00201",
+          "expression": "unconsciously",
           "categories": [
-            "collocation"
+            "advanced vocabulary"
           ],
-          "definitionEn": "In addition to something else.",
-          "equivalentEs": "también",
+          "definitionEn": "Without being aware of doing something.",
+          "equivalentEs": "inconscientemente",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e18-v03",
-          "sourceBlockId": "s10e18-b00180",
-          "expression": "seem to",
+          "sourceBlockId": "s10e18-b00206",
+          "expression": "contingency",
           "categories": [
-            "collocation"
+            "advanced vocabulary"
           ],
-          "definitionEn": "Appear to be or do something.",
-          "equivalentEs": "parecer",
+          "definitionEn": "A possible future event that must be prepared for.",
+          "equivalentEs": "eventualidad",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e18-v04",
-          "sourceBlockId": "s10e18-b00095",
-          "expression": "have to",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "Be required or obliged to do something.",
-          "equivalentEs": "tener que",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e18-v05",
           "sourceBlockId": "s10e18-b00117",
           "expression": "look forward to",
           "categories": [
@@ -1677,18 +1245,18 @@
           "reviewStatus": "reviewed"
         },
         {
-          "id": "s10e18-v06",
-          "sourceBlockId": "s10e18-b00207",
-          "expression": "figured out",
+          "id": "s10e18-v05",
+          "sourceBlockId": "s10e18-b00137",
+          "expression": "brought up",
           "categories": [
             "phrasal verb"
           ],
-          "definitionEn": "Understood or solved something through thought.",
-          "equivalentEs": "descifró",
+          "definitionEn": "Started talking about a subject.",
+          "equivalentEs": "mencionó",
           "reviewStatus": "reviewed"
         },
         {
-          "id": "s10e18-v07",
+          "id": "s10e18-v06",
           "sourceBlockId": "s10e18-b00193",
           "expression": "figure out",
           "categories": [
@@ -1699,14 +1267,14 @@
           "reviewStatus": "reviewed"
         },
         {
-          "id": "s10e18-v08",
-          "sourceBlockId": "s10e18-b00137",
-          "expression": "brought up",
+          "id": "s10e18-v07",
+          "sourceBlockId": "s10e18-b00193",
+          "expression": "make up",
           "categories": [
             "phrasal verb"
           ],
-          "definitionEn": "Started talking about a subject.",
-          "equivalentEs": "mencionó",
+          "definitionEn": "Invent a story or excuse; also reconcile after an argument.",
+          "equivalentEs": "inventar",
           "reviewStatus": "reviewed"
         }
       ],
@@ -1718,13 +1286,13 @@
       "vocabulary": [
         {
           "id": "s10e19-v01",
-          "sourceBlockId": "s10e19-b00182",
-          "expression": "equation",
+          "sourceBlockId": "s10e19-b00028",
+          "expression": "consciousness",
           "categories": [
-            "non-obvious word"
+            "advanced vocabulary"
           ],
-          "definitionEn": "A mathematical statement that two expressions are equal.",
-          "equivalentEs": "ecuación",
+          "definitionEn": "The state of being aware of oneself and the surrounding world.",
+          "equivalentEs": "conciencia",
           "reviewStatus": "reviewed"
         },
         {
@@ -1732,7 +1300,7 @@
           "sourceBlockId": "s10e19-b00038",
           "expression": "quantum",
           "categories": [
-            "non-obvious word"
+            "advanced vocabulary"
           ],
           "definitionEn": "A discrete amount in physics, especially energy.",
           "equivalentEs": "cuanto",
@@ -1740,61 +1308,17 @@
         },
         {
           "id": "s10e19-v03",
-          "sourceBlockId": "s10e19-b00123",
-          "expression": "By the way",
+          "sourceBlockId": "s10e19-b00145",
+          "expression": "prefrontal cortex",
           "categories": [
-            "idiom"
+            "advanced vocabulary"
           ],
-          "definitionEn": "A phrase used to introduce a related or additional point.",
-          "equivalentEs": "por cierto",
+          "definitionEn": "The front part of the brain involved in planning and decision-making.",
+          "equivalentEs": "corteza prefrontal",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e19-v04",
-          "sourceBlockId": "s10e19-b00143",
-          "expression": "Never mind",
-          "categories": [
-            "idiom"
-          ],
-          "definitionEn": "Used to say something is not important or should be forgotten.",
-          "equivalentEs": "no importa",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e19-v05",
-          "sourceBlockId": "s10e19-b00094",
-          "expression": "of course",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "Used to agree or state something expected.",
-          "equivalentEs": "por supuesto",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e19-v06",
-          "sourceBlockId": "s10e19-b00071",
-          "expression": "right now",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "At this exact time or without delay.",
-          "equivalentEs": "ahora mismo",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e19-v07",
-          "sourceBlockId": "s10e19-b00104",
-          "expression": "at least",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "No less than a stated amount; used to add a qualification.",
-          "equivalentEs": "al menos",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e19-v08",
           "sourceBlockId": "s10e19-b00024",
           "expression": "came up with",
           "categories": [
@@ -1802,6 +1326,28 @@
           ],
           "definitionEn": "Thought of or produced an idea or plan.",
           "equivalentEs": "se le ocurrió",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s10e19-v05",
+          "sourceBlockId": "s10e19-b00029",
+          "expression": "figure out",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Understand or solve something through thought.",
+          "equivalentEs": "descifrar",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s10e19-v06",
+          "sourceBlockId": "s10e19-b00138",
+          "expression": "give up",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Stop trying or stop doing something.",
+          "equivalentEs": "rendirse",
           "reviewStatus": "reviewed"
         }
       ],
@@ -1816,7 +1362,7 @@
           "sourceBlockId": "s10e20-b00007",
           "expression": "quantum",
           "categories": [
-            "non-obvious word"
+            "advanced vocabulary"
           ],
           "definitionEn": "A discrete amount in physics, especially energy.",
           "equivalentEs": "cuanto",
@@ -1824,72 +1370,39 @@
         },
         {
           "id": "s10e20-v02",
-          "sourceBlockId": "s10e20-b00229",
-          "expression": "By the way",
+          "sourceBlockId": "s10e20-b00029",
+          "expression": "cryo-cooler",
           "categories": [
-            "idiom"
+            "advanced vocabulary"
           ],
-          "definitionEn": "A phrase used to introduce a related or additional point.",
-          "equivalentEs": "por cierto",
+          "definitionEn": "A device that cools materials to very low temperatures.",
+          "equivalentEs": "criogenizador",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e20-v03",
-          "sourceBlockId": "s10e20-b00012",
-          "expression": "never mind",
+          "sourceBlockId": "s10e20-b00039",
+          "expression": "centrifuge",
           "categories": [
-            "idiom"
+            "advanced vocabulary"
           ],
-          "definitionEn": "Used to say something is not important or should be forgotten.",
-          "equivalentEs": "no importa",
+          "definitionEn": "A machine that separates materials by spinning them rapidly.",
+          "equivalentEs": "centrífuga",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e20-v04",
-          "sourceBlockId": "s10e20-b00071",
-          "expression": "of course",
+          "sourceBlockId": "s10e20-b00118",
+          "expression": "under the weather",
           "categories": [
-            "collocation"
+            "idiom"
           ],
-          "definitionEn": "Used to agree or state something expected.",
-          "equivalentEs": "por supuesto",
+          "definitionEn": "Feel slightly ill.",
+          "equivalentEs": "sentirse mal",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e20-v05",
-          "sourceBlockId": "s10e20-b00075",
-          "expression": "right now",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "At this exact time or without delay.",
-          "equivalentEs": "ahora mismo",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e20-v06",
-          "sourceBlockId": "s10e20-b00063",
-          "expression": "one more",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "An additional one.",
-          "equivalentEs": "uno más",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e20-v07",
-          "sourceBlockId": "s10e20-b00002",
-          "expression": "have to",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "Be required or obliged to do something.",
-          "equivalentEs": "tener que",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e20-v08",
           "sourceBlockId": "s10e20-b00087",
           "expression": "figured out",
           "categories": [
@@ -1919,72 +1432,17 @@
         },
         {
           "id": "s10e21-v02",
-          "sourceBlockId": "s10e21-b00022",
-          "expression": "on purpose",
+          "sourceBlockId": "s10e21-b00081",
+          "expression": "set up",
           "categories": [
-            "idiom"
+            "phrasal verb"
           ],
-          "definitionEn": "Intentionally rather than by accident.",
-          "equivalentEs": "a propósito",
+          "definitionEn": "Arrange or establish something.",
+          "equivalentEs": "organizar",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e21-v03",
-          "sourceBlockId": "s10e21-b00004",
-          "expression": "take a look",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "Look at something briefly.",
-          "equivalentEs": "echar un vistazo",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e21-v04",
-          "sourceBlockId": "s10e21-b00206",
-          "expression": "in common",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "Shared by two or more people or things.",
-          "equivalentEs": "en común",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e21-v05",
-          "sourceBlockId": "s10e21-b00152",
-          "expression": "At least",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "No less than a stated amount; used to add a qualification.",
-          "equivalentEs": "al menos",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e21-v06",
-          "sourceBlockId": "s10e21-b00028",
-          "expression": "have to",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "Be required or obliged to do something.",
-          "equivalentEs": "tener que",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e21-v07",
-          "sourceBlockId": "s10e21-b00089",
-          "expression": "come back",
-          "categories": [
-            "phrasal verb"
-          ],
-          "definitionEn": "Return to a place or situation.",
-          "equivalentEs": "volver",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e21-v08",
           "sourceBlockId": "s10e21-b00126",
           "expression": "work out",
           "categories": [
@@ -1992,6 +1450,29 @@
           ],
           "definitionEn": "Find a solution or reach a successful result.",
           "equivalentEs": "resolver",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s10e21-v04",
+          "sourceBlockId": "s10e21-b00165",
+          "expression": "break up",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "End a romantic relationship.",
+          "equivalentEs": "terminar con",
+          "explanationEs": "Se refiere a poner fin a una relación.",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s10e21-v05",
+          "sourceBlockId": "s10e21-b00205",
+          "expression": "gave up",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Stopped trying or stopped doing something.",
+          "equivalentEs": "se rindió",
           "reviewStatus": "reviewed"
         }
       ],
@@ -2003,61 +1484,39 @@
       "vocabulary": [
         {
           "id": "s10e22-v01",
-          "sourceBlockId": "s10e22-b00042",
-          "expression": "Of course",
+          "sourceBlockId": "s10e22-b00003",
+          "expression": "get through",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "Used to agree or state something expected.",
-          "equivalentEs": "por supuesto",
+          "definitionEn": "Manage to finish or survive something difficult.",
+          "equivalentEs": "superar",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e22-v02",
-          "sourceBlockId": "s10e22-b00012",
-          "expression": "right now",
+          "sourceBlockId": "s10e22-b00004",
+          "expression": "get over",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "At this exact time or without delay.",
-          "equivalentEs": "ahora mismo",
+          "definitionEn": "Recover from an illness or emotional difficulty.",
+          "equivalentEs": "superar",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e22-v03",
-          "sourceBlockId": "s10e22-b00183",
-          "expression": "as well",
+          "sourceBlockId": "s10e22-b00037",
+          "expression": "turned out",
           "categories": [
-            "collocation"
+            "phrasal verb"
           ],
-          "definitionEn": "In addition to something else.",
-          "equivalentEs": "también",
+          "definitionEn": "Developed or was discovered in a particular way.",
+          "equivalentEs": "resultó",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e22-v04",
-          "sourceBlockId": "s10e22-b00200",
-          "expression": "seem to",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "Appear to be or do something.",
-          "equivalentEs": "parecer",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e22-v05",
-          "sourceBlockId": "s10e22-b00048",
-          "expression": "have to",
-          "categories": [
-            "collocation"
-          ],
-          "definitionEn": "Be required or obliged to do something.",
-          "equivalentEs": "tener que",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e22-v06",
           "sourceBlockId": "s10e22-b00053",
           "expression": "came across",
           "categories": [
@@ -2068,7 +1527,19 @@
           "reviewStatus": "reviewed"
         },
         {
-          "id": "s10e22-v07",
+          "id": "s10e22-v05",
+          "sourceBlockId": "s10e22-b00128",
+          "expression": "picked up",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Collected someone or something, or learned something informally.",
+          "equivalentEs": "aprender o captar",
+          "explanationEs": "En este contexto significa adquirir algo de manera informal.",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s10e22-v06",
           "sourceBlockId": "s10e22-b00129",
           "expression": "figure out",
           "categories": [
@@ -2079,14 +1550,25 @@
           "reviewStatus": "reviewed"
         },
         {
-          "id": "s10e22-v08",
-          "sourceBlockId": "s10e22-b00037",
-          "expression": "turned out",
+          "id": "s10e22-v07",
+          "sourceBlockId": "s10e22-b00191",
+          "expression": "give up",
           "categories": [
             "phrasal verb"
           ],
-          "definitionEn": "Developed or was discovered in a particular way.",
-          "equivalentEs": "resultó",
+          "definitionEn": "Stop trying or stop doing something.",
+          "equivalentEs": "rendirse",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s10e22-v08",
+          "sourceBlockId": "s10e22-b00232",
+          "expression": "found out",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Discovered information that was not known.",
+          "equivalentEs": "averiguó",
           "reviewStatus": "reviewed"
         }
       ],
@@ -2098,90 +1580,90 @@
       "vocabulary": [
         {
           "id": "s10e23-v01",
+          "sourceBlockId": "s10e23-b00026",
+          "expression": "disconcerting",
+          "categories": [
+            "advanced vocabulary"
+          ],
+          "definitionEn": "Causing uncertainty, confusion, or unease.",
+          "equivalentEs": "desconcertante",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s10e23-v02",
+          "sourceBlockId": "s10e23-b00073",
+          "expression": "confiscated",
+          "categories": [
+            "advanced vocabulary"
+          ],
+          "definitionEn": "Officially took possession of something, often by authority.",
+          "equivalentEs": "confiscó",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s10e23-v03",
           "sourceBlockId": "s10e23-b00117",
           "expression": "quantum",
           "categories": [
-            "non-obvious word"
+            "advanced vocabulary"
           ],
           "definitionEn": "A discrete amount in physics, especially energy.",
           "equivalentEs": "cuanto",
           "reviewStatus": "reviewed"
         },
         {
-          "id": "s10e23-v02",
-          "sourceBlockId": "s10e23-b00010",
-          "expression": "on your own",
-          "categories": [
-            "idiom"
-          ],
-          "definitionEn": "Without help from another person.",
-          "equivalentEs": "por tu cuenta",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s10e23-v03",
-          "sourceBlockId": "s10e23-b00235",
-          "expression": "by myself",
-          "categories": [
-            "idiom"
-          ],
-          "definitionEn": "Alone or without help from another person.",
-          "equivalentEs": "solo",
-          "reviewStatus": "reviewed"
-        },
-        {
           "id": "s10e23-v04",
-          "sourceBlockId": "s10e23-b00236",
-          "expression": "no matter",
+          "sourceBlockId": "s10e23-b00118",
+          "expression": "consciousness",
           "categories": [
-            "idiom"
+            "advanced vocabulary"
           ],
-          "definitionEn": "Used to say that something does not change a result.",
-          "equivalentEs": "no importa",
+          "definitionEn": "The state of being aware of oneself and the surrounding world.",
+          "equivalentEs": "conciencia",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e23-v05",
-          "sourceBlockId": "s10e23-b00146",
-          "expression": "Of course",
+          "sourceBlockId": "s10e23-b00223",
+          "expression": "stimulation",
           "categories": [
-            "collocation"
+            "advanced vocabulary"
           ],
-          "definitionEn": "Used to agree or state something expected.",
-          "equivalentEs": "por supuesto",
+          "definitionEn": "An activity or process that arouses a response or activity.",
+          "equivalentEs": "estimulación",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e23-v06",
-          "sourceBlockId": "s10e23-b00139",
-          "expression": "right now",
+          "sourceBlockId": "s10e23-b00107",
+          "expression": "to no avail",
           "categories": [
-            "collocation"
+            "idiom"
           ],
-          "definitionEn": "At this exact time or without delay.",
-          "equivalentEs": "ahora mismo",
+          "definitionEn": "Without achieving the intended result.",
+          "equivalentEs": "en vano",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e23-v07",
-          "sourceBlockId": "s10e23-b00127",
-          "expression": "have to",
+          "sourceBlockId": "s10e23-b00238",
+          "expression": "cross that bridge when we come to it",
           "categories": [
-            "collocation"
+            "idiom"
           ],
-          "definitionEn": "Be required or obliged to do something.",
-          "equivalentEs": "tener que",
+          "definitionEn": "Deal with a problem only when it actually happens.",
+          "equivalentEs": "ocuparse de eso cuando llegue el momento",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e23-v08",
-          "sourceBlockId": "s10e23-b00060",
-          "expression": "take care of",
+          "sourceBlockId": "s10e23-b00217",
+          "expression": "set up",
           "categories": [
             "phrasal verb"
           ],
-          "definitionEn": "Look after someone or deal with something.",
-          "equivalentEs": "ocuparse de",
+          "definitionEn": "Arrange or establish something.",
+          "equivalentEs": "organizar",
           "reviewStatus": "reviewed"
         }
       ],
@@ -2193,79 +1675,79 @@
       "vocabulary": [
         {
           "id": "s10e24-v01",
+          "sourceBlockId": "s10e24-b00019",
+          "expression": "admonishing",
+          "categories": [
+            "advanced vocabulary"
+          ],
+          "definitionEn": "Reproaching or warning someone firmly.",
+          "equivalentEs": "reprendiendo",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s10e24-v02",
           "sourceBlockId": "s10e24-b00047",
           "expression": "quantum",
           "categories": [
-            "non-obvious word"
+            "advanced vocabulary"
           ],
           "definitionEn": "A discrete amount in physics, especially energy.",
           "equivalentEs": "cuanto",
           "reviewStatus": "reviewed"
         },
         {
-          "id": "s10e24-v02",
-          "sourceBlockId": "s10e24-b00142",
-          "expression": "The point is",
-          "categories": [
-            "idiom"
-          ],
-          "definitionEn": "Used to state the main idea.",
-          "equivalentEs": "la cuestión es",
-          "reviewStatus": "reviewed"
-        },
-        {
           "id": "s10e24-v03",
-          "sourceBlockId": "s10e24-b00234",
-          "expression": "No big deal",
+          "sourceBlockId": "s10e24-b00072",
+          "expression": "articulating",
           "categories": [
-            "idiom"
+            "advanced vocabulary"
           ],
-          "definitionEn": "Something that is not important or difficult.",
-          "equivalentEs": "no es para tanto",
+          "definitionEn": "Having joints that allow connected parts to bend or move.",
+          "equivalentEs": "articulada",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e24-v04",
-          "sourceBlockId": "s10e24-b00076",
-          "expression": "not at all",
+          "sourceBlockId": "s10e24-b00072",
+          "expression": "adaptability",
           "categories": [
-            "idiom"
+            "advanced vocabulary"
           ],
-          "definitionEn": "A strong way to say no or that something did not happen.",
-          "equivalentEs": "en absoluto",
+          "definitionEn": "The ability to adjust to new conditions or uses.",
+          "equivalentEs": "adaptabilidad",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e24-v05",
-          "sourceBlockId": "s10e24-b00204",
-          "expression": "Of course",
+          "sourceBlockId": "s10e24-b00163",
+          "expression": "corresponded",
           "categories": [
-            "collocation"
+            "advanced vocabulary"
           ],
-          "definitionEn": "Used to agree or state something expected.",
-          "equivalentEs": "por supuesto",
+          "definitionEn": "Exchanged letters or messages with someone.",
+          "equivalentEs": "mantuve correspondencia",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e24-v06",
-          "sourceBlockId": "s10e24-b00198",
-          "expression": "have to",
+          "sourceBlockId": "s10e24-b00187",
+          "expression": "inappropriate",
           "categories": [
-            "collocation"
+            "advanced vocabulary"
           ],
-          "definitionEn": "Be required or obliged to do something.",
-          "equivalentEs": "tener que",
+          "definitionEn": "Not suitable or proper in a particular situation.",
+          "equivalentEs": "inapropiado",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s10e24-v07",
-          "sourceBlockId": "s10e24-b00012",
-          "expression": "In fact",
+          "sourceBlockId": "s10e24-b00217",
+          "expression": "bosom",
           "categories": [
-            "collocation"
+            "advanced vocabulary"
           ],
-          "definitionEn": "Used to emphasize or add accurate information.",
-          "equivalentEs": "de hecho",
+          "definitionEn": "A woman’s chest or breasts; a literary or old-fashioned term.",
+          "equivalentEs": "pecho",
           "reviewStatus": "reviewed"
         },
         {

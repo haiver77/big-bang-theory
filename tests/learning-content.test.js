@@ -102,9 +102,46 @@ test('sidecar coverage validation rejects missing, duplicate, and unexpected epi
   );
 });
 
-test('vocabulary expressions must occur in their cited transcript block', () => {
+test('vocabulary accepts only the three reviewed categories and requires Spanish support', () => {
   const episode = readEpisodes()[0];
   const block = episode.blocks.find((candidate) => candidate.type === 'dialogue');
+  const entry = {
+    id: `${episode.id}-v01`,
+    sourceBlockId: block.id,
+    expression: 'So',
+    categories: ['idiom'],
+    definitionEn: 'A test term.',
+    equivalentEs: 'así que',
+    reviewStatus: 'reviewed'
+  };
+  const applyEntry = (vocabularyEntry) => applyLearningContent([episode], {
+    schemaVersion: 1,
+    season: episode.season,
+    episodes: [{
+      episodeId: episode.id,
+      translations: [],
+      notApplicableBlockIds: [],
+      vocabulary: [vocabularyEntry]
+    }]
+  });
+
+  applyEntry({ ...entry, categories: ['collocation'] });
+  assert.ok(validateEpisodes([episode]).some((error) =>
+    error.includes('Incomplete vocabulary record')
+  ));
+
+  applyEntry({ ...entry, equivalentEs: undefined });
+  assert.ok(validateEpisodes([episode]).some((error) =>
+    error.includes('Incomplete vocabulary record')
+  ));
+});
+
+test('vocabulary expressions must occur as exact terms in their cited transcript block', () => {
+  const episode = episodeFromTranscript(
+    's01e01-example.md',
+    '# Season 01 Episode 01: Example\n\n**Sheldon:** He knowingly left.\n'
+  );
+  const block = episode.blocks[0];
   const sidecar = {
     schemaVersion: 1,
     season: episode.season,
@@ -115,10 +152,10 @@ test('vocabulary expressions must occur in their cited transcript block', () => 
       vocabulary: [{
         id: `${episode.id}-v01`,
         sourceBlockId: block.id,
-        expression: 'a phrase absent from this block',
-        categories: ['idiom'],
-        definitionEn: 'A test phrase.',
-        equivalentEs: 'frase de prueba',
+        expression: 'know',
+        categories: ['advanced vocabulary'],
+        definitionEn: 'A test term.',
+        equivalentEs: 'saber',
         reviewStatus: 'reviewed'
       }]
     }]

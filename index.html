@@ -919,10 +919,8 @@ function renderReader() {
         <summary>Vocabulario de este episodio (${vocabulary.length})</summary>
         <ul class="vocabulary-list">${vocabulary.map((entry) => {
           const category = entry.categories.map((item) => ({
-            idiom: 'modismo', 'phrasal verb': 'verbo frasal',
-            'informal expression': 'expresión informal',
-            'non-obvious word': 'palabra poco común',
-            collocation: 'combinación frecuente', grammar: 'gramática', culture: 'cultura'
+          idiom: 'modismo', 'phrasal verb': 'verbo frasal',
+          'advanced vocabulary': 'vocabulario avanzado'
           })[item] || item).join(', ');
           const translation = entry.equivalentEs || entry.explanationEs;
           const usage = entry.explanationEs && entry.equivalentEs

@@ -6,8 +6,7 @@ const VOCABULARY_STATUSES = new Set(['reviewed', 'draft', 'uncertain']);
 const TRANSLATABLE_BLOCK_TYPES = new Set(['dialogue', 'scene_heading', 'stage_direction']);
 const CONTEXT_BLOCK_TYPES = new Set(['scene_heading', 'stage_direction']);
 const VOCABULARY_CATEGORIES = new Set([
-  'idiom', 'phrasal verb', 'informal expression', 'non-obvious word',
-  'collocation', 'grammar', 'culture'
+  'phrasal verb', 'idiom', 'advanced vocabulary'
 ]);
 const EXPECTED_CORPUS_EPISODES = 231;
 const EXPECTED_SEASON_ONE_EPISODES = 17;
