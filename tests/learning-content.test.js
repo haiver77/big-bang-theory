@@ -1,0 +1,159 @@
+const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
+const fs = require('node:fs');
+const path = require('node:path');
+const test = require('node:test');
+const {
+  applyLearningContent,
+  episodeFromTranscript,
+  getEpisodeCoverage,
+  validateEpisodes,
+  validateLearningContentCoverage
+} = require('../scripts/content');
+
+const root = path.resolve(__dirname, '..');
+const transcriptDirectory = path.join(root, 'transcript_original');
+const sidecarDirectory = path.join(root, 'content');
+const packageDirectory = path.join(root, 'public', 'content');
+
+function readEpisodes() {
+  return fs.readdirSync(transcriptDirectory)
+    .filter((filename) => filename.toLowerCase().endsWith('.md'))
+    .map((filename) => episodeFromTranscript(
+      filename,
+      fs.readFileSync(path.join(transcriptDirectory, filename), 'utf8')
+    ))
+    .sort((left, right) => left.season - right.season ||
+      left.episodeNumber - right.episodeNumber);
+}
+
+test('season sidecars cover every source episode with reviewed, source-linked vocabulary', () => {
+  const episodes = readEpisodes();
+  const seasons = [...new Set(episodes.map((episode) => episode.season))];
+
+  for (const season of seasons) {
+    const filename = `season-${String(season).padStart(2, '0')}-learning.json`;
+    const sidecar = JSON.parse(fs.readFileSync(path.join(sidecarDirectory, filename), 'utf8'));
+    assert.equal(sidecar.season, season);
+    validateLearningContentCoverage(episodes, sidecar, season);
+    applyLearningContent(episodes, sidecar);
+  }
+
+  assert.deepEqual(validateEpisodes(episodes), []);
+  for (const episode of episodes) {
+    const coverage = getEpisodeCoverage(episode);
+    assert.ok(coverage.vocabularyComplete, `${episode.id} is below vocabulary coverage`);
+    assert.ok(coverage.reviewedVocabularyCount >= 5, `${episode.id} needs five reviewed terms`);
+    for (const entry of episode.vocabulary) {
+      const block = episode.blocks.find((candidate) => candidate.id === entry.sourceBlockId);
+      assert.ok(block, `${entry.id} has no source block`);
+      assert.ok(
+        block.text.toLocaleLowerCase().includes(entry.expression.toLocaleLowerCase()),
+        `${entry.id} expression is absent from its cited source block`
+      );
+      assert.equal(entry.reviewStatus, 'reviewed');
+      assert.ok(entry.equivalentEs || entry.explanationEs, `${entry.id} needs reviewed Spanish`);
+    }
+  }
+});
+
+test('sidecar coverage validation rejects missing, duplicate, and unexpected episode IDs', () => {
+  const episode = readEpisodes()[0];
+  const complete = {
+    schemaVersion: 1,
+    season: episode.season,
+    episodes: [{
+      episodeId: episode.id,
+      translations: [],
+      vocabulary: [],
+      notApplicableBlockIds: []
+    }]
+  };
+  validateLearningContentCoverage([episode], complete, episode.season);
+
+  assert.throws(
+    () => validateLearningContentCoverage([episode], { ...complete, episodes: [] }, episode.season),
+    /missing/
+  );
+  assert.throws(
+    () => validateLearningContentCoverage([episode], {
+      ...complete,
+      episodes: [complete.episodes[0], complete.episodes[0]]
+    }, episode.season),
+    /duplicate/
+  );
+  assert.throws(
+    () => validateLearningContentCoverage([episode], {
+      ...complete,
+      episodes: [{ ...complete.episodes[0], episodeId: 's99e99' }]
+    }, episode.season),
+    /unexpected/
+  );
+  assert.throws(
+    () => validateLearningContentCoverage([episode], {
+      ...complete,
+      schemaVersion: 2
+    }, episode.season),
+    /schemaVersion 1/
+  );
+  assert.throws(
+    () => validateLearningContentCoverage([episode], complete, episode.season + 1),
+    /declare season/
+  );
+});
+
+test('vocabulary expressions must occur in their cited transcript block', () => {
+  const episode = readEpisodes()[0];
+  const block = episode.blocks.find((candidate) => candidate.type === 'dialogue');
+  const sidecar = {
+    schemaVersion: 1,
+    season: episode.season,
+    episodes: [{
+      episodeId: episode.id,
+      translations: [],
+      notApplicableBlockIds: [],
+      vocabulary: [{
+        id: `${episode.id}-v01`,
+        sourceBlockId: block.id,
+        expression: 'a phrase absent from this block',
+        categories: ['idiom'],
+        definitionEn: 'A test phrase.',
+        equivalentEs: 'frase de prueba',
+        reviewStatus: 'reviewed'
+      }]
+    }]
+  };
+  applyLearningContent([episode], sidecar);
+  assert.ok(validateEpisodes([episode]).some((error) =>
+    error.includes('Vocabulary expression does not occur')
+  ));
+});
+
+test('generated packages include vocabulary and matching SHA-256 integrity data', () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(packageDirectory, 'manifest.json'), 'utf8'));
+  assert.equal(manifest.schemaVersion, 3);
+  assert.equal(manifest.contentVersion, 3);
+
+  for (const season of manifest.seasons) {
+    const packageData = JSON.parse(fs.readFileSync(
+      path.join(packageDirectory, path.basename(season.packageUrl)),
+      'utf8'
+    ));
+    assert.equal(packageData.schemaVersion, 3);
+    assert.equal(packageData.contentVersion, 3);
+    const digest = crypto.createHash('sha256')
+      .update(JSON.stringify(packageData), 'utf8').digest('hex');
+    assert.equal(digest, season.integritySha256);
+    for (const episode of packageData.episodes) {
+      assert.ok(Array.isArray(episode.vocabulary));
+      assert.ok(episode.vocabulary.length >= 5, `${episode.id} is missing package vocabulary`);
+      for (const entry of episode.vocabulary) {
+        assert.ok(episode.blocks.some((block) =>
+          block.id === entry.sourceBlockId &&
+          block.text.toLocaleLowerCase().includes(entry.expression.toLocaleLowerCase())
+        ), `${entry.id} does not link to the package transcript block`);
+      }
+    }
+  }
+});
+

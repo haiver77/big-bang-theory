@@ -1,0 +1,2287 @@
+{
+  "schemaVersion": 1,
+  "season": 9,
+  "episodes": [
+    {
+      "episodeId": "s09e01",
+      "translations": [],
+      "vocabulary": [
+        {
+          "id": "s09e01-v01",
+          "sourceBlockId": "s09e01-b00197",
+          "expression": "on purpose",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Intentionally rather than by accident.",
+          "equivalentEs": "a propósito",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e01-v02",
+          "sourceBlockId": "s09e01-b00038",
+          "expression": "Never mind",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Used to say something is not important or should be forgotten.",
+          "equivalentEs": "no importa",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e01-v03",
+          "sourceBlockId": "s09e01-b00138",
+          "expression": "each other",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used when two or more people do the same thing mutually.",
+          "equivalentEs": "el uno al otro",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e01-v04",
+          "sourceBlockId": "s09e01-b00024",
+          "expression": "of course",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used to agree or state something expected.",
+          "equivalentEs": "por supuesto",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e01-v05",
+          "sourceBlockId": "s09e01-b00215",
+          "expression": "right now",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "At this exact time or without delay.",
+          "equivalentEs": "ahora mismo",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e01-v06",
+          "sourceBlockId": "s09e01-b00129",
+          "expression": "At least",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "No less than a stated amount; used to add a qualification.",
+          "equivalentEs": "al menos",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e01-v07",
+          "sourceBlockId": "s09e01-b00053",
+          "expression": "seem to",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Appear to be or do something.",
+          "equivalentEs": "parecer",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e01-v08",
+          "sourceBlockId": "s09e01-b00092",
+          "expression": "have to",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Be required or obliged to do something.",
+          "equivalentEs": "tener que",
+          "reviewStatus": "reviewed"
+        }
+      ],
+      "notApplicableBlockIds": []
+    },
+    {
+      "episodeId": "s09e02",
+      "translations": [],
+      "vocabulary": [
+        {
+          "id": "s09e02-v01",
+          "sourceBlockId": "s09e02-b00190",
+          "expression": "after all",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Used to add a reason or remind someone of a fact.",
+          "equivalentEs": "después de todo",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e02-v02",
+          "sourceBlockId": "s09e02-b00175",
+          "expression": "no matter",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Used to say that something does not change a result.",
+          "equivalentEs": "no importa",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e02-v03",
+          "sourceBlockId": "s09e02-b00163",
+          "expression": "each other",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used when two or more people do the same thing mutually.",
+          "equivalentEs": "el uno al otro",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e02-v04",
+          "sourceBlockId": "s09e02-b00027",
+          "expression": "would like",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "A polite way to say what someone wants.",
+          "equivalentEs": "quisiera",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e02-v05",
+          "sourceBlockId": "s09e02-b00008",
+          "expression": "Of course",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used to agree or state something expected.",
+          "equivalentEs": "por supuesto",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e02-v06",
+          "sourceBlockId": "s09e02-b00060",
+          "expression": "make sure",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Check or do something so that an outcome is certain.",
+          "equivalentEs": "asegurarse",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e02-v07",
+          "sourceBlockId": "s09e02-b00101",
+          "expression": "right now",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "At this exact time or without delay.",
+          "equivalentEs": "ahora mismo",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e02-v08",
+          "sourceBlockId": "s09e02-b00112",
+          "expression": "have to",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Be required or obliged to do something.",
+          "equivalentEs": "tener que",
+          "reviewStatus": "reviewed"
+        }
+      ],
+      "notApplicableBlockIds": []
+    },
+    {
+      "episodeId": "s09e03",
+      "translations": [],
+      "vocabulary": [
+        {
+          "id": "s09e03-v01",
+          "sourceBlockId": "s09e03-b00193",
+          "expression": "Of course",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used to agree or state something expected.",
+          "equivalentEs": "por supuesto",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e03-v02",
+          "sourceBlockId": "s09e03-b00014",
+          "expression": "Right now",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "At this exact time or without delay.",
+          "equivalentEs": "ahora mismo",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e03-v03",
+          "sourceBlockId": "s09e03-b00109",
+          "expression": "too much",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "More than is wanted or needed.",
+          "equivalentEs": "demasiado",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e03-v04",
+          "sourceBlockId": "s09e03-b00054",
+          "expression": "have to",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Be required or obliged to do something.",
+          "equivalentEs": "tener que",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e03-v05",
+          "sourceBlockId": "s09e03-b00034",
+          "expression": "picked up",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Collected someone or something, or learned something informally.",
+          "equivalentEs": "recogió",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e03-v06",
+          "sourceBlockId": "s09e03-b00046",
+          "expression": "calm down",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Become less upset or excited.",
+          "equivalentEs": "calmarse",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e03-v07",
+          "sourceBlockId": "s09e03-b00093",
+          "expression": "look like",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Have a similar appearance or seem to be something.",
+          "equivalentEs": "parecerse a",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e03-v08",
+          "sourceBlockId": "s09e03-b00152",
+          "expression": "broke up",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Ended a romantic relationship.",
+          "equivalentEs": "terminar con",
+          "explanationEs": "Se refiere a poner fin a una relación.",
+          "reviewStatus": "reviewed"
+        }
+      ],
+      "notApplicableBlockIds": []
+    },
+    {
+      "episodeId": "s09e04",
+      "translations": [],
+      "vocabulary": [
+        {
+          "id": "s09e04-v01",
+          "sourceBlockId": "s09e04-b00194",
+          "expression": "By the way",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "A phrase used to introduce a related or additional point.",
+          "equivalentEs": "por cierto",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e04-v02",
+          "sourceBlockId": "s09e04-b00018",
+          "expression": "Of course",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used to agree or state something expected.",
+          "equivalentEs": "por supuesto",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e04-v03",
+          "sourceBlockId": "s09e04-b00027",
+          "expression": "right now",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "At this exact time or without delay.",
+          "equivalentEs": "ahora mismo",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e04-v04",
+          "sourceBlockId": "s09e04-b00067",
+          "expression": "have to",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Be required or obliged to do something.",
+          "equivalentEs": "tener que",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e04-v05",
+          "sourceBlockId": "s09e04-b00057",
+          "expression": "put together",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Assemble separate parts into a whole.",
+          "equivalentEs": "armar",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e04-v06",
+          "sourceBlockId": "s09e04-b00144",
+          "expression": "figure out",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Understand or solve something through thought.",
+          "equivalentEs": "descifrar",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e04-v07",
+          "sourceBlockId": "s09e04-b00078",
+          "expression": "worked out",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Found a solution or reached a successful result.",
+          "equivalentEs": "resolvió",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e04-v08",
+          "sourceBlockId": "s09e04-b00026",
+          "expression": "look at",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Direct your eyes or attention toward something.",
+          "equivalentEs": "mirar",
+          "reviewStatus": "reviewed"
+        }
+      ],
+      "notApplicableBlockIds": []
+    },
+    {
+      "episodeId": "s09e05",
+      "translations": [],
+      "vocabulary": [
+        {
+          "id": "s09e05-v01",
+          "sourceBlockId": "s09e05-b00128",
+          "expression": "By the way",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "A phrase used to introduce a related or additional point.",
+          "equivalentEs": "por cierto",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e05-v02",
+          "sourceBlockId": "s09e05-b00036",
+          "expression": "so far",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Up to the present time.",
+          "equivalentEs": "hasta ahora",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e05-v03",
+          "sourceBlockId": "s09e05-b00119",
+          "expression": "That is why",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Introduces the reason for a result.",
+          "equivalentEs": "por eso",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e05-v04",
+          "sourceBlockId": "s09e05-b00119",
+          "expression": "take place",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Happen at a particular time or location.",
+          "equivalentEs": "tener lugar",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e05-v05",
+          "sourceBlockId": "s09e05-b00109",
+          "expression": "Of course",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used to agree or state something expected.",
+          "equivalentEs": "por supuesto",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e05-v06",
+          "sourceBlockId": "s09e05-b00039",
+          "expression": "make sure",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Check or do something so that an outcome is certain.",
+          "equivalentEs": "asegurarse",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e05-v07",
+          "sourceBlockId": "s09e05-b00010",
+          "expression": "right now",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "At this exact time or without delay.",
+          "equivalentEs": "ahora mismo",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e05-v08",
+          "sourceBlockId": "s09e05-b00053",
+          "expression": "as well",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "In addition to something else.",
+          "equivalentEs": "también",
+          "reviewStatus": "reviewed"
+        }
+      ],
+      "notApplicableBlockIds": []
+    },
+    {
+      "episodeId": "s09e06",
+      "translations": [],
+      "vocabulary": [
+        {
+          "id": "s09e06-v01",
+          "sourceBlockId": "s09e06-b00143",
+          "expression": "hypothesis",
+          "categories": [
+            "non-obvious word"
+          ],
+          "definitionEn": "A proposed explanation that can be tested.",
+          "equivalentEs": "hipótesis",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e06-v02",
+          "sourceBlockId": "s09e06-b00019",
+          "expression": "excitation",
+          "categories": [
+            "non-obvious word"
+          ],
+          "definitionEn": "A state in which a system has gained energy.",
+          "equivalentEs": "excitación",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e06-v03",
+          "sourceBlockId": "s09e06-b00075",
+          "expression": "electron",
+          "categories": [
+            "non-obvious word"
+          ],
+          "definitionEn": "A negatively charged particle in an atom.",
+          "equivalentEs": "electrón",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e06-v04",
+          "sourceBlockId": "s09e06-b00019",
+          "expression": "quantum",
+          "categories": [
+            "non-obvious word"
+          ],
+          "definitionEn": "A discrete amount in physics, especially energy.",
+          "equivalentEs": "cuanto",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e06-v05",
+          "sourceBlockId": "s09e06-b00006",
+          "expression": "vortex",
+          "categories": [
+            "non-obvious word"
+          ],
+          "definitionEn": "A mass of fluid or air spinning around a center.",
+          "equivalentEs": "vórtice",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e06-v06",
+          "sourceBlockId": "s09e06-b00123",
+          "expression": "the point is",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Used to state the main idea.",
+          "equivalentEs": "la cuestión es",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e06-v07",
+          "sourceBlockId": "s09e06-b00163",
+          "expression": "make fun of",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Mock or tease someone.",
+          "equivalentEs": "burlarse de",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e06-v08",
+          "sourceBlockId": "s09e06-b00231",
+          "expression": "never mind",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Used to say something is not important or should be forgotten.",
+          "equivalentEs": "no importa",
+          "reviewStatus": "reviewed"
+        }
+      ],
+      "notApplicableBlockIds": []
+    },
+    {
+      "episodeId": "s09e07",
+      "translations": [],
+      "vocabulary": [
+        {
+          "id": "s09e07-v01",
+          "sourceBlockId": "s09e07-b00156",
+          "expression": "The point is",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Used to state the main idea.",
+          "equivalentEs": "la cuestión es",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e07-v02",
+          "sourceBlockId": "s09e07-b00028",
+          "expression": "Never mind",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Used to say something is not important or should be forgotten.",
+          "equivalentEs": "no importa",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e07-v03",
+          "sourceBlockId": "s09e07-b00050",
+          "expression": "not at all",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "A strong way to say no or that something did not happen.",
+          "equivalentEs": "en absoluto",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e07-v04",
+          "sourceBlockId": "s09e07-b00024",
+          "expression": "of course",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used to agree or state something expected.",
+          "equivalentEs": "por supuesto",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e07-v05",
+          "sourceBlockId": "s09e07-b00018",
+          "expression": "right now",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "At this exact time or without delay.",
+          "equivalentEs": "ahora mismo",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e07-v06",
+          "sourceBlockId": "s09e07-b00079",
+          "expression": "have to",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Be required or obliged to do something.",
+          "equivalentEs": "tener que",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e07-v07",
+          "sourceBlockId": "s09e07-b00158",
+          "expression": "In fact",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used to emphasize or add accurate information.",
+          "equivalentEs": "de hecho",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e07-v08",
+          "sourceBlockId": "s09e07-b00119",
+          "expression": "worked out",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Found a solution or reached a successful result.",
+          "equivalentEs": "resolvió",
+          "reviewStatus": "reviewed"
+        }
+      ],
+      "notApplicableBlockIds": []
+    },
+    {
+      "episodeId": "s09e08",
+      "translations": [],
+      "vocabulary": [
+        {
+          "id": "s09e08-v01",
+          "sourceBlockId": "s09e08-b00197",
+          "expression": "never mind",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Used to say something is not important or should be forgotten.",
+          "equivalentEs": "no importa",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e08-v02",
+          "sourceBlockId": "s09e08-b00165",
+          "expression": "no matter",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Used to say that something does not change a result.",
+          "equivalentEs": "no importa",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e08-v03",
+          "sourceBlockId": "s09e08-b00240",
+          "expression": "in common",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Shared by two or more people or things.",
+          "equivalentEs": "en común",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e08-v04",
+          "sourceBlockId": "s09e08-b00100",
+          "expression": "Right now",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "At this exact time or without delay.",
+          "equivalentEs": "ahora mismo",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e08-v05",
+          "sourceBlockId": "s09e08-b00238",
+          "expression": "at least",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "No less than a stated amount; used to add a qualification.",
+          "equivalentEs": "al menos",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e08-v06",
+          "sourceBlockId": "s09e08-b00111",
+          "expression": "too much",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "More than is wanted or needed.",
+          "equivalentEs": "demasiado",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e08-v07",
+          "sourceBlockId": "s09e08-b00052",
+          "expression": "one more",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "An additional one.",
+          "equivalentEs": "uno más",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e08-v08",
+          "sourceBlockId": "s09e08-b00160",
+          "expression": "have to",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Be required or obliged to do something.",
+          "equivalentEs": "tener que",
+          "reviewStatus": "reviewed"
+        }
+      ],
+      "notApplicableBlockIds": []
+    },
+    {
+      "episodeId": "s09e09",
+      "translations": [],
+      "vocabulary": [
+        {
+          "id": "s09e09-v01",
+          "sourceBlockId": "s09e09-b00226",
+          "expression": "A little bit",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "A small amount or degree.",
+          "equivalentEs": "un poco",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e09-v02",
+          "sourceBlockId": "s09e09-b00028",
+          "expression": "each other",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used when two or more people do the same thing mutually.",
+          "equivalentEs": "el uno al otro",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e09-v03",
+          "sourceBlockId": "s09e09-b00214",
+          "expression": "have to",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Be required or obliged to do something.",
+          "equivalentEs": "tener que",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e09-v04",
+          "sourceBlockId": "s09e09-b00009",
+          "expression": "sound like",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Seem likely or have a particular sound.",
+          "equivalentEs": "sonar como",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e09-v05",
+          "sourceBlockId": "s09e09-b00049",
+          "expression": "come back",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Return to a place or situation.",
+          "equivalentEs": "volver",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e09-v06",
+          "sourceBlockId": "s09e09-b00119",
+          "expression": "look like",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Have a similar appearance or seem to be something.",
+          "equivalentEs": "parecerse a",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e09-v07",
+          "sourceBlockId": "s09e09-b00028",
+          "expression": "find out",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Discover information that was not known.",
+          "equivalentEs": "averiguar",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e09-v08",
+          "sourceBlockId": "s09e09-b00189",
+          "expression": "get back",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Return to a place or resume something.",
+          "equivalentEs": "volver",
+          "reviewStatus": "reviewed"
+        }
+      ],
+      "notApplicableBlockIds": []
+    },
+    {
+      "episodeId": "s09e10",
+      "translations": [],
+      "vocabulary": [
+        {
+          "id": "s09e10-v01",
+          "sourceBlockId": "s09e10-b00061",
+          "expression": "take a break",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Stop an activity for a short time to rest.",
+          "equivalentEs": "tomarse un descanso",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e10-v02",
+          "sourceBlockId": "s09e10-b00182",
+          "expression": "Of course",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used to agree or state something expected.",
+          "equivalentEs": "por supuesto",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e10-v03",
+          "sourceBlockId": "s09e10-b00088",
+          "expression": "right now",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "At this exact time or without delay.",
+          "equivalentEs": "ahora mismo",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e10-v04",
+          "sourceBlockId": "s09e10-b00017",
+          "expression": "have to",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Be required or obliged to do something.",
+          "equivalentEs": "tener que",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e10-v05",
+          "sourceBlockId": "s09e10-b00101",
+          "expression": "take care of",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Look after someone or deal with something.",
+          "equivalentEs": "ocuparse de",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e10-v06",
+          "sourceBlockId": "s09e10-b00131",
+          "expression": "check out",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Look at or examine something.",
+          "equivalentEs": "echar un vistazo",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e10-v07",
+          "sourceBlockId": "s09e10-b00012",
+          "expression": "get back",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Return to a place or resume something.",
+          "equivalentEs": "volver",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e10-v08",
+          "sourceBlockId": "s09e10-b00119",
+          "expression": "Look at",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Direct your eyes or attention toward something.",
+          "equivalentEs": "mirar",
+          "reviewStatus": "reviewed"
+        }
+      ],
+      "notApplicableBlockIds": []
+    },
+    {
+      "episodeId": "s09e11",
+      "translations": [],
+      "vocabulary": [
+        {
+          "id": "s09e11-v01",
+          "sourceBlockId": "s09e11-b00004",
+          "expression": "EXCITATION",
+          "categories": [
+            "non-obvious word"
+          ],
+          "definitionEn": "A state in which a system has gained energy.",
+          "equivalentEs": "excitación",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e11-v02",
+          "sourceBlockId": "s09e11-b00059",
+          "expression": "Proton",
+          "categories": [
+            "non-obvious word"
+          ],
+          "definitionEn": "A positively charged particle in an atom.",
+          "equivalentEs": "protón",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e11-v03",
+          "sourceBlockId": "s09e11-b00208",
+          "expression": "No matter",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Used to say that something does not change a result.",
+          "equivalentEs": "no importa",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e11-v04",
+          "sourceBlockId": "s09e11-b00086",
+          "expression": "so far",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Up to the present time.",
+          "equivalentEs": "hasta ahora",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e11-v05",
+          "sourceBlockId": "s09e11-b00092",
+          "expression": "each other",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used when two or more people do the same thing mutually.",
+          "equivalentEs": "el uno al otro",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e11-v06",
+          "sourceBlockId": "s09e11-b00196",
+          "expression": "Of course",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used to agree or state something expected.",
+          "equivalentEs": "por supuesto",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e11-v07",
+          "sourceBlockId": "s09e11-b00104",
+          "expression": "make sure",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Check or do something so that an outcome is certain.",
+          "equivalentEs": "asegurarse",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e11-v08",
+          "sourceBlockId": "s09e11-b00192",
+          "expression": "right now",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "At this exact time or without delay.",
+          "equivalentEs": "ahora mismo",
+          "reviewStatus": "reviewed"
+        }
+      ],
+      "notApplicableBlockIds": []
+    },
+    {
+      "episodeId": "s09e12",
+      "translations": [],
+      "vocabulary": [
+        {
+          "id": "s09e12-v01",
+          "sourceBlockId": "s09e12-b00137",
+          "expression": "gravity",
+          "categories": [
+            "non-obvious word"
+          ],
+          "definitionEn": "The force that attracts objects toward one another.",
+          "equivalentEs": "gravedad",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e12-v02",
+          "sourceBlockId": "s09e12-b00149",
+          "expression": "make fun of",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Mock or tease someone.",
+          "equivalentEs": "burlarse de",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e12-v03",
+          "sourceBlockId": "s09e12-b00096",
+          "expression": "by the way",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "A phrase used to introduce a related or additional point.",
+          "equivalentEs": "por cierto",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e12-v04",
+          "sourceBlockId": "s09e12-b00173",
+          "expression": "no matter",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Used to say that something does not change a result.",
+          "equivalentEs": "no importa",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e12-v05",
+          "sourceBlockId": "s09e12-b00180",
+          "expression": "Of course",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used to agree or state something expected.",
+          "equivalentEs": "por supuesto",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e12-v06",
+          "sourceBlockId": "s09e12-b00240",
+          "expression": "too much",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "More than is wanted or needed.",
+          "equivalentEs": "demasiado",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e12-v07",
+          "sourceBlockId": "s09e12-b00247",
+          "expression": "as well",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "In addition to something else.",
+          "equivalentEs": "también",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e12-v08",
+          "sourceBlockId": "s09e12-b00060",
+          "expression": "have to",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Be required or obliged to do something.",
+          "equivalentEs": "tener que",
+          "reviewStatus": "reviewed"
+        }
+      ],
+      "notApplicableBlockIds": []
+    },
+    {
+      "episodeId": "s09e13",
+      "translations": [],
+      "vocabulary": [
+        {
+          "id": "s09e13-v01",
+          "sourceBlockId": "s09e13-b00237",
+          "expression": "At the moment",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "At the present time.",
+          "equivalentEs": "en este momento",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e13-v02",
+          "sourceBlockId": "s09e13-b00170",
+          "expression": "the point is",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Used to state the main idea.",
+          "equivalentEs": "la cuestión es",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e13-v03",
+          "sourceBlockId": "s09e13-b00035",
+          "expression": "take a look",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Look at something briefly.",
+          "equivalentEs": "echar un vistazo",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e13-v04",
+          "sourceBlockId": "s09e13-b00210",
+          "expression": "would like",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "A polite way to say what someone wants.",
+          "equivalentEs": "quisiera",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e13-v05",
+          "sourceBlockId": "s09e13-b00162",
+          "expression": "Of course",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used to agree or state something expected.",
+          "equivalentEs": "por supuesto",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e13-v06",
+          "sourceBlockId": "s09e13-b00218",
+          "expression": "one more",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "An additional one.",
+          "equivalentEs": "uno más",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e13-v07",
+          "sourceBlockId": "s09e13-b00085",
+          "expression": "have to",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Be required or obliged to do something.",
+          "equivalentEs": "tener que",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e13-v08",
+          "sourceBlockId": "s09e13-b00110",
+          "expression": "take care of",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Look after someone or deal with something.",
+          "equivalentEs": "ocuparse de",
+          "reviewStatus": "reviewed"
+        }
+      ],
+      "notApplicableBlockIds": []
+    },
+    {
+      "episodeId": "s09e14",
+      "translations": [],
+      "vocabulary": [
+        {
+          "id": "s09e14-v01",
+          "sourceBlockId": "s09e14-b00167",
+          "expression": "No big deal",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Something that is not important or difficult.",
+          "equivalentEs": "no es para tanto",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e14-v02",
+          "sourceBlockId": "s09e14-b00085",
+          "expression": "by the way",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "A phrase used to introduce a related or additional point.",
+          "equivalentEs": "por cierto",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e14-v03",
+          "sourceBlockId": "s09e14-b00192",
+          "expression": "so far",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Up to the present time.",
+          "equivalentEs": "hasta ahora",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e14-v04",
+          "sourceBlockId": "s09e14-b00065",
+          "expression": "each other",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used when two or more people do the same thing mutually.",
+          "equivalentEs": "el uno al otro",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e14-v05",
+          "sourceBlockId": "s09e14-b00230",
+          "expression": "would like",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "A polite way to say what someone wants.",
+          "equivalentEs": "quisiera",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e14-v06",
+          "sourceBlockId": "s09e14-b00062",
+          "expression": "Of course",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used to agree or state something expected.",
+          "equivalentEs": "por supuesto",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e14-v07",
+          "sourceBlockId": "s09e14-b00137",
+          "expression": "have to",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Be required or obliged to do something.",
+          "equivalentEs": "tener que",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e14-v08",
+          "sourceBlockId": "s09e14-b00042",
+          "expression": "In fact",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used to emphasize or add accurate information.",
+          "equivalentEs": "de hecho",
+          "reviewStatus": "reviewed"
+        }
+      ],
+      "notApplicableBlockIds": []
+    },
+    {
+      "episodeId": "s09e15",
+      "translations": [],
+      "vocabulary": [
+        {
+          "id": "s09e15-v01",
+          "sourceBlockId": "s09e15-b00020",
+          "expression": "by accident",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Without intending to do it.",
+          "equivalentEs": "por accidente",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e15-v02",
+          "sourceBlockId": "s09e15-b00086",
+          "expression": "Never mind",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Used to say something is not important or should be forgotten.",
+          "equivalentEs": "no importa",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e15-v03",
+          "sourceBlockId": "s09e15-b00180",
+          "expression": "right away",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Immediately or without delay.",
+          "equivalentEs": "enseguida",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e15-v04",
+          "sourceBlockId": "s09e15-b00142",
+          "expression": "by myself",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Alone or without help from another person.",
+          "equivalentEs": "solo",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e15-v05",
+          "sourceBlockId": "s09e15-b00244",
+          "expression": "take a break",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Stop an activity for a short time to rest.",
+          "equivalentEs": "tomarse un descanso",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e15-v06",
+          "sourceBlockId": "s09e15-b00012",
+          "expression": "each other",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used when two or more people do the same thing mutually.",
+          "equivalentEs": "el uno al otro",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e15-v07",
+          "sourceBlockId": "s09e15-b00179",
+          "expression": "would like",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "A polite way to say what someone wants.",
+          "equivalentEs": "quisiera",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e15-v08",
+          "sourceBlockId": "s09e15-b00152",
+          "expression": "Of course",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used to agree or state something expected.",
+          "equivalentEs": "por supuesto",
+          "reviewStatus": "reviewed"
+        }
+      ],
+      "notApplicableBlockIds": []
+    },
+    {
+      "episodeId": "s09e16",
+      "translations": [],
+      "vocabulary": [
+        {
+          "id": "s09e16-v01",
+          "sourceBlockId": "s09e16-b00122",
+          "expression": "quantum",
+          "categories": [
+            "non-obvious word"
+          ],
+          "definitionEn": "A discrete amount in physics, especially energy.",
+          "equivalentEs": "cuanto",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e16-v02",
+          "sourceBlockId": "s09e16-b00057",
+          "expression": "of course",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used to agree or state something expected.",
+          "equivalentEs": "por supuesto",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e16-v03",
+          "sourceBlockId": "s09e16-b00073",
+          "expression": "right now",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "At this exact time or without delay.",
+          "equivalentEs": "ahora mismo",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e16-v04",
+          "sourceBlockId": "s09e16-b00061",
+          "expression": "too much",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "More than is wanted or needed.",
+          "equivalentEs": "demasiado",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e16-v05",
+          "sourceBlockId": "s09e16-b00044",
+          "expression": "have to",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Be required or obliged to do something.",
+          "equivalentEs": "tener que",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e16-v06",
+          "sourceBlockId": "s09e16-b00101",
+          "expression": "come up with",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Think of or produce an idea or plan.",
+          "equivalentEs": "ocurrírsele",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e16-v07",
+          "sourceBlockId": "s09e16-b00103",
+          "expression": "came up with",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Thought of or produced an idea or plan.",
+          "equivalentEs": "se le ocurrió",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e16-v08",
+          "sourceBlockId": "s09e16-b00020",
+          "expression": "Calm down",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Become less upset or excited.",
+          "equivalentEs": "calmarse",
+          "reviewStatus": "reviewed"
+        }
+      ],
+      "notApplicableBlockIds": []
+    },
+    {
+      "episodeId": "s09e17",
+      "translations": [],
+      "vocabulary": [
+        {
+          "id": "s09e17-v01",
+          "sourceBlockId": "s09e17-b00102",
+          "expression": "to be fair",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Used to introduce a balanced or reasonable point.",
+          "equivalentEs": "siendo justos",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e17-v02",
+          "sourceBlockId": "s09e17-b00158",
+          "expression": "each other",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used when two or more people do the same thing mutually.",
+          "equivalentEs": "el uno al otro",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e17-v03",
+          "sourceBlockId": "s09e17-b00087",
+          "expression": "of course",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used to agree or state something expected.",
+          "equivalentEs": "por supuesto",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e17-v04",
+          "sourceBlockId": "s09e17-b00056",
+          "expression": "make sure",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Check or do something so that an outcome is certain.",
+          "equivalentEs": "asegurarse",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e17-v05",
+          "sourceBlockId": "s09e17-b00130",
+          "expression": "too much",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "More than is wanted or needed.",
+          "equivalentEs": "demasiado",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e17-v06",
+          "sourceBlockId": "s09e17-b00007",
+          "expression": "have to",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Be required or obliged to do something.",
+          "equivalentEs": "tener que",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e17-v07",
+          "sourceBlockId": "s09e17-b00082",
+          "expression": "showed up",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Arrived or appeared somewhere.",
+          "equivalentEs": "se presentó",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e17-v08",
+          "sourceBlockId": "s09e17-b00150",
+          "expression": "come back",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Return to a place or situation.",
+          "equivalentEs": "volver",
+          "reviewStatus": "reviewed"
+        }
+      ],
+      "notApplicableBlockIds": []
+    },
+    {
+      "episodeId": "s09e18",
+      "translations": [],
+      "vocabulary": [
+        {
+          "id": "s09e18-v01",
+          "sourceBlockId": "s09e18-b00242",
+          "expression": "As a matter of fact",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Used to introduce a fact that may be surprising.",
+          "equivalentEs": "de hecho",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e18-v02",
+          "sourceBlockId": "s09e18-b00192",
+          "expression": "make fun of",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Mock or tease someone.",
+          "equivalentEs": "burlarse de",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e18-v03",
+          "sourceBlockId": "s09e18-b00137",
+          "expression": "to be fair",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Used to introduce a balanced or reasonable point.",
+          "equivalentEs": "siendo justos",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e18-v04",
+          "sourceBlockId": "s09e18-b00078",
+          "expression": "Of course",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used to agree or state something expected.",
+          "equivalentEs": "por supuesto",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e18-v05",
+          "sourceBlockId": "s09e18-b00151",
+          "expression": "make sure",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Check or do something so that an outcome is certain.",
+          "equivalentEs": "asegurarse",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e18-v06",
+          "sourceBlockId": "s09e18-b00116",
+          "expression": "right now",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "At this exact time or without delay.",
+          "equivalentEs": "ahora mismo",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e18-v07",
+          "sourceBlockId": "s09e18-b00067",
+          "expression": "too much",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "More than is wanted or needed.",
+          "equivalentEs": "demasiado",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e18-v08",
+          "sourceBlockId": "s09e18-b00108",
+          "expression": "seem to",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Appear to be or do something.",
+          "equivalentEs": "parecer",
+          "reviewStatus": "reviewed"
+        }
+      ],
+      "notApplicableBlockIds": []
+    },
+    {
+      "episodeId": "s09e19",
+      "translations": [],
+      "vocabulary": [
+        {
+          "id": "s09e19-v01",
+          "sourceBlockId": "s09e19-b00074",
+          "expression": "for a change",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Unlike what usually happens.",
+          "equivalentEs": "por variar",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e19-v02",
+          "sourceBlockId": "s09e19-b00038",
+          "expression": "after all",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Used to add a reason or remind someone of a fact.",
+          "equivalentEs": "después de todo",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e19-v03",
+          "sourceBlockId": "s09e19-b00205",
+          "expression": "a little bit",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "A small amount or degree.",
+          "equivalentEs": "un poco",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e19-v04",
+          "sourceBlockId": "s09e19-b00180",
+          "expression": "would like",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "A polite way to say what someone wants.",
+          "equivalentEs": "quisiera",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e19-v05",
+          "sourceBlockId": "s09e19-b00053",
+          "expression": "make sure",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Check or do something so that an outcome is certain.",
+          "equivalentEs": "asegurarse",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e19-v06",
+          "sourceBlockId": "s09e19-b00115",
+          "expression": "at least",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "No less than a stated amount; used to add a qualification.",
+          "equivalentEs": "al menos",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e19-v07",
+          "sourceBlockId": "s09e19-b00100",
+          "expression": "have to",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Be required or obliged to do something.",
+          "equivalentEs": "tener que",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e19-v08",
+          "sourceBlockId": "s09e19-b00142",
+          "expression": "come up with",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Think of or produce an idea or plan.",
+          "equivalentEs": "ocurrírsele",
+          "reviewStatus": "reviewed"
+        }
+      ],
+      "notApplicableBlockIds": []
+    },
+    {
+      "episodeId": "s09e20",
+      "translations": [],
+      "vocabulary": [
+        {
+          "id": "s09e20-v01",
+          "sourceBlockId": "s09e20-b00144",
+          "expression": "To be fair",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Used to introduce a balanced or reasonable point.",
+          "equivalentEs": "siendo justos",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e20-v02",
+          "sourceBlockId": "s09e20-b00179",
+          "expression": "in trouble",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "In a difficult situation or likely to be punished.",
+          "equivalentEs": "en problemas",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e20-v03",
+          "sourceBlockId": "s09e20-b00101",
+          "expression": "each other",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used when two or more people do the same thing mutually.",
+          "equivalentEs": "el uno al otro",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e20-v04",
+          "sourceBlockId": "s09e20-b00129",
+          "expression": "of course",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used to agree or state something expected.",
+          "equivalentEs": "por supuesto",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e20-v05",
+          "sourceBlockId": "s09e20-b00200",
+          "expression": "right now",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "At this exact time or without delay.",
+          "equivalentEs": "ahora mismo",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e20-v06",
+          "sourceBlockId": "s09e20-b00109",
+          "expression": "have to",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Be required or obliged to do something.",
+          "equivalentEs": "tener que",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e20-v07",
+          "sourceBlockId": "s09e20-b00182",
+          "expression": "come up with",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Think of or produce an idea or plan.",
+          "equivalentEs": "ocurrírsele",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e20-v08",
+          "sourceBlockId": "s09e20-b00177",
+          "expression": "bring back",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Return something or cause a memory to return.",
+          "equivalentEs": "devolver",
+          "reviewStatus": "reviewed"
+        }
+      ],
+      "notApplicableBlockIds": []
+    },
+    {
+      "episodeId": "s09e21",
+      "translations": [],
+      "vocabulary": [
+        {
+          "id": "s09e21-v01",
+          "sourceBlockId": "s09e21-b00026",
+          "expression": "by the way",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "A phrase used to introduce a related or additional point.",
+          "equivalentEs": "por cierto",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e21-v02",
+          "sourceBlockId": "s09e21-b00043",
+          "expression": "Of course",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used to agree or state something expected.",
+          "equivalentEs": "por supuesto",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e21-v03",
+          "sourceBlockId": "s09e21-b00045",
+          "expression": "make sure",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Check or do something so that an outcome is certain.",
+          "equivalentEs": "asegurarse",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e21-v04",
+          "sourceBlockId": "s09e21-b00095",
+          "expression": "too much",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "More than is wanted or needed.",
+          "equivalentEs": "demasiado",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e21-v05",
+          "sourceBlockId": "s09e21-b00030",
+          "expression": "have to",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Be required or obliged to do something.",
+          "equivalentEs": "tener que",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e21-v06",
+          "sourceBlockId": "s09e21-b00167",
+          "expression": "put up with",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Tolerate something unpleasant.",
+          "equivalentEs": "soportar",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e21-v07",
+          "sourceBlockId": "s09e21-b00028",
+          "expression": "bring up",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Start talking about a subject.",
+          "equivalentEs": "mencionar",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e21-v08",
+          "sourceBlockId": "s09e21-b00093",
+          "expression": "look at",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Direct your eyes or attention toward something.",
+          "equivalentEs": "mirar",
+          "reviewStatus": "reviewed"
+        }
+      ],
+      "notApplicableBlockIds": []
+    },
+    {
+      "episodeId": "s09e22",
+      "translations": [],
+      "vocabulary": [
+        {
+          "id": "s09e22-v01",
+          "sourceBlockId": "s09e22-b00155",
+          "expression": "quantum",
+          "categories": [
+            "non-obvious word"
+          ],
+          "definitionEn": "A discrete amount in physics, especially energy.",
+          "equivalentEs": "cuanto",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e22-v02",
+          "sourceBlockId": "s09e22-b00192",
+          "expression": "a little bit",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "A small amount or degree.",
+          "equivalentEs": "un poco",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e22-v03",
+          "sourceBlockId": "s09e22-b00043",
+          "expression": "each other",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used when two or more people do the same thing mutually.",
+          "equivalentEs": "el uno al otro",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e22-v04",
+          "sourceBlockId": "s09e22-b00023",
+          "expression": "Of course",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used to agree or state something expected.",
+          "equivalentEs": "por supuesto",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e22-v05",
+          "sourceBlockId": "s09e22-b00033",
+          "expression": "right now",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "At this exact time or without delay.",
+          "equivalentEs": "ahora mismo",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e22-v06",
+          "sourceBlockId": "s09e22-b00272",
+          "expression": "Too much",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "More than is wanted or needed.",
+          "equivalentEs": "demasiado",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e22-v07",
+          "sourceBlockId": "s09e22-b00146",
+          "expression": "one more",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "An additional one.",
+          "equivalentEs": "uno más",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e22-v08",
+          "sourceBlockId": "s09e22-b00016",
+          "expression": "have to",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Be required or obliged to do something.",
+          "equivalentEs": "tener que",
+          "reviewStatus": "reviewed"
+        }
+      ],
+      "notApplicableBlockIds": []
+    },
+    {
+      "episodeId": "s09e23",
+      "translations": [],
+      "vocabulary": [
+        {
+          "id": "s09e23-v01",
+          "sourceBlockId": "s09e23-b00017",
+          "expression": "atom",
+          "categories": [
+            "non-obvious word"
+          ],
+          "definitionEn": "The smallest unit of an element that retains its properties.",
+          "equivalentEs": "átomo",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e23-v02",
+          "sourceBlockId": "s09e23-b00209",
+          "expression": "As a matter of fact",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Used to introduce a fact that may be surprising.",
+          "equivalentEs": "de hecho",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e23-v03",
+          "sourceBlockId": "s09e23-b00160",
+          "expression": "make fun of",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Mock or tease someone.",
+          "equivalentEs": "burlarse de",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e23-v04",
+          "sourceBlockId": "s09e23-b00027",
+          "expression": "by myself",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Alone or without help from another person.",
+          "equivalentEs": "solo",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e23-v05",
+          "sourceBlockId": "s09e23-b00085",
+          "expression": "right now",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "At this exact time or without delay.",
+          "equivalentEs": "ahora mismo",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e23-v06",
+          "sourceBlockId": "s09e23-b00244",
+          "expression": "one more",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "An additional one.",
+          "equivalentEs": "uno más",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e23-v07",
+          "sourceBlockId": "s09e23-b00193",
+          "expression": "as well",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "In addition to something else.",
+          "equivalentEs": "también",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e23-v08",
+          "sourceBlockId": "s09e23-b00065",
+          "expression": "have to",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Be required or obliged to do something.",
+          "equivalentEs": "tener que",
+          "reviewStatus": "reviewed"
+        }
+      ],
+      "notApplicableBlockIds": []
+    },
+    {
+      "episodeId": "s09e24",
+      "translations": [],
+      "vocabulary": [
+        {
+          "id": "s09e24-v01",
+          "sourceBlockId": "s09e24-b00056",
+          "expression": "quantum",
+          "categories": [
+            "non-obvious word"
+          ],
+          "definitionEn": "A discrete amount in physics, especially energy.",
+          "equivalentEs": "cuanto",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e24-v02",
+          "sourceBlockId": "s09e24-b00056",
+          "expression": "vortex",
+          "categories": [
+            "non-obvious word"
+          ],
+          "definitionEn": "A mass of fluid or air spinning around a center.",
+          "equivalentEs": "vórtice",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e24-v03",
+          "sourceBlockId": "s09e24-b00186",
+          "expression": "in the first place",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Used to explain the original reason or situation.",
+          "equivalentEs": "en primer lugar",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e24-v04",
+          "sourceBlockId": "s09e24-b00233",
+          "expression": "each other",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used when two or more people do the same thing mutually.",
+          "equivalentEs": "el uno al otro",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e24-v05",
+          "sourceBlockId": "s09e24-b00247",
+          "expression": "would like",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "A polite way to say what someone wants.",
+          "equivalentEs": "quisiera",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e24-v06",
+          "sourceBlockId": "s09e24-b00065",
+          "expression": "of course",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Used to agree or state something expected.",
+          "equivalentEs": "por supuesto",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e24-v07",
+          "sourceBlockId": "s09e24-b00161",
+          "expression": "right now",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "At this exact time or without delay.",
+          "equivalentEs": "ahora mismo",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e24-v08",
+          "sourceBlockId": "s09e24-b00023",
+          "expression": "have to",
+          "categories": [
+            "collocation"
+          ],
+          "definitionEn": "Be required or obliged to do something.",
+          "equivalentEs": "tener que",
+          "reviewStatus": "reviewed"
+        }
+      ],
+      "notApplicableBlockIds": []
+    }
+  ]
+}

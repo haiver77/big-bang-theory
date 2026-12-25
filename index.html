@@ -75,6 +75,13 @@ h2 { font-size: 1.32rem; letter-spacing: -.025em; }
 .reader-progress > span { display: block; height: 100%; border-radius: inherit; background: var(--teal); transition: width .15s linear; }
 .progress-label { margin-bottom: 24px; }
 .selection-hint { margin: -12px 0 20px; }
+.vocabulary { margin: 0 auto 22px; width: min(100%, 760px); border: 1px solid var(--line); border-radius: 13px; background: var(--surface); }
+.vocabulary summary { padding: 12px 15px; color: var(--teal); font-weight: 750; cursor: pointer; }
+.vocabulary-list { display: grid; gap: 10px; margin: 0; padding: 0 15px 15px; list-style: none; }
+.vocabulary-entry { padding-top: 10px; border-top: 1px solid var(--line); }
+.vocabulary-entry strong { display: block; }
+.vocabulary-entry p { margin: 3px 0 0; color: var(--muted); font-size: .9rem; }
+.vocabulary-notice { width: min(100%, 760px); margin: 0 auto 20px; }
 .transcript { width: min(100%, 760px); margin: 0 auto; font-size: calc(1rem * var(--reader-scale, 1)); user-select: text; }
 .scene-heading { margin: 28px 0 9px; padding: 11px 13px; border-left: 3px solid var(--gold); border-radius: 0 10px 10px 0; background: var(--teal-soft); font-weight: 700; scroll-margin-top: 90px; }
 .scene-heading h2 { margin: 0; font-size: 1rem; }
@@ -462,6 +469,8 @@ const view = document.querySelector('#view');
 const settingsDialog = document.querySelector('#settings-dialog');
 const toast = document.querySelector('#toast');
 const CONTENT_CACHE = 'scene-reader-content-v2';
+const LEGACY_CONTENT_VERSION = 2;
+const CURRENT_CONTENT_VERSION = 3;
 const LOCAL_PACKAGE_KEY = '__SCENE_READER_LOCAL_PACKAGE__';
 
 let manifest;
@@ -478,6 +487,7 @@ let studyRepository;
 let study = { progress: {}, readStatus: {} };
 let preferences = { ...StudyRepository.DEFAULT_PREFERENCES };
 let seasonStates = new Map();
+let seasonFreshness = new Map();
 let seasonFailures = new Map();
 let offlineStatesInitialized = false;
 let downloadingAll = false;
@@ -697,9 +707,34 @@ async function isSeasonCached(season) {
   }
 }
 
+async function hasCurrentSeasonPackage(season) {
+  if (window.location.protocol === 'file:' || !('caches' in window)) return false;
+  const url = seasonPackageUrl(season);
+  if (!url) return false;
+  const cache = await caches.open(CONTENT_CACHE);
+  const response = await cache.match(url);
+  if (!response) return false;
+  try {
+    const data = await response.clone().json();
+    await validateSeasonIntegrity(data, Number(season));
+    return data.contentVersion === CURRENT_CONTENT_VERSION;
+  } catch {
+    return false;
+  }
+}
+
+function hasVocabularyExpression(text, expression) {
+  const escaped = expression.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(^|[^\\p{L}\\p{N}])${escaped}(?=$|[^\\p{L}\\p{N}])`, 'iu').test(text);
+}
+
 function validateSeasonPackage(data, seasonNumber) {
   const metadata = manifest.seasons.find((item) => item.season === seasonNumber);
-  if (!metadata || data.schemaVersion !== 2 || data.contentVersion !== 2 ||
+  const isLegacyPackage = data?.schemaVersion === LEGACY_CONTENT_VERSION &&
+    data?.contentVersion === LEGACY_CONTENT_VERSION;
+  const isCurrentPackage = data?.schemaVersion === CURRENT_CONTENT_VERSION &&
+    data?.contentVersion === CURRENT_CONTENT_VERSION;
+  if (!metadata || (!isLegacyPackage && !isCurrentPackage) ||
       data.season !== seasonNumber || !Array.isArray(data.episodes) ||
       data.episodes.length !== metadata.episodeCount) {
     throw new Error('Season content failed its integrity check');
@@ -728,11 +763,32 @@ function validateSeasonPackage(data, seasonNumber) {
     if (dialogueCount !== expected.dialogueBlockCount) {
       throw new Error(`Episode ${episode.id} failed its integrity check`);
     }
+    if (isCurrentPackage) {
+      if (!Array.isArray(episode.vocabulary) ||
+          episode.vocabulary.length !== expected.vocabularyCount) {
+        throw new Error(`Episode ${episode.id} vocabulary failed its integrity check`);
+      }
+      for (const entry of episode.vocabulary) {
+        const sourceBlock = entry && episode.blocks.find((block) => block.id === entry.sourceBlockId);
+        if (!entry || typeof entry.id !== 'string' ||
+            typeof entry.expression !== 'string' || !entry.expression.trim() ||
+            entry.expression.length > 60 || !Array.isArray(entry.categories) ||
+            !entry.categories.length ||
+            typeof entry.definitionEn !== 'string' || !entry.definitionEn.trim() ||
+            entry.reviewStatus !== 'reviewed' ||
+            !(typeof entry.equivalentEs === 'string' && entry.equivalentEs.trim()) &&
+              !(typeof entry.explanationEs === 'string' && entry.explanationEs.trim()) ||
+            !sourceBlock || !hasVocabularyExpression(sourceBlock.text, entry.expression.trim())) {
+          throw new Error(`Episode ${episode.id} has an invalid vocabulary entry`);
+        }
+      }
+    }
   }
 }
 
 async function validateSeasonIntegrity(data, seasonNumber) {
   validateSeasonPackage(data, seasonNumber);
+  if (data.contentVersion === LEGACY_CONTENT_VERSION) return;
   const expected = manifest.seasons.find((item) => item.season === seasonNumber)?.integritySha256;
   if (!expected) {
     throw new Error('Season integrity verification is unavailable in this browser');
@@ -757,24 +813,36 @@ async function loadSeason(season) {
     return data;
   }
   let cache;
+  let cachedData;
   if ('caches' in window) {
     cache = await caches.open(CONTENT_CACHE);
     const cached = await cache.match(url);
     if (cached) {
       try {
-        const data = await cached.clone().json();
-        await validateSeasonIntegrity(data, Number(season));
-        return data;
+        cachedData = await cached.clone().json();
+        await validateSeasonIntegrity(cachedData, Number(season));
       } catch {
         await cache.delete(url);
+        cachedData = null;
       }
     }
   }
-  const response = await fetch(url, { cache: 'no-store' });
-  if (!response.ok) throw new Error('Season content could not be loaded');
-  const data = await response.json();
-  await validateSeasonIntegrity(data, Number(season));
-  return data;
+  try {
+    const response = await fetch(url, { cache: 'no-store' });
+    if (!response.ok) throw new Error('Season content could not be loaded');
+    const data = await response.json();
+    await validateSeasonIntegrity(data, Number(season));
+    if (cache && data.contentVersion === CURRENT_CONTENT_VERSION) {
+      await cache.put(url, new Response(JSON.stringify(data), {
+        headers: { 'Content-Type': 'application/json' }
+      }));
+      seasonFreshness.set(Number(season), true);
+    }
+    return data;
+  } catch (error) {
+    if (cachedData) return cachedData;
+    throw error;
+  }
 }
 
 async function cacheSeason(season) {
@@ -788,8 +856,13 @@ async function cacheSeason(season) {
   if (!response.ok) throw new Error(`The server returned ${response.status}.`);
   const data = await response.clone().json();
   await validateSeasonIntegrity(data, Number(season));
+  if (data.contentVersion !== CURRENT_CONTENT_VERSION) {
+    throw new Error('The server has not provided the updated vocabulary package yet.');
+  }
   const cache = await caches.open(CONTENT_CACHE);
   await cache.put(url, response);
+  seasonFreshness.set(Number(season), true);
+  return data;
 }
 
 async function removeSeason(season) {
@@ -840,6 +913,33 @@ function renderReader() {
     ? Math.min(100, Math.round(position.sequence / Math.max(1, currentEpisode.blocks.length) * 100))
     : 0;
   const isRead = study.readStatus[currentEpisode.id] === true;
+  const vocabulary = Array.isArray(currentEpisode.vocabulary) ? currentEpisode.vocabulary : [];
+  const vocabularySection = vocabulary.length
+    ? `<details class="vocabulary">
+        <summary>Vocabulario de este episodio (${vocabulary.length})</summary>
+        <ul class="vocabulary-list">${vocabulary.map((entry) => {
+          const category = entry.categories.map((item) => ({
+            idiom: 'modismo', 'phrasal verb': 'verbo frasal',
+            'informal expression': 'expresión informal',
+            'non-obvious word': 'palabra poco común',
+            collocation: 'combinación frecuente', grammar: 'gramática', culture: 'cultura'
+          })[item] || item).join(', ');
+          const translation = entry.equivalentEs || entry.explanationEs;
+          const usage = entry.explanationEs && entry.equivalentEs
+            ? `<p>Uso: ${escapeHtml(entry.explanationEs)}</p>` : '';
+          return `<li class="vocabulary-entry" id="vocabulary-${escapeHtml(entry.id)}">
+            <strong>${escapeHtml(entry.expression)}</strong>
+            <p>${escapeHtml(category)} · ${escapeHtml(translation)}</p>${usage}
+            <a class="muted small" href="#${escapeHtml(entry.sourceBlockId)}">Ver en el transcript</a>
+          </li>`;
+        }).join('')}</ul>
+      </details>`
+    : `<p class="empty-note vocabulary-notice" role="status">
+        El vocabulario no está incluido en esta copia descargada. ${navigator.onLine
+          ? 'Conéctate para actualizar el paquete de esta temporada y cargarlo.'
+          : 'Conéctate a internet para actualizarlo; el transcript sigue disponible sin conexión.'}
+        ${navigator.onLine ? `<button class="button secondary small" type="button" data-refresh-vocabulary="${currentEpisode.season}">Actualizar vocabulario</button>` : ''}
+      </p>`;
   const blocks = currentEpisode.blocks.map((block) => {
     const id = escapeHtml(block.id);
     if (block.type === 'scene_heading') {
@@ -870,6 +970,7 @@ function renderReader() {
     </div>
     <p class="muted small progress-label">${position ? `Reading progress: ${percent}% · line ${position.sequence} of ${currentEpisode.blocks.length}` : `Not started · ${currentEpisode.blocks.length} transcript blocks`}${isRead ? ' · Marked as read' : ''}</p>
     <p class="muted small selection-hint">Drag across a word or phrase to copy it. On touchscreens, press and hold a word, then drag the handles to adjust your selection.</p>
+    ${vocabularySection}
     <div class="transcript" id="transcript">${blocks}</div>
     <div class="reader-end-nav">
       <button class="button secondary" type="button" data-episode="${episodes[index - 1]?.id || ''}" ${index <= 0 ? 'disabled' : ''}>← Previous episode</button>
@@ -893,19 +994,22 @@ async function renderOffline() {
   if (!offlineStatesInitialized) {
     cachedResults = await Promise.all(manifest.seasons.map(async (season) => ({
       season: season.season,
-      cached: await isSeasonCached(season.season).catch(() => false)
+      cached: await isSeasonCached(season.season).catch(() => false),
+      current: await hasCurrentSeasonPackage(season.season).catch(() => false)
     })));
     for (const result of cachedResults) {
       if (result.cached) seasonStates.set(result.season, 'available');
       else if (!['downloading', 'failed'].includes(seasonStates.get(result.season))) {
         seasonStates.set(result.season, 'not-downloaded');
       }
+      seasonFreshness.set(result.season, result.current);
     }
     offlineStatesInitialized = true;
   } else {
     cachedResults = manifest.seasons.map((season) => ({
       season: season.season,
-      cached: seasonStates.get(season.season) === 'available'
+      cached: seasonStates.get(season.season) === 'available',
+      current: seasonFreshness.get(season.season) === true
     }));
   }
   if (screen !== 'offline') return;
@@ -914,12 +1018,19 @@ async function renderOffline() {
   const rows = manifest.seasons.map((season) => {
     const state = seasonStates.get(season.season) || 'not-downloaded';
     const isAvailable = state === 'available';
-    const label = state === 'available' ? 'Available offline'
+    const isOutdated = isAvailable && cachedResults.find((item) =>
+      item.season === season.season)?.current === false;
+    const label = state === 'available'
+      ? isOutdated
+        ? `Available offline · vocabulary needs refresh${seasonFailures.has(season.season) ? ' (update failed)' : ''}`
+        : 'Available offline'
       : state === 'downloading' ? 'Downloading…'
         : state === 'failed' ? `Download failed${seasonFailures.get(season.season) ? `: ${seasonFailures.get(season.season)}` : ''}`
           : 'Not downloaded';
     const action = state === 'downloading' ? ''
-      : `<button class="button ${isAvailable ? 'secondary' : ''} small" type="button" data-season-action="${season.season}">${isAvailable ? 'Remove download' : state === 'failed' ? 'Retry season' : 'Download season'}</button>`;
+      : isOutdated
+        ? `<div class="toolbar-actions"><button class="button small" type="button" data-season-action="${season.season}">Refresh vocabulary</button><button class="button secondary small" type="button" data-season-remove="${season.season}">Remove download</button></div>`
+        : `<button class="button ${isAvailable ? 'secondary' : ''} small" type="button" data-season-action="${season.season}">${isAvailable ? 'Remove download' : state === 'failed' ? 'Retry season' : 'Download season'}</button>`;
     return `<div class="offline-row"><div><strong>${seasonLabel(season.season)}</strong><div class="episode-meta">${season.episodeCount} episodes · ${escapeHtml(label)}</div></div>${action}</div>`;
   }).join('');
   const summary = downloadingAll
@@ -953,8 +1064,9 @@ async function downloadSeasons(targetSeasons) {
   downloadingAll = true;
   const seasons = [];
   for (const season of targetSeasons) {
-    if (await isSeasonCached(season.season).catch(() => false)) {
+    if (await hasCurrentSeasonPackage(season.season).catch(() => false)) {
       seasonStates.set(season.season, 'available');
+      seasonFreshness.set(season.season, true);
     } else {
       seasons.push(season);
     }
@@ -969,10 +1081,13 @@ async function downloadSeasons(targetSeasons) {
     try {
       await cacheSeason(season.season);
       seasonStates.set(season.season, 'available');
+      seasonFreshness.set(season.season, true);
       seasonFailures.delete(season.season);
     } catch (error) {
       failedCount += 1;
-      seasonStates.set(season.season, 'failed');
+      const transcriptRetained = await isSeasonCached(season.season).catch(() => false);
+      seasonStates.set(season.season, transcriptRetained ? 'available' : 'failed');
+      if (transcriptRetained) seasonFreshness.set(season.season, false);
       seasonFailures.set(season.season, error.message || 'Check your connection and try again.');
     }
     downloadSummary.done += 1;
@@ -1065,6 +1180,18 @@ function currentReaderPosition() {
   };
 }
 
+function showRefreshedEpisode(packageData, episodeId) {
+  if (screen !== 'reader' || currentEpisode?.id !== episodeId) return;
+  const position = currentReaderPosition();
+  const episode = packageData.episodes.find((item) => item.id === episodeId);
+  if (!episode) return;
+  pendingBlockId = position?.blockId || null;
+  currentPackage = packageData;
+  currentEpisode = episode;
+  render();
+  requestAnimationFrame(() => requestAnimationFrame(() => restoreReaderPosition()));
+}
+
 async function saveCurrentPosition() {
   if (screen !== 'reader' || !currentEpisode) return;
   const episodeId = currentEpisode.id;
@@ -1114,6 +1241,18 @@ function bindEvents() {
   view.querySelectorAll('[data-open-offline]').forEach((button) => button.addEventListener('click', () => {
     router.navigate({ type: 'offline' });
   }));
+  view.querySelectorAll('[data-refresh-vocabulary]').forEach((button) => button.addEventListener('click', async () => {
+    button.disabled = true;
+    try {
+      const routeId = currentEpisode?.id;
+      const refreshedPackage = await cacheSeason(Number(button.dataset.refreshVocabulary));
+      if (routeId) showRefreshedEpisode(refreshedPackage, routeId);
+      notify('Vocabulary package updated.');
+    } catch (error) {
+      button.disabled = false;
+      notify(`Could not update vocabulary: ${error.message}`);
+    }
+  }));
   view.querySelectorAll('[data-read-toggle]').forEach((button) => button.addEventListener('click', async () => {
     const id = currentEpisode.id;
     const previous = study.readStatus[id] === true;
@@ -1142,9 +1281,10 @@ function bindEvents() {
   view.querySelectorAll('[data-season-action]').forEach((button) => button.addEventListener('click', async () => {
     const season = Number(button.dataset.seasonAction);
     const state = seasonStates.get(season);
-    if (state === 'available') {
+    if (state === 'available' && seasonFreshness.get(season) !== false) {
       try {
         await removeSeason(season);
+        seasonFreshness.delete(season);
         seasonFailures.delete(season);
         notify(`${seasonLabel(season)} removed. Reading positions were kept.`);
       } catch (error) {
@@ -1155,6 +1295,19 @@ function bindEvents() {
       return;
     }
     await downloadSeasons(manifest.seasons.filter((item) => item.season === season));
+  }));
+  view.querySelectorAll('[data-season-remove]').forEach((button) => button.addEventListener('click', async () => {
+    const season = Number(button.dataset.seasonRemove);
+    try {
+      await removeSeason(season);
+      seasonFreshness.delete(season);
+      seasonFailures.delete(season);
+      notify(`${seasonLabel(season)} removed. Reading positions were kept.`);
+    } catch (error) {
+      seasonStates.set(season, 'failed');
+      seasonFailures.set(season, error.message);
+    }
+    await renderOffline();
   }));
   view.querySelector('[data-download-all]')?.addEventListener('click', () => void downloadSeasons(manifest.seasons));
   view.querySelector('[data-retry-failed]')?.addEventListener('click', () => void downloadSeasons(
@@ -1186,7 +1339,18 @@ function updateConnectionStatus() {
   const status = document.querySelector('#connection-status');
   status.textContent = navigator.onLine ? 'Online' : 'Offline';
 }
-window.addEventListener('online', updateConnectionStatus);
+window.addEventListener('online', async () => {
+  updateConnectionStatus();
+  const episodeId = currentEpisode?.id;
+  if (screen !== 'reader' || !currentEpisode ||
+      (Array.isArray(currentEpisode.vocabulary) && currentEpisode.vocabulary.length)) return;
+  try {
+    const packageData = await cacheSeason(currentEpisode.season);
+    showRefreshedEpisode(packageData, episodeId);
+  } catch {
+    render();
+  }
+});
 window.addEventListener('offline', updateConnectionStatus);
 
 async function start() {
@@ -1194,7 +1358,9 @@ async function start() {
     studyRepository = StudyRepository.createStudyRepository(window.indexedDB, window.localStorage);
     const [loadedManifest, saved] = await Promise.all([loadManifest(), studyRepository.load()]);
     manifest = loadedManifest;
-    if (manifest.schemaVersion !== 2 || !Array.isArray(manifest.seasons)) {
+    if (manifest.schemaVersion !== CURRENT_CONTENT_VERSION ||
+        manifest.contentVersion !== CURRENT_CONTENT_VERSION ||
+        !Array.isArray(manifest.seasons)) {
       throw new Error('The episode catalogue is not supported by this version of the reader.');
     }
     study = saved.study;

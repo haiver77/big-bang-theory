@@ -97,6 +97,11 @@ function reviewedSpanishSupport(entry) {
     (typeof entry?.explanationEs === 'string' && entry.explanationEs.trim());
 }
 
+function vocabularyExpressionOccurs(text, expression) {
+  const escaped = expression.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(^|[^\\p{L}\\p{N}])${escaped}(?=$|[^\\p{L}\\p{N}])`, 'iu').test(text);
+}
+
 function hasUsableTranslation(record) {
   return ['reviewed', 'machine_generated'].includes(record?.reviewStatus) &&
     typeof record.text === 'string' && Boolean(record.text.trim());
@@ -304,9 +309,15 @@ function validateEpisodes(episodes) {
         errors.push(`Vocabulary entry without a source block ID in ${episode.id}: ${entry.id || '(missing ID)'}`);
       } else if (!localBlocks.has(entry.sourceBlockId)) {
         errors.push(`Orphan vocabulary entry in ${episode.id}: ${entry.id || entry.sourceBlockId}`);
+      } else if (typeof entry.expression === 'string' &&
+          !vocabularyExpressionOccurs(
+            blocksById.get(entry.sourceBlockId).text, entry.expression.trim()
+          )) {
+        errors.push(`Vocabulary expression does not occur in ${episode.id} block ${entry.sourceBlockId}: ${entry.id || '(missing ID)'}`);
       }
       if (typeof entry.id !== 'string' || !entry.id ||
           typeof entry.expression !== 'string' || !entry.expression.trim() ||
+          entry.expression.length > 60 || /[\r\n]/.test(entry.expression) ||
           !Array.isArray(entry.categories) || !entry.categories.length ||
           entry.categories.some((category) => !VOCABULARY_CATEGORIES.has(category)) ||
           typeof entry.definitionEn !== 'string' || !entry.definitionEn.trim() ||
@@ -359,6 +370,36 @@ function applyLearningContent(episodes, learningContent) {
     episode.completeness = getEpisodeCoverage(episode).completeness;
   }
   return episodes;
+}
+
+function validateLearningContentCoverage(episodes, learningContent, season) {
+  if (!learningContent || learningContent.schemaVersion !== 1 ||
+      !Array.isArray(learningContent.episodes)) {
+    throw new Error('Learning content must use schemaVersion 1 and contain an episodes array');
+  }
+  if (learningContent.season !== season) {
+    throw new Error(`Learning content must declare season ${season}`);
+  }
+  const expectedIds = new Set(episodes.filter((episode) => episode.season === season)
+    .map((episode) => episode.id));
+  const actualIds = new Set();
+  for (const record of learningContent.episodes) {
+    if (!record || typeof record !== 'object' || typeof record.episodeId !== 'string' ||
+        !record.episodeId || actualIds.has(record.episodeId)) {
+      throw new Error(`Invalid or duplicate learning-content episode: ${record?.episodeId || '(missing ID)'}`);
+    }
+    actualIds.add(record.episodeId);
+  }
+  const missing = [...expectedIds].filter((id) => !actualIds.has(id));
+  const extra = [...actualIds].filter((id) => !expectedIds.has(id));
+  if (missing.length || extra.length) {
+    throw new Error(
+      `Learning content coverage mismatch for season ${season}: ` +
+      `${missing.length ? `missing ${missing.join(', ')}` : ''}` +
+      `${missing.length && extra.length ? '; ' : ''}` +
+      `${extra.length ? `unexpected ${extra.join(', ')}` : ''}`
+    );
+  }
 }
 
 function createCompletenessReport(episodes) {
@@ -598,6 +639,7 @@ module.exports = {
   episodeFromTranscript,
   validateEpisodes,
   applyLearningContent,
+  validateLearningContentCoverage,
   createCompletenessReport,
   getEpisodeCoverage,
   hasUsableTranslation,

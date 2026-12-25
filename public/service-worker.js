@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'scene-reader-shell-v13';
+const SHELL_CACHE = 'scene-reader-shell-v14';
 const CONTENT_CACHE = 'scene-reader-content-v2';
 const APP_BASE = self.registration.scope;
 const CONTENT_BASE = new URL('content/', APP_BASE);
@@ -48,8 +48,12 @@ self.addEventListener('fetch', (event) => {
       /^season-\d{2}\.json$/.test(url.pathname.slice(CONTENT_BASE.pathname.length))) {
     event.respondWith(caches.open(CONTENT_CACHE).then(async (cache) => {
       const cached = await cache.match(event.request);
-      if (cached) return cached;
-      return fetch(event.request);
+      try {
+        return await fetch(event.request);
+      } catch (error) {
+        if (cached) return cached;
+        throw error;
+      }
     }));
     return;
   }

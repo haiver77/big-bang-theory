@@ -3,7 +3,8 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const {
   episodeFromTranscript, validateEpisodes, applyLearningContent,
-  createCompletenessReport
+  createCompletenessReport, getEpisodeCoverage, validateLearningContentCoverage,
+  MINIMUM_REVIEWED_VOCABULARY_PER_EPISODE
 } = require('./content');
 
 const root = path.resolve(__dirname, '..');
@@ -11,7 +12,7 @@ const sourceDirectory = path.join(root, 'transcript_original');
 const publicDirectory = path.join(root, 'public');
 const outputDirectory = path.join(root, 'dist');
 const contentDirectory = path.join(publicDirectory, 'content');
-const learningContentFile = path.join(root, 'content', 'season-01-learning.json');
+const learningContentDirectory = path.join(root, 'content');
 
 function build() {
   if (!fs.existsSync(sourceDirectory)) throw new Error('transcript_original/ is required');
@@ -35,23 +36,43 @@ function build() {
 
   let episodes = sourceFiles.map((filename) =>
     episodeFromTranscript(filename, fs.readFileSync(path.join(sourceDirectory, filename), 'utf8')));
-  if (fs.existsSync(learningContentFile)) {
-    const learningContent = JSON.parse(fs.readFileSync(learningContentFile, 'utf8'));
-    if (learningContent.season !== 1) throw new Error('Season 1 learning sidecar must declare season 1');
+  const seasons = [...new Set(episodes.map((episode) => episode.season))];
+  for (const season of seasons) {
+    const seasonLabel = String(season).padStart(2, '0');
+    const filename = `season-${seasonLabel}-learning.json`;
+    const sidecarPath = path.join(learningContentDirectory, filename);
+    if (!fs.existsSync(sidecarPath)) {
+      throw new Error(`Required vocabulary sidecar is missing: content/${filename}`);
+    }
+    let learningContent;
+    try {
+      learningContent = JSON.parse(fs.readFileSync(sidecarPath, 'utf8'));
+    } catch (error) {
+      throw new Error(`Could not parse content/${filename}: ${error.message}`);
+    }
+    try {
+      validateLearningContentCoverage(episodes, learningContent, season);
+    } catch (error) {
+      throw new Error(`Invalid content/${filename}: ${error.message}`);
+    }
     episodes = applyLearningContent(episodes, learningContent);
-  } else {
-    episodes = applyLearningContent(episodes, { schemaVersion: 1, episodes: [] });
   }
   const errors = validateEpisodes(episodes);
   if (errors.length) throw new Error(`Content validation failed:\n${errors.join('\n')}`);
+  for (const episode of episodes) {
+    const coverage = getEpisodeCoverage(episode);
+    if (!coverage.vocabularyComplete ||
+        coverage.reviewedVocabularyCount < MINIMUM_REVIEWED_VOCABULARY_PER_EPISODE) {
+      throw new Error(`${episode.id} needs at least ${MINIMUM_REVIEWED_VOCABULARY_PER_EPISODE} reviewed vocabulary entries with Spanish support; found ${coverage.reviewedVocabularyCount}`);
+    }
+  }
 
   fs.rmSync(contentDirectory, { recursive: true, force: true });
   fs.mkdirSync(contentDirectory, { recursive: true });
 
-  const seasons = [...new Set(episodes.map((episode) => episode.season))];
   const packageDataBySeason = new Map(seasons.map((season) => [season, {
-    schemaVersion: 2,
-    contentVersion: 2,
+    schemaVersion: 3,
+    contentVersion: 3,
     season,
     episodes: episodes.filter((episode) => episode.season === season).map((episode) => ({
       id: episode.id,
@@ -60,12 +81,13 @@ function build() {
       title: episode.title,
       blocks: episode.blocks.map(({ id, sequence, type, text, speaker }) => ({
         id, sequence, type, text, ...(speaker ? { speaker } : {})
-      }))
+      })),
+      vocabulary: episode.vocabulary
     }))
   }]));
   const manifest = {
-    schemaVersion: 2,
-    contentVersion: 2,
+    schemaVersion: 3,
+    contentVersion: 3,
     episodeCount: episodes.length,
     seasons: seasons.map((season) => {
       const seasonEpisodes = episodes.filter((episode) => episode.season === season);
@@ -81,7 +103,8 @@ function build() {
           episodeNumber: episode.episodeNumber,
           title: episode.title,
           blockCount: episode.blocks.length,
-          dialogueBlockCount: episode.blocks.filter((block) => block.type === 'dialogue').length
+          dialogueBlockCount: episode.blocks.filter((block) => block.type === 'dialogue').length,
+          vocabularyCount: episode.vocabulary.length
         }))
       };
     })
@@ -104,7 +127,7 @@ function build() {
     `${JSON.stringify(report, null, 2)}\n`
   );
   console.log(`Built ${episodes.length} episodes across ${seasons.length} seasons; ${report.totals.sourceBlocks} source blocks.`);
-  console.log(`${report.incompleteEpisodeCount} episodes remain visibly incomplete; Season 1 learning content is ${report.seasonOneStatus}.`);
+  console.log(`${report.incompleteEpisodeCount} episodes remain visibly incomplete; vocabulary coverage is present for every episode.`);
 }
 
 if (require.main === module) {
