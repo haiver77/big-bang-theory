@@ -1,0 +1,12 @@
+{
+  "name": "Scene by Scene English Reader",
+  "short_name": "Scene Reader",
+  "description": "Read English transcripts with learner-controlled Spanish support.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f5f0",
+  "theme_color": "#145e62",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#145e62">
+    <meta name="description" content="Browse and read episode transcripts offline.">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <style>
+:root {
+  color-scheme: light;
+  --page: #f7f5f0;
+  --surface: #fff;
+  --ink: #263d3d;
+  --muted: #526966;
+  --teal: #145e62;
+  --teal-soft: #e4f1ec;
+  --gold: #f0c66f;
+  --line: #d3ded9;
+  --shadow: 0 8px 28px rgba(27, 59, 57, .08);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--page); scroll-behavior: auto; }
+body { margin: 0; background: var(--page); color: var(--ink); font-size: 16px; }
+button, input, select { font: inherit; }
+button, a, select, input { -webkit-tap-highlight-color: transparent; }
+button { color: inherit; }
+a { color: var(--teal); }
+:focus-visible { outline: 3px solid #a05b00; outline-offset: 3px; }
+.app-shell { min-height: 100vh; }
+.skip-link { position: absolute; z-index: 10; top: -5rem; left: 1rem; padding: .8rem; background: var(--surface); color: var(--ink); }
+.skip-link:focus { top: 1rem; }
+.topbar { min-height: 70px; padding: 0 max(20px, calc((100vw - 1120px) / 2)); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); background: var(--surface); }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 750; letter-spacing: -.03em; }
+.brand-mark { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: var(--teal); color: white; font: 700 20px Georgia, serif; }
+.top-actions { display: flex; align-items: center; gap: 12px; }
+.offline-indicator { color: var(--muted); font-size: .82rem; }
+.icon-button { min-width: 44px; min-height: 44px; border: 0; border-radius: 12px; background: transparent; cursor: pointer; font-size: 1.25rem; }
+.icon-button:hover { background: var(--teal-soft); }
+main { width: min(100% - 36px, 1000px); min-height: calc(100vh - 70px); margin: 0 auto; padding: 34px 0 80px; }
+.eyebrow { color: var(--teal); font-size: .76rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { margin: .35rem 0 .55rem; font-size: clamp(1.8rem, 5vw, 2.5rem); line-height: 1.12; letter-spacing: -.04em; }
+h2 { font-size: 1.32rem; letter-spacing: -.025em; }
+.lead { max-width: 680px; color: var(--muted); line-height: 1.55; }
+.hero-row { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 26px; }
+.season-picker { display: flex; gap: 8px; padding: 2px 0 15px; overflow-x: auto; scrollbar-width: thin; }
+.season-chip { min-width: 75px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); font-weight: 650; cursor: pointer; white-space: nowrap; }
+.season-chip[aria-pressed="true"] { border-color: var(--teal); background: var(--teal); color: white; }
+.episode-list { display: grid; gap: 9px; }
+.episode-row { display: grid; grid-template-columns: 122px minmax(0, 1fr) auto; align-items: center; gap: 14px; width: 100%; min-height: 76px; padding: 12px 17px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); text-align: left; cursor: pointer; box-shadow: 0 2px 10px rgba(27,59,57,.025); }
+.episode-row:hover { border-color: #83aaa3; transform: translateY(-1px); }
+.episode-number { color: var(--teal); font-weight: 750; font-variant-numeric: tabular-nums; }
+.episode-main { min-width: 0; }
+.episode-title { font-weight: 700; }
+.episode-meta { display: block; margin-top: 4px; color: var(--muted); font-size: .84rem; line-height: 1.4; overflow-wrap: anywhere; }
+.status-pill, .tag { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: .75rem; font-weight: 650; white-space: nowrap; }
+.status-pill { background: var(--page); }
+.empty-note { padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--muted); line-height: 1.6; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 17px; border: 1px solid var(--teal); border-radius: 13px; background: var(--teal); color: white; text-decoration: none; font-weight: 700; cursor: pointer; }
+.button:hover { filter: brightness(.94); }
+.button.secondary { border-color: var(--line); background: var(--surface); color: var(--ink); }
+.button.small { min-height: 40px; padding: 0 12px; font-size: .88rem; }
+.button:disabled { cursor: not-allowed; opacity: .6; }
+.section-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 26px 0 12px; }
+.section-heading h2 { margin: 0; }
+.reader-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 17px; }
+.reader-eyebrow { margin-top: 16px; }
+.reader-progress { height: 7px; margin: 12px 0 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.reader-progress > span { display: block; height: 100%; border-radius: inherit; background: var(--teal); transition: width .15s linear; }
+.progress-label { margin-bottom: 24px; }
+.transcript { width: min(100%, 760px); margin: 0 auto; font-size: calc(1rem * var(--reader-scale, 1)); user-select: text; }
+.scene-heading { margin: 28px 0 9px; padding: 11px 13px; border-left: 3px solid var(--gold); border-radius: 0 10px 10px 0; background: var(--teal-soft); font-weight: 700; scroll-margin-top: 90px; }
+.scene-heading h2 { margin: 0; font-size: 1rem; }
+.stage-direction { margin: 17px 0; color: var(--muted); font-style: italic; scroll-margin-top: 90px; }
+.dialogue-line { display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px; border-radius: 12px; line-height: 1.72; scroll-margin-top: 90px; }
+.dialogue-line:nth-child(even) { background: rgba(20,94,98,.045); }
+.dialogue-text { min-width: 0; flex: 1; }
+.speaker { color: var(--teal); font-size: .83em; font-weight: 800; }
+.copy-button { flex: 0 0 auto; min-height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--ink); font-size: .78rem; font-weight: 650; cursor: pointer; }
+.copy-button:hover { border-color: var(--teal); background: var(--teal-soft); }
+.reader-end-nav { display: flex; justify-content: space-between; gap: 12px; margin: 28px 0; }
+.toolbar-actions { display: flex; gap: 9px; flex-wrap: wrap; margin: 15px 0; }
+.settings-content { display: grid; gap: 9px; }
+dialog { width: min(92vw, 440px); max-height: min(88vh, 760px); padding: 22px; border: 1px solid var(--line); border-radius: 20px; background: var(--page); color: var(--ink); box-shadow: 0 18px 80px rgba(0,0,0,.22); }
+dialog::backdrop { background: rgba(20,43,42,.5); }
+.dialog-head { display: flex; align-items: center; justify-content: space-between; }
+.dialog-head h2 { margin: 0; }
+.settings-content label { margin-top: 8px; font-size: .9rem; font-weight: 700; }
+.settings-content select { width: 100%; min-height: 46px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
+.muted { color: var(--muted); }
+.small { font-size: .84rem; line-height: 1.5; }
+.offline-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.offline-row + .offline-row { margin-top: 9px; }
+.offline-row .episode-meta { max-width: 660px; }
+.offline-list { margin-top: 18px; }
+.download-status { margin: 16px 0; padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); line-height: 1.5; }
+.download-status.failure { border-color: #a64c43; color: var(--danger, #8a3d35); }
+#toast { position: fixed; z-index: 20; right: 16px; bottom: 16px; max-width: min(90vw, 440px); padding: 12px 16px; border-radius: 12px; background: var(--ink); color: var(--page); box-shadow: var(--shadow); opacity: 0; pointer-events: none; transform: translateY(10px); transition: .2s ease; }
+#toast.visible { opacity: 1; transform: translateY(0); }
+body[data-theme="dark"] {
+  --page: #152322; --surface: #1d302f; --ink: #edf3f1; --muted: #bdcbc7;
+  --teal: #a1ded2; --teal-soft: #294541; --gold: #f0cf7f; --line: #465a56;
+  --shadow: 0 8px 28px rgba(0,0,0,.25); color-scheme: dark;
+}
+body[data-theme="dark"] .brand-mark, body[data-theme="dark"] .season-chip[aria-pressed="true"], body[data-theme="dark"] .button:not(.secondary) { color: #10211f; }
+body[data-theme="dark"] .dialogue-line:nth-child(even) { background: rgba(255,255,255,.035); }
+body[data-theme="dark"] .download-status.failure { color: #ffb0a8; }
+body[data-theme="sepia"] {
+  --page: #f3ead8; --surface: #fffaf0; --ink: #43372a; --muted: #685943;
+  --teal: #704b25; --teal-soft: #eee0c6; --gold: #be852d; --line: #d8c9ad;
+  --shadow: 0 8px 28px rgba(73,54,25,.1); color-scheme: light;
+}
+@media (max-width: 600px) {
+  .topbar { min-height: 62px; padding: 0 14px; }
+  .offline-indicator { max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  main { width: min(100% - 28px, 760px); padding-top: 25px; }
+  .hero-row { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .episode-row { grid-template-columns: 1fr auto; gap: 8px 10px; padding: 11px; }
+  .episode-number { grid-column: 1 / -1; }
+  .episode-main { grid-column: 1; }
+  .episode-row .status-pill { grid-column: 2; grid-row: 2; justify-self: end; }
+  .episode-title { line-height: 1.35; }
+  .reader-header { align-items: flex-start; flex-direction: column; }
+  .reader-header > .button { align-self: flex-start; }
+  .dialogue-line { gap: 6px; padding-right: 5px; padding-left: 7px; }
+  .copy-button { min-height: 34px; padding: 0 7px; }
+  .offline-row { align-items: flex-start; flex-direction: column; }
+  .reader-end-nav .button { flex: 1; padding: 0 8px; font-size: .88rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+    </style>
+    <title>Scene by Scene — Transcript reader</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#/episodes/1" aria-label="Scene by Scene home">
+          <span class="brand-mark" aria-hidden="true">S</span><span>scene by scene</span>
+        </a>
+        <div class="top-actions">
+          <span class="offline-indicator" id="connection-status" role="status">Checking connection…</span>
+          <button class="icon-button" type="button" id="settings-open" aria-label="Open reading settings" title="Settings">⚙</button>
+        </div>
+      </header>
+      <main id="main" tabindex="-1"><div id="view"></div></main>
+    </div>
+    <dialog id="settings-dialog" aria-labelledby="settings-title">
+      <form method="dialog" class="dialog-head">
+        <h2 id="settings-title">Reading settings</h2>
+        <button class="icon-button" aria-label="Close settings">×</button>
+      </form>
+      <div class="settings-content">
+        <label for="pref-theme">Appearance</label>
+        <select id="pref-theme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="sepia">Sepia</option>
+        </select>
+        <p class="muted small">Your appearance and episode reading positions are saved in this browser.</p>
+      </div>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script id="study-repository">
+(function (root, factory) {
+  const repository = factory();
+  if (typeof module === 'object' && module.exports) module.exports = repository;
+  if (root) root.StudyRepository = repository;
+})(typeof window !== 'undefined' ? window : globalThis, function () {
+  'use strict';
+
+  const DATABASE_NAME = 'scene-reader-study';
+  const DATABASE_VERSION = 2;
+  const STORES = { progress: 'progress', preferences: 'preferences', readStatus: 'readStatus' };
+  const DEFAULT_PREFERENCES = { theme: 'light' };
+
+  function isRecord(value) {
+    return value !== null && typeof value === 'object' && !Array.isArray(value);
+  }
+
+  function validEpisodeId(id) {
+    return /^s\d{2}e\d{2}$/.test(id);
+  }
+
+  function validatePreferences(value) {
+    return isRecord(value) && ['light', 'dark', 'sepia'].includes(value.theme);
+  }
+
+  function validateStudy(value) {
+    if (!isRecord(value) || !isRecord(value.progress) || !isRecord(value.readStatus)) return false;
+    for (const [episodeId, position] of Object.entries(value.progress)) {
+      if (!validEpisodeId(episodeId) || !isRecord(position) ||
+          typeof position.blockId !== 'string' || !position.blockId.startsWith(`${episodeId}-b`) ||
+          !Number.isInteger(position.sequence) || position.sequence < 1 ||
+          !Number.isFinite(position.offset) || Math.abs(position.offset) > 100000) return false;
+    }
+    for (const [episodeId, isRead] of Object.entries(value.readStatus)) {
+      if (!validEpisodeId(episodeId) || typeof isRead !== 'boolean') return false;
+    }
+    return true;
+  }
+
+  function defaultStudy() {
+    return { progress: {}, readStatus: {} };
+  }
+
+  function requestResult(request) {
+    return new Promise((resolve, reject) => {
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error || new Error('IndexedDB request failed'));
+    });
+  }
+
+  function transactionDone(transaction) {
+    return new Promise((resolve, reject) => {
+      transaction.oncomplete = resolve;
+      transaction.onabort = transaction.onerror = () => reject(transaction.error || new Error('IndexedDB transaction failed'));
+    });
+  }
+
+  function createStudyRepository(indexedDB, storage) {
+    let databasePromise;
+    let migrationPromise;
+
+    function openDatabase() {
+      if (!indexedDB) return Promise.reject(new Error('IndexedDB is unavailable in this browser.'));
+      if (databasePromise) return databasePromise;
+      databasePromise = new Promise((resolve, reject) => {
+        const request = indexedDB.open(DATABASE_NAME, DATABASE_VERSION);
+        request.onupgradeneeded = () => {
+          const database = request.result;
+          if (!database.objectStoreNames.contains(STORES.progress)) database.createObjectStore(STORES.progress, { keyPath: 'episodeId' });
+          if (!database.objectStoreNames.contains(STORES.preferences)) database.createObjectStore(STORES.preferences, { keyPath: 'id' });
+          if (!database.objectStoreNames.contains(STORES.readStatus)) database.createObjectStore(STORES.readStatus, { keyPath: 'episodeId' });
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error || new Error('Could not open local reading storage.'));
+        request.onblocked = () => reject(new Error('Reading storage upgrade is blocked by another open tab.'));
+      });
+      return databasePromise;
+    }
+
+    async function migrateLegacy(database) {
+      if (migrationPromise) return migrationPromise;
+      migrationPromise = (async () => {
+        if (!storage) return;
+        const oldStudyText = storage.getItem('scene-reader-study-v1');
+        const oldPreferencesText = storage.getItem('scene-reader-preferences-v1');
+        if (oldStudyText === null && oldPreferencesText === null) return;
+        let oldStudy = { progress: {} };
+        let oldPreferences = { ...DEFAULT_PREFERENCES };
+        try {
+          if (oldStudyText !== null) oldStudy = JSON.parse(oldStudyText);
+          if (oldPreferencesText !== null) oldPreferences = JSON.parse(oldPreferencesText);
+        } catch {
+          throw new Error('Existing reading data could not be read. Your original browser data was kept.');
+        }
+        const study = { ...defaultStudy(), progress: oldStudy?.progress || {} };
+        if (!validateStudy(study)) {
+          throw new Error('Existing reading positions failed validation. Your original browser data was kept.');
+        }
+        const theme = oldPreferences?.theme === 'dark' ? 'dark'
+          : oldPreferences?.theme === 'sepia' || oldPreferences?.theme === 'contrast' ? 'sepia' : 'light';
+        const transaction = database.transaction(Object.values(STORES), 'readwrite');
+        const progress = transaction.objectStore(STORES.progress);
+        const preferences = transaction.objectStore(STORES.preferences);
+        for (const [episodeId, position] of Object.entries(study.progress)) progress.put({ episodeId, ...position });
+        preferences.put({ id: 'current', theme });
+        await transactionDone(transaction);
+        storage.removeItem('scene-reader-study-v1');
+        storage.removeItem('scene-reader-preferences-v1');
+      })();
+      try {
+        await migrationPromise;
+      } catch (error) {
+        migrationPromise = null;
+        throw error;
+      }
+    }
+
+    async function readyDatabase() {
+      const database = await openDatabase();
+      await migrateLegacy(database);
+      return database;
+    }
+
+    async function load() {
+      const database = await readyDatabase();
+      const transaction = database.transaction(Object.values(STORES), 'readonly');
+      const done = transactionDone(transaction);
+      const [progressRows, preference, readRows] = await Promise.all([
+        requestResult(transaction.objectStore(STORES.progress).getAll()),
+        requestResult(transaction.objectStore(STORES.preferences).get('current')),
+        requestResult(transaction.objectStore(STORES.readStatus).getAll())
+      ]);
+      await done;
+      const storedTheme = preference?.theme;
+      const result = {
+        study: {
+          progress: Object.fromEntries(progressRows.map(({ episodeId, ...position }) => [episodeId, position])),
+          readStatus: Object.fromEntries(readRows.map(({ episodeId, read }) => [episodeId, read]))
+        },
+        preferences: { theme: ['light', 'dark', 'sepia'].includes(storedTheme)
+          ? storedTheme : storedTheme === 'contrast' ? 'sepia' : DEFAULT_PREFERENCES.theme }
+      };
+      if (!validateStudy(result.study) || !validatePreferences(result.preferences)) {
+        throw new Error('Saved reading data failed validation.');
+      }
+      return result;
+    }
+
+    async function saveStudy(study) {
+      if (!validateStudy(study)) throw new Error('Reading data failed validation and was not saved.');
+      const database = await readyDatabase();
+      const transaction = database.transaction([STORES.progress, STORES.readStatus], 'readwrite');
+      const progress = transaction.objectStore(STORES.progress);
+      const readStatus = transaction.objectStore(STORES.readStatus);
+      progress.clear();
+      readStatus.clear();
+      for (const [episodeId, position] of Object.entries(study.progress)) progress.put({ episodeId, ...position });
+      for (const [episodeId, read] of Object.entries(study.readStatus)) readStatus.put({ episodeId, read });
+      await transactionDone(transaction);
+    }
+
+    async function savePreferences(preferences) {
+      if (!validatePreferences(preferences)) throw new Error('Reading preference failed validation and was not saved.');
+      const database = await readyDatabase();
+      const transaction = database.transaction(STORES.preferences, 'readwrite');
+      transaction.objectStore(STORES.preferences).put({ id: 'current', ...preferences });
+      await transactionDone(transaction);
+    }
+
+    async function reset() {
+      const database = await readyDatabase();
+      const transaction = database.transaction(Object.values(STORES), 'readwrite');
+      for (const name of Object.values(STORES)) transaction.objectStore(name).clear();
+      await transactionDone(transaction);
+    }
+
+    return { load, saveStudy, savePreferences, reset };
+  }
+
+  return {
+    DATABASE_NAME,
+    DATABASE_VERSION,
+    STORES,
+    DEFAULT_PREFERENCES,
+    validatePreferences,
+    validateStudy,
+    createStudyRepository
+  };
+});
+
+    </script>
+    <script id="app-router">
+'use strict';
+
+(function (root, factory) {
+  const router = factory();
+  if (typeof module === 'object' && module.exports) module.exports = router;
+  else root.AppRouter = router;
+}(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  function parseHash(hash) {
+    const match = /^#\/(episodes\/(\d+)|episode\/(s\d{2}e\d{2})|offline)\/?$/.exec(hash || '');
+    if (!match) return null;
+    if (match[2]) {
+      const season = Number(match[2]);
+      return season > 0 ? { type: 'episodes', season } : null;
+    }
+    if (match[3]) return { type: 'reader', id: match[3] };
+    return { type: 'offline' };
+  }
+
+  function formatRoute(route) {
+    if (route?.type === 'episodes' && Number.isInteger(Number(route.season)) && Number(route.season) > 0) {
+      return `#/episodes/${Number(route.season)}`;
+    }
+    if (route?.type === 'reader' && /^s\d{2}e\d{2}$/.test(route.id || '')) {
+      return `#/episode/${route.id}`;
+    }
+    if (route?.type === 'offline') return '#/offline';
+    throw new TypeError('Invalid application route');
+  }
+
+  function createRouter(windowObject, onRoute) {
+    let lastHash = null;
+
+    function dispatch() {
+      const hash = windowObject.location.hash;
+      if (hash === lastHash) return;
+      let route = parseHash(hash);
+      if (!route) {
+        route = { type: 'episodes', season: 1 };
+        const destination = `${windowObject.location.pathname}${windowObject.location.search}#/episodes/1`;
+        windowObject.history.replaceState(null, '', destination);
+      }
+      lastHash = formatRoute(route);
+      onRoute(route);
+    }
+
+    function navigate(route, options = {}) {
+      const hash = formatRoute(route);
+      if (windowObject.location.hash === hash) return;
+      const destination = `${windowObject.location.pathname}${windowObject.location.search}${hash}`;
+      if (options.replace) windowObject.history.replaceState(null, '', destination);
+      else windowObject.history.pushState(null, '', destination);
+      dispatch();
+    }
+
+    return {
+      start() {
+        windowObject.addEventListener('popstate', dispatch);
+        windowObject.addEventListener('hashchange', dispatch);
+        dispatch();
+      },
+      navigate
+    };
+  }
+
+  return { parseHash, formatRoute, createRouter };
+}));
+
+    </script>
+    <script id="app">
+'use strict';
+
+const view = document.querySelector('#view');
+const settingsDialog = document.querySelector('#settings-dialog');
+const toast = document.querySelector('#toast');
+const CONTENT_CACHE = 'scene-reader-content-v2';
+
+let manifest;
+let router;
+let screen = 'episodes';
+let selectedSeason = 1;
+let currentEpisode = null;
+let currentPackage = null;
+let pendingBlockId = null;
+let studyRepository;
+let study = { progress: {}, readStatus: {} };
+let preferences = { ...StudyRepository.DEFAULT_PREFERENCES };
+let seasonStates = new Map();
+let seasonFailures = new Map();
+let offlineStatesInitialized = false;
+let downloadingAll = false;
+let downloadSummary = null;
+let focusOfflineHeading = false;
+let toastTimer;
+let saveTimer;
+let routeGeneration = 0;
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[character]);
+}
+
+function notify(message) {
+  toast.textContent = message;
+  toast.classList.add('visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('visible'), 4000);
+}
+
+function allEpisodes() {
+  return manifest?.seasons.flatMap((season) => season.episodes) || [];
+}
+
+function getEpisode(id) {
+  return allEpisodes().find((episode) => episode.id === id);
+}
+
+function seasonPackageUrl(season) {
+  const packageUrl = manifest.seasons.find((item) => item.season === Number(season))?.packageUrl;
+  return packageUrl ? new URL(packageUrl, document.baseURI).href : undefined;
+}
+
+function seasonLabel(season) {
+  return `Season ${String(season).padStart(2, '0')}`;
+}
+
+function applyPreferences() {
+  document.body.dataset.theme = preferences.theme;
+  document.querySelector('#pref-theme').value = preferences.theme;
+}
+
+function focusHeading(selector = 'h1') {
+  const heading = view.querySelector(selector);
+  if (!heading) return;
+  heading.setAttribute('tabindex', '-1');
+  heading.focus();
+}
+
+async function savePreferences() {
+  try {
+    await studyRepository.savePreferences(preferences);
+    applyPreferences();
+  } catch {
+    notify('Could not save this appearance preference.');
+  }
+}
+
+async function saveStudy() {
+  try {
+    await studyRepository.saveStudy(study);
+    return true;
+  } catch {
+    notify('Could not save reading progress. Check available browser storage.');
+    return false;
+  }
+}
+
+async function isSeasonCached(season) {
+  if (!('caches' in window)) return false;
+  const url = seasonPackageUrl(season);
+  if (!url) return false;
+  const cache = await caches.open(CONTENT_CACHE);
+  const response = await cache.match(url);
+  if (!response) return false;
+  try {
+    await validateSeasonIntegrity(await response.clone().json(), Number(season));
+    return true;
+  } catch {
+    if (navigator.onLine) await cache.delete(url);
+    return false;
+  }
+}
+
+function validateSeasonPackage(data, seasonNumber) {
+  const metadata = manifest.seasons.find((item) => item.season === seasonNumber);
+  if (!metadata || data.schemaVersion !== 2 || data.contentVersion !== 2 ||
+      data.season !== seasonNumber || !Array.isArray(data.episodes) ||
+      data.episodes.length !== metadata.episodeCount) {
+    throw new Error('Season content failed its integrity check');
+  }
+  for (let index = 0; index < data.episodes.length; index += 1) {
+    const episode = data.episodes[index];
+    const expected = metadata.episodes[index];
+    if (!expected || episode.id !== expected.id || episode.season !== seasonNumber ||
+        episode.episodeNumber !== expected.episodeNumber || episode.title !== expected.title ||
+        !Array.isArray(episode.blocks) || episode.blocks.length !== expected.blockCount) {
+      throw new Error(`Episode ${episode.id || '(unknown)'} failed its integrity check`);
+    }
+    let dialogueCount = 0;
+    for (let blockIndex = 0; blockIndex < episode.blocks.length; blockIndex += 1) {
+      const block = episode.blocks[blockIndex];
+      const validTypes = ['dialogue', 'scene_heading', 'stage_direction'];
+      if (block.id !== `${episode.id}-b${String(blockIndex + 1).padStart(5, '0')}` ||
+          block.sequence !== blockIndex + 1 || !validTypes.includes(block.type) ||
+          typeof block.text !== 'string' ||
+          (block.type !== 'dialogue' && !block.text.trim()) ||
+          (block.type === 'dialogue' && (typeof block.speaker !== 'string' || !block.speaker.trim()))) {
+        throw new Error(`Transcript block ${block.id || '(unknown)'} failed its integrity check`);
+      }
+      if (block.type === 'dialogue') dialogueCount += 1;
+    }
+    if (dialogueCount !== expected.dialogueBlockCount) {
+      throw new Error(`Episode ${episode.id} failed its integrity check`);
+    }
+  }
+}
+
+async function validateSeasonIntegrity(data, seasonNumber) {
+  validateSeasonPackage(data, seasonNumber);
+  const expected = manifest.seasons.find((item) => item.season === seasonNumber)?.integritySha256;
+  if (!expected || !window.crypto?.subtle || !window.TextEncoder) {
+    throw new Error('Season integrity verification is unavailable in this browser');
+  }
+  const bytes = new TextEncoder().encode(JSON.stringify(data));
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  const actual = [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+  if (actual !== expected) throw new Error('Season content failed its SHA-256 integrity check');
+}
+
+async function loadSeason(season) {
+  const url = seasonPackageUrl(season);
+  if (!url) throw new Error('Season not found');
+  let cache;
+  if ('caches' in window) {
+    cache = await caches.open(CONTENT_CACHE);
+    const cached = await cache.match(url);
+    if (cached) {
+      try {
+        const data = await cached.clone().json();
+        await validateSeasonIntegrity(data, Number(season));
+        return data;
+      } catch {
+        await cache.delete(url);
+      }
+    }
+  }
+  const response = await fetch(url, { cache: 'no-store' });
+  if (!response.ok) throw new Error('Season content could not be loaded');
+  const data = await response.json();
+  await validateSeasonIntegrity(data, Number(season));
+  return data;
+}
+
+async function cacheSeason(season) {
+  if (!('caches' in window)) throw new Error('Offline storage is unavailable in this browser.');
+  const url = seasonPackageUrl(season);
+  if (!url) throw new Error('Season not found.');
+  const response = await fetch(url, { cache: 'no-store' });
+  if (!response.ok) throw new Error(`The server returned ${response.status}.`);
+  const data = await response.clone().json();
+  await validateSeasonIntegrity(data, Number(season));
+  const cache = await caches.open(CONTENT_CACHE);
+  await cache.put(url, response);
+}
+
+async function removeSeason(season) {
+  if (!('caches' in window)) throw new Error('Offline storage is unavailable in this browser.');
+  const cache = await caches.open(CONTENT_CACHE);
+  await cache.delete(seasonPackageUrl(season));
+  seasonStates.set(Number(season), 'not-downloaded');
+}
+
+function episodeRow(episode) {
+  const position = study.progress[episode.id];
+  const isRead = study.readStatus[episode.id] === true;
+  const percent = position ? Math.min(100, Math.round(position.sequence / Math.max(1, episode.blockCount) * 100)) : 0;
+  const status = isRead ? 'Read'
+    : position ? `In progress · ${percent}%` : 'Unread';
+  const number = `S${String(episode.season).padStart(2, '0')} · E${String(episode.episodeNumber).padStart(2, '0')}`;
+  return `<button class="episode-row" type="button" data-episode="${escapeHtml(episode.id)}" aria-label="${escapeHtml(number)}: ${escapeHtml(episode.title)}. ${escapeHtml(status)}">
+    <span class="episode-number">${escapeHtml(number)}</span>
+    <span class="episode-main"><span class="episode-title">${escapeHtml(episode.title)}</span><span class="episode-meta">${escapeHtml(status)}</span></span>
+    <span class="status-pill">${position ? 'Resume' : 'Read episode'}</span>
+  </button>`;
+}
+
+function renderEpisodes() {
+  const season = manifest.seasons.find((item) => item.season === selectedSeason) || manifest.seasons[0];
+  selectedSeason = season.season;
+  return `<section aria-labelledby="page-title">
+    <div class="hero-row">
+      <div><div class="eyebrow">The transcript library</div><h1 id="page-title">Browse episodes</h1>
+        <p class="lead">${manifest.episodeCount} original episode transcripts, organized by season. Your reading position and read status are saved on this device.</p></div>
+      <button class="button secondary" type="button" data-open-offline>Offline downloads</button>
+    </div>
+    <h2 class="section-heading">Choose a season <span class="muted small">${manifest.seasons.length} seasons</span></h2>
+    <div class="season-picker" role="group" aria-label="Select season">
+      ${manifest.seasons.map((item) => `<button class="season-chip" type="button" data-season="${item.season}" aria-pressed="${item.season === season.season}">${seasonLabel(item.season)}</button>`).join('')}
+    </div>
+    <div class="section-heading"><h2>${seasonLabel(season.season)}</h2><span class="muted small">${season.episodeCount} episodes</span></div>
+    <div class="episode-list">${season.episodes.map(episodeRow).join('')}</div>
+  </section>`;
+}
+
+function renderReader() {
+  if (!currentEpisode || !currentPackage) return '<p class="empty-note" role="status">Loading episode…</p>';
+  const episodes = allEpisodes();
+  const index = episodes.findIndex((item) => item.id === currentEpisode.id);
+  const position = study.progress[currentEpisode.id];
+  const percent = position
+    ? Math.min(100, Math.round(position.sequence / Math.max(1, currentEpisode.blocks.length) * 100))
+    : 0;
+  const isRead = study.readStatus[currentEpisode.id] === true;
+  const blocks = currentEpisode.blocks.map((block) => {
+    const id = escapeHtml(block.id);
+    if (block.type === 'scene_heading') {
+      return `<div class="scene-heading" id="${id}" data-block-id="${id}"><h2>Scene: ${escapeHtml(block.text)}</h2></div>`;
+    }
+    if (block.type === 'stage_direction') {
+      return `<p class="stage-direction" id="${id}" data-block-id="${id}">${escapeHtml(block.text)}</p>`;
+    }
+    return `<article class="dialogue-line" id="${id}" data-block-id="${id}">
+      <div class="dialogue-text"><span class="speaker">${escapeHtml(block.speaker)}</span> ${escapeHtml(block.text)}</div>
+      <button class="copy-button" type="button" data-copy-block="${id}" aria-label="Copy dialogue text by ${escapeHtml(block.speaker)}">Copy dialogue</button>
+    </article>`;
+  }).join('');
+  return `<section class="reader" aria-labelledby="reader-title">
+    <div class="reader-header">
+      <div><button class="button secondary small" type="button" data-back-episodes>← Episodes</button>
+        <div class="eyebrow reader-eyebrow">${seasonLabel(currentEpisode.season)} · Episode ${String(currentEpisode.episodeNumber).padStart(2, '0')}</div>
+        <h1 id="reader-title">${escapeHtml(currentEpisode.title)}</h1></div>
+      <button class="button secondary" type="button" data-read-toggle>${isRead ? 'Mark as unread' : 'Mark as read'}</button>
+    </div>
+    <div class="reader-progress" role="progressbar" aria-label="Episode reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}">
+      <span style="width:${percent}%"></span>
+    </div>
+    <p class="muted small progress-label">${position ? `Reading progress: ${percent}% · line ${position.sequence} of ${currentEpisode.blocks.length}` : `Not started · ${currentEpisode.blocks.length} transcript blocks`}${isRead ? ' · Marked as read' : ''}</p>
+    <div class="transcript" id="transcript">${blocks}</div>
+    <div class="reader-end-nav">
+      <button class="button secondary" type="button" data-episode="${episodes[index - 1]?.id || ''}" ${index <= 0 ? 'disabled' : ''}>← Previous episode</button>
+      <button class="button" type="button" data-episode="${episodes[index + 1]?.id || ''}" ${index >= episodes.length - 1 ? 'disabled' : ''}>Next episode →</button>
+    </div>
+  </section>`;
+}
+
+function render() {
+  if (screen === 'episodes') view.innerHTML = renderEpisodes();
+  else if (screen === 'reader') view.innerHTML = renderReader();
+  else if (screen === 'offline') {
+    view.innerHTML = '<section><h1>Offline downloads</h1><p class="empty-note" role="status">Checking downloaded seasons…</p></section>';
+    renderOffline();
+  }
+  bindEvents();
+}
+
+async function renderOffline() {
+  let cachedResults;
+  if (!offlineStatesInitialized) {
+    cachedResults = await Promise.all(manifest.seasons.map(async (season) => ({
+      season: season.season,
+      cached: await isSeasonCached(season.season).catch(() => false)
+    })));
+    for (const result of cachedResults) {
+      if (result.cached) seasonStates.set(result.season, 'available');
+      else if (!['downloading', 'failed'].includes(seasonStates.get(result.season))) {
+        seasonStates.set(result.season, 'not-downloaded');
+      }
+    }
+    offlineStatesInitialized = true;
+  } else {
+    cachedResults = manifest.seasons.map((season) => ({
+      season: season.season,
+      cached: seasonStates.get(season.season) === 'available'
+    }));
+  }
+  if (screen !== 'offline') return;
+  const available = cachedResults.filter((item) => item.cached).length;
+  const failed = manifest.seasons.filter((item) => seasonStates.get(item.season) === 'failed');
+  const rows = manifest.seasons.map((season) => {
+    const state = seasonStates.get(season.season) || 'not-downloaded';
+    const isAvailable = state === 'available';
+    const label = state === 'available' ? 'Available offline'
+      : state === 'downloading' ? 'Downloading…'
+        : state === 'failed' ? `Download failed${seasonFailures.get(season.season) ? `: ${seasonFailures.get(season.season)}` : ''}`
+          : 'Not downloaded';
+    const action = state === 'downloading' ? ''
+      : `<button class="button ${isAvailable ? 'secondary' : ''} small" type="button" data-season-action="${season.season}">${isAvailable ? 'Remove download' : state === 'failed' ? 'Retry season' : 'Download season'}</button>`;
+    return `<div class="offline-row"><div><strong>${seasonLabel(season.season)}</strong><div class="episode-meta">${season.episodeCount} episodes · ${escapeHtml(label)}</div></div>${action}</div>`;
+  }).join('');
+  const summary = downloadingAll
+    ? `<p class="download-status" role="status">${escapeHtml(downloadSummary?.message || 'Preparing downloads…')}</p>`
+    : failed.length
+      ? `<p class="download-status failure" role="status">${failed.length} season${failed.length === 1 ? '' : 's'} failed. Retry the failed seasons; the library is not fully offline yet.</p>`
+      : available === manifest.seasons.length
+        ? '<p class="download-status" role="status">All seasons are available offline.</p>'
+        : `<p class="download-status" role="status">${available} of ${manifest.seasons.length} seasons are available offline. Seasons that are not downloaded need an internet connection.</p>`;
+  view.innerHTML = `<section aria-labelledby="page-title">
+    <button class="button secondary small" type="button" data-back-episodes>← Episodes</button>
+    <div class="eyebrow reader-eyebrow">Offline access</div><h1 id="page-title">Download seasons</h1>
+    <p class="lead">Save transcript packages for reading without an internet connection. Each season is checked before it is stored.</p>
+    ${summary}
+    ${downloadingAll && downloadSummary?.total ? `<div class="reader-progress" role="progressbar" aria-label="Season download progress" aria-valuemin="0" aria-valuemax="${downloadSummary.total}" aria-valuenow="${downloadSummary.done}"><span style="width:${Math.round(downloadSummary.done / downloadSummary.total * 100)}%"></span></div>` : ''}
+    <div class="toolbar-actions">
+      <button class="button" type="button" data-download-all ${downloadingAll ? 'disabled' : ''}>${downloadingAll ? 'Downloading…' : 'Download all seasons offline'}</button>
+      ${failed.length && !downloadingAll ? '<button class="button secondary" type="button" data-retry-failed>Retry failed seasons</button>' : ''}
+    </div>
+    <div class="offline-list">${rows}</div>
+  </section>`;
+  bindEvents();
+  if (focusOfflineHeading) {
+    focusOfflineHeading = false;
+    focusHeading('#page-title');
+  }
+}
+
+async function downloadSeasons(targetSeasons) {
+  if (downloadingAll) return;
+  downloadingAll = true;
+  const seasons = [];
+  for (const season of targetSeasons) {
+    if (await isSeasonCached(season.season).catch(() => false)) {
+      seasonStates.set(season.season, 'available');
+    } else {
+      seasons.push(season);
+    }
+  }
+  downloadSummary = { done: 0, total: seasons.length, message: 'Starting downloads…' };
+  await renderOffline();
+  let failedCount = 0;
+  for (const season of seasons) {
+    seasonStates.set(season.season, 'downloading');
+    downloadSummary.message = `Downloading ${seasonLabel(season.season)} (${downloadSummary.done + 1} of ${downloadSummary.total})…`;
+    await renderOffline();
+    try {
+      await cacheSeason(season.season);
+      seasonStates.set(season.season, 'available');
+      seasonFailures.delete(season.season);
+    } catch (error) {
+      failedCount += 1;
+      seasonStates.set(season.season, 'failed');
+      seasonFailures.set(season.season, error.message || 'Check your connection and try again.');
+    }
+    downloadSummary.done += 1;
+    await renderOffline();
+  }
+  downloadingAll = false;
+  downloadSummary.message = failedCount
+    ? `Finished with ${failedCount} failure${failedCount === 1 ? '' : 's'}. Retry to make every season available offline.`
+    : seasons.length ? 'All requested seasons were downloaded and verified.' : 'All seasons were already available offline.';
+  await renderOffline();
+  if (failedCount) notify(`${failedCount} season download${failedCount === 1 ? '' : 's'} failed. Review the errors and retry.`);
+  else notify(downloadSummary.message);
+}
+
+async function applyRoute(route) {
+  const generation = ++routeGeneration;
+  const metadata = route.type === 'reader' ? getEpisode(route.id) : null;
+  if (route.type === 'reader' && !metadata) {
+    router.navigate({ type: 'episodes', season: selectedSeason }, { replace: true });
+    return;
+  }
+  if (route.type === 'episodes' && !manifest.seasons.some((item) => item.season === route.season)) {
+    router.navigate({ type: 'episodes', season: manifest.seasons[0].season }, { replace: true });
+    return;
+  }
+  const leavingReader = screen === 'reader' &&
+    !(route.type === 'reader' && currentEpisode?.id === route.id);
+  if (leavingReader) await saveCurrentPosition();
+  if (generation !== routeGeneration) return;
+
+  if (route.type === 'episodes') {
+    screen = 'episodes';
+    selectedSeason = route.season;
+    render();
+    window.scrollTo(0, 0);
+    focusHeading();
+    return;
+  }
+
+  if (route.type === 'offline') {
+    screen = 'offline';
+    focusOfflineHeading = true;
+    render();
+    window.scrollTo(0, 0);
+    return;
+  }
+
+  screen = 'reader';
+  currentEpisode = null;
+  currentPackage = null;
+  pendingBlockId = null;
+  view.innerHTML = `<p class="empty-note" role="status">Loading ${escapeHtml(metadata.title)}…</p>`;
+  try {
+    const packageData = await loadSeason(metadata.season);
+    if (generation !== routeGeneration) return;
+    currentPackage = packageData;
+    currentEpisode = packageData.episodes.find((episode) => episode.id === route.id);
+    if (!currentEpisode) throw new Error('Episode is missing from its season package.');
+    selectedSeason = metadata.season;
+    render();
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (generation !== routeGeneration || screen !== 'reader') return;
+      focusHeading('#reader-title');
+      restoreReaderPosition();
+    }));
+  } catch (error) {
+    if (generation !== routeGeneration) return;
+    currentEpisode = null;
+    currentPackage = null;
+    view.innerHTML = `<section><button class="button secondary small" type="button" data-back-episodes>← Episodes</button>
+      <h1>${escapeHtml(metadata.title)}</h1>
+      <p class="empty-note" role="alert">This episode could not be loaded. Connect to the internet or download ${seasonLabel(metadata.season)} first. ${escapeHtml(error.message)}</p>
+      <button class="button" type="button" data-open-offline>Open offline downloads</button></section>`;
+    bindEvents();
+  }
+}
+
+function currentReaderPosition() {
+  if (!currentEpisode) return null;
+  const candidates = [...document.querySelectorAll('#transcript [data-block-id]')];
+  const visible = candidates.filter((element) => element.getBoundingClientRect().top < 180);
+  const target = visible.at(-1) || candidates[0];
+  if (!target) return null;
+  const block = currentEpisode.blocks.find((item) => item.id === target.dataset.blockId);
+  return {
+    blockId: target.dataset.blockId,
+    sequence: block?.sequence || 1,
+    offset: Math.round(target.getBoundingClientRect().top),
+    updatedAt: new Date().toISOString()
+  };
+}
+
+async function saveCurrentPosition() {
+  if (screen !== 'reader' || !currentEpisode) return;
+  const episodeId = currentEpisode.id;
+  const position = currentReaderPosition();
+  if (!position) return;
+  study.progress[episodeId] = position;
+  await saveStudy();
+  if (currentEpisode?.id === episodeId) updateReaderProgress(position);
+}
+
+function updateReaderProgress(position) {
+  const percent = Math.min(100, Math.round(position.sequence / Math.max(1, currentEpisode.blocks.length) * 100));
+  const bar = document.querySelector('.reader-progress');
+  if (bar) {
+    bar.setAttribute('aria-valuenow', String(percent));
+    bar.querySelector('span').style.width = `${percent}%`;
+  }
+  const label = document.querySelector('.progress-label');
+  if (label) label.textContent = `Reading progress: ${percent}% · line ${position.sequence} of ${currentEpisode.blocks.length}${study.readStatus[currentEpisode.id] ? ' · Marked as read' : ''}`;
+}
+
+function restoreReaderPosition() {
+  const targetId = pendingBlockId || study.progress[currentEpisode?.id]?.blockId;
+  pendingBlockId = null;
+  if (!targetId) {
+    void saveCurrentPosition();
+    return;
+  }
+  const target = document.getElementById(targetId);
+  if (!target) return;
+  const offset = study.progress[currentEpisode.id]?.offset || 0;
+  target.scrollIntoView({ block: 'start', behavior: 'instant' });
+  const adjustment = target.getBoundingClientRect().top - offset;
+  if (adjustment) window.scrollBy(0, adjustment);
+}
+
+function bindEvents() {
+  view.querySelectorAll('[data-season]').forEach((button) => button.addEventListener('click', () => {
+    router.navigate({ type: 'episodes', season: Number(button.dataset.season) });
+  }));
+  view.querySelectorAll('[data-episode]').forEach((button) => button.addEventListener('click', () => {
+    if (button.dataset.episode) router.navigate({ type: 'reader', id: button.dataset.episode });
+  }));
+  view.querySelectorAll('[data-back-episodes]').forEach((button) => button.addEventListener('click', () => {
+    router.navigate({ type: 'episodes', season: selectedSeason });
+  }));
+  view.querySelectorAll('[data-open-offline]').forEach((button) => button.addEventListener('click', () => {
+    router.navigate({ type: 'offline' });
+  }));
+  view.querySelectorAll('[data-read-toggle]').forEach((button) => button.addEventListener('click', async () => {
+    const id = currentEpisode.id;
+    const previous = study.readStatus[id] === true;
+    study.readStatus[id] = !previous;
+    if (!await saveStudy()) {
+      if (previous) study.readStatus[id] = true;
+      else delete study.readStatus[id];
+      return;
+    }
+    render();
+  }));
+  view.querySelectorAll('[data-copy-block]').forEach((button) => button.addEventListener('click', async () => {
+    const block = currentEpisode.blocks.find((item) => item.id === button.dataset.copyBlock);
+    if (!block) return;
+    if (!navigator.clipboard?.writeText) {
+      notify('Could not copy dialogue: clipboard access is unavailable. Select the dialogue text and copy it with your browser.');
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(block.text);
+      notify('Dialogue copied.');
+    } catch {
+      notify('Could not copy dialogue. Check clipboard permission, or select the dialogue text and copy it with your browser.');
+    }
+  }));
+  view.querySelectorAll('[data-season-action]').forEach((button) => button.addEventListener('click', async () => {
+    const season = Number(button.dataset.seasonAction);
+    const state = seasonStates.get(season);
+    if (state === 'available') {
+      try {
+        await removeSeason(season);
+        seasonFailures.delete(season);
+        notify(`${seasonLabel(season)} removed. Reading positions were kept.`);
+      } catch (error) {
+        seasonStates.set(season, 'failed');
+        seasonFailures.set(season, error.message);
+      }
+      await renderOffline();
+      return;
+    }
+    await downloadSeasons(manifest.seasons.filter((item) => item.season === season));
+  }));
+  view.querySelector('[data-download-all]')?.addEventListener('click', () => void downloadSeasons(manifest.seasons));
+  view.querySelector('[data-retry-failed]')?.addEventListener('click', () => void downloadSeasons(
+    manifest.seasons.filter((item) => seasonStates.get(item.season) === 'failed')
+  ));
+}
+
+function openSettings() {
+  document.querySelector('#pref-theme').value = preferences.theme;
+  settingsDialog.showModal();
+}
+
+document.querySelector('#settings-open').addEventListener('click', openSettings);
+document.querySelector('#pref-theme').addEventListener('change', async (event) => {
+  const previous = preferences.theme;
+  preferences.theme = event.target.value;
+  await savePreferences();
+  if (previous !== preferences.theme) applyPreferences();
+});
+
+window.addEventListener('scroll', () => {
+  if (screen !== 'reader' || !currentEpisode) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => void saveCurrentPosition(), 450);
+}, { passive: true });
+window.addEventListener('pagehide', () => void saveCurrentPosition());
+
+function updateConnectionStatus() {
+  const status = document.querySelector('#connection-status');
+  status.textContent = navigator.onLine ? 'Online' : 'Offline';
+}
+window.addEventListener('online', updateConnectionStatus);
+window.addEventListener('offline', updateConnectionStatus);
+
+async function start() {
+  try {
+    studyRepository = StudyRepository.createStudyRepository(window.indexedDB, window.localStorage);
+    const [response, saved] = await Promise.all([
+      fetch(new URL('content/manifest.json', document.baseURI), { cache: 'no-store' }),
+      studyRepository.load()
+    ]);
+    if (!response.ok) throw new Error('The episode catalogue could not be loaded.');
+    manifest = await response.json();
+    if (manifest.schemaVersion !== 2 || !Array.isArray(manifest.seasons)) {
+      throw new Error('The episode catalogue is not supported by this version of the reader.');
+    }
+    study = saved.study;
+    preferences = saved.preferences;
+    applyPreferences();
+    updateConnectionStatus();
+    router = AppRouter.createRouter(window, applyRoute);
+    router.start();
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register(new URL('service-worker.js', document.baseURI)).catch(() => {
+        notify('Offline app setup could not be updated. You can still use the reader online.');
+      });
+    }
+  } catch (error) {
+    view.innerHTML = `<section><h1>Reader unavailable</h1><p class="empty-note" role="alert">${escapeHtml(error.message)}</p></section>`;
+  }
+}
+
+start();
+
+    </script>
+  </body>
+</html>
