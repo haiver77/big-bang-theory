@@ -16,6 +16,13 @@ const learningContentFile = path.join(root, 'content', 'season-01-learning.json'
 function build() {
   if (!fs.existsSync(sourceDirectory)) throw new Error('transcript_original/ is required');
 
+  function writeLocalPackage(filename, data) {
+    fs.writeFileSync(
+      path.join(contentDirectory, filename),
+      `window.__SCENE_READER_LOCAL_PACKAGE__ = ${JSON.stringify(data)};\n`
+    );
+  }
+
   const sourceFiles = fs.readdirSync(sourceDirectory)
     .filter((filename) => filename.toLowerCase().endsWith('.md'))
     .sort((left, right) => {
@@ -80,12 +87,12 @@ function build() {
     })
   };
   fs.writeFileSync(path.join(contentDirectory, 'manifest.json'), `${JSON.stringify(manifest)}\n`);
+  writeLocalPackage('manifest.js', manifest);
   for (const season of seasons) {
     const packageData = packageDataBySeason.get(season);
-    fs.writeFileSync(
-      path.join(contentDirectory, `season-${String(season).padStart(2, '0')}.json`),
-      `${JSON.stringify(packageData)}\n`
-    );
+    const filename = `season-${String(season).padStart(2, '0')}`;
+    fs.writeFileSync(path.join(contentDirectory, `${filename}.json`), `${JSON.stringify(packageData)}\n`);
+    writeLocalPackage(`${filename}.js`, packageData);
   }
 
   const report = createCompletenessReport(episodes);
