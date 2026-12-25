@@ -117,6 +117,26 @@ body[data-theme="sepia"] {
   --teal: #704b25; --teal-soft: #eee0c6; --gold: #be852d; --line: #d8c9ad;
   --shadow: 0 8px 28px rgba(73,54,25,.1); color-scheme: light;
 }
+body[data-theme="ocean"] {
+  --page: #e4f5ff; --surface: #fff; --ink: #102f42; --muted: #35576b;
+  --teal: #075985; --teal-soft: #c9ecff; --gold: #8a4b00; --line: #91b6cb;
+  --shadow: 0 8px 28px rgba(7,57,85,.12); color-scheme: light;
+}
+body[data-theme="sunset"] {
+  --page: #fff0e6; --surface: #fffbf7; --ink: #3b1f1c; --muted: #65413b;
+  --teal: #a62f3c; --teal-soft: #ffd8c8; --gold: #8a4f00; --line: #d5a394;
+  --shadow: 0 8px 28px rgba(93,39,33,.12); color-scheme: light;
+}
+body[data-theme="violet"] {
+  --page: #f2e9ff; --surface: #fffcff; --ink: #2c1b40; --muted: #58466a;
+  --teal: #5b2c99; --teal-soft: #e6d5ff; --gold: #825400; --line: #bfaad5;
+  --shadow: 0 8px 28px rgba(55,31,82,.12); color-scheme: light;
+}
+body[data-theme="emerald"] {
+  --page: #eaf7e6; --surface: #fcfffa; --ink: #1e3321; --muted: #455f49;
+  --teal: #23623b; --teal-soft: #d4f2cf; --gold: #7a4d00; --line: #afc8a8;
+  --shadow: 0 8px 28px rgba(34,75,44,.12); color-scheme: light;
+}
 @media (max-width: 600px) {
   .topbar { min-height: 62px; padding: 0 14px; }
   .offline-indicator { max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -165,6 +185,10 @@ body[data-theme="sepia"] {
           <option value="light">Light</option>
           <option value="dark">Dark</option>
           <option value="sepia">Sepia</option>
+          <option value="ocean">Ocean</option>
+          <option value="sunset">Sunset</option>
+          <option value="violet">Violet</option>
+          <option value="emerald">Emerald</option>
         </select>
         <p class="muted small">Your appearance and episode reading positions are saved in this browser.</p>
       </div>
@@ -181,6 +205,7 @@ body[data-theme="sepia"] {
   const DATABASE_NAME = 'scene-reader-study';
   const DATABASE_VERSION = 2;
   const STORES = { progress: 'progress', preferences: 'preferences', readStatus: 'readStatus' };
+  const THEMES = ['light', 'dark', 'sepia', 'ocean', 'sunset', 'violet', 'emerald'];
   const DEFAULT_PREFERENCES = { theme: 'light' };
 
   function isRecord(value) {
@@ -192,7 +217,7 @@ body[data-theme="sepia"] {
   }
 
   function validatePreferences(value) {
-    return isRecord(value) && ['light', 'dark', 'sepia'].includes(value.theme);
+    return isRecord(value) && THEMES.includes(value.theme);
   }
 
   function validateStudy(value) {
@@ -268,8 +293,8 @@ body[data-theme="sepia"] {
         if (!validateStudy(study)) {
           throw new Error('Existing reading positions failed validation. Your original browser data was kept.');
         }
-        const theme = oldPreferences?.theme === 'dark' ? 'dark'
-          : oldPreferences?.theme === 'sepia' || oldPreferences?.theme === 'contrast' ? 'sepia' : 'light';
+        const theme = THEMES.includes(oldPreferences?.theme) ? oldPreferences.theme
+          : oldPreferences?.theme === 'contrast' ? 'sepia' : 'light';
         const transaction = database.transaction(Object.values(STORES), 'readwrite');
         const progress = transaction.objectStore(STORES.progress);
         const preferences = transaction.objectStore(STORES.preferences);
@@ -309,7 +334,7 @@ body[data-theme="sepia"] {
           progress: Object.fromEntries(progressRows.map(({ episodeId, ...position }) => [episodeId, position])),
           readStatus: Object.fromEntries(readRows.map(({ episodeId, read }) => [episodeId, read]))
         },
-        preferences: { theme: ['light', 'dark', 'sepia'].includes(storedTheme)
+        preferences: { theme: THEMES.includes(storedTheme)
           ? storedTheme : storedTheme === 'contrast' ? 'sepia' : DEFAULT_PREFERENCES.theme }
       };
       if (!validateStudy(result.study) || !validatePreferences(result.preferences)) {
