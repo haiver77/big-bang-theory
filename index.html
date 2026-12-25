@@ -441,6 +441,8 @@ const LOCAL_PACKAGE_KEY = '__SCENE_READER_LOCAL_PACKAGE__';
 
 let manifest;
 let localContentBase;
+let seasonContentBase;
+let usesPublicContentFallback = false;
 let router;
 let screen = 'episodes';
 let selectedSeason = 1;
@@ -483,7 +485,9 @@ function getEpisode(id) {
 
 function seasonPackageUrl(season) {
   const packageUrl = manifest.seasons.find((item) => item.season === Number(season))?.packageUrl;
-  return packageUrl ? new URL(packageUrl, document.baseURI).href : undefined;
+  if (!packageUrl) return undefined;
+  const filename = new URL(packageUrl, document.baseURI).pathname.split('/').pop();
+  return new URL(filename, seasonContentBase || document.baseURI).href;
 }
 
 function loadLocalPackage(url) {
@@ -521,12 +525,22 @@ async function loadManifest() {
     }
     throw new Error(`The local episode catalogue could not be loaded. Run "npm run build" and open index.html from the generated dist folder. ${failures.join(' ')}`);
   }
-  const manifestUrl = new URL('content/manifest.json', document.baseURI);
-  const response = await fetch(manifestUrl, { cache: 'no-store' });
-  if (!response.ok) {
-    throw new Error(`The episode catalogue could not be loaded (${response.status}): ${manifestUrl.pathname}`);
+  const manifestUrls = [
+    new URL('content/manifest.json', document.baseURI),
+    new URL('public/content/manifest.json', document.baseURI)
+  ];
+  for (const manifestUrl of manifestUrls) {
+    const response = await fetch(manifestUrl, { cache: 'no-store' });
+    if (response.ok) {
+      seasonContentBase = new URL('.', manifestUrl);
+      usesPublicContentFallback = manifestUrl.pathname.includes('/public/content/');
+      return response.json();
+    }
+    if (response.status !== 404) {
+      throw new Error(`The episode catalogue could not be loaded (${response.status}): ${manifestUrl.pathname}`);
+    }
   }
-  return response.json();
+  throw new Error(`The episode catalogue could not be loaded (404): ${manifestUrls.map((url) => url.pathname).join(' or ')}`);
 }
 
 function seasonLabel(season) {
@@ -1080,7 +1094,7 @@ async function start() {
     updateConnectionStatus();
     router = AppRouter.createRouter(window, applyRoute);
     router.start();
-    if (window.location.protocol !== 'file:' && 'serviceWorker' in navigator) {
+    if (window.location.protocol !== 'file:' && !usesPublicContentFallback && 'serviceWorker' in navigator) {
       navigator.serviceWorker.register(new URL('service-worker.js', document.baseURI)).catch(() => {
         notify('Offline app setup could not be updated. You can still use the reader online.');
       });
