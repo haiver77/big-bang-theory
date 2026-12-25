@@ -476,36 +476,77 @@ function notify(message) {
 }
 
 let textDragStart = null;
+let touchSelectionMode = false;
+let touchSelectionTimer;
+let lastTouchSelectionText = '';
+
+function getTranscriptSelectionText() {
+  const transcript = document.querySelector('#transcript');
+  const selection = window.getSelection();
+  if (!transcript || !selection || selection.isCollapsed || !selection.toString()) return '';
+  return transcript.contains(selection.getRangeAt(0).commonAncestorContainer)
+    ? selection.toString()
+    : '';
+}
+
+async function copySelectedText(text) {
+  if (!navigator.clipboard?.writeText) {
+    notify('Could not copy selection: clipboard access is unavailable. Select the text and copy it with your browser.');
+    return false;
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    notify('Selection copied.');
+    return true;
+  } catch {
+    notify('Could not copy selection. Check clipboard permission, or copy the selected text with your browser.');
+    return false;
+  }
+}
 
 document.addEventListener('pointerdown', (event) => {
   const target = event.target instanceof Element ? event.target : null;
-  textDragStart = target?.closest('#transcript') && event.button === 0
-    ? { x: event.clientX, y: event.clientY, pointerId: event.pointerId }
+  const inTranscript = Boolean(target?.closest('#transcript'));
+  const selectedText = getTranscriptSelectionText();
+  touchSelectionMode = event.pointerType === 'touch' && (inTranscript || Boolean(selectedText));
+  const selectionText = touchSelectionMode ? selectedText : '';
+  textDragStart = inTranscript && event.button === 0
+    ? { x: event.clientX, y: event.clientY, pointerId: event.pointerId, pointerType: event.pointerType, selectionText }
     : null;
 });
 
 document.addEventListener('pointerup', async (event) => {
   const start = textDragStart;
   textDragStart = null;
-  if (!start || event.pointerId !== start.pointerId ||
-      Math.hypot(event.clientX - start.x, event.clientY - start.y) < 4) return;
+  if (!start || event.pointerId !== start.pointerId) return;
 
-  const transcript = document.querySelector('#transcript');
-  const selection = window.getSelection();
-  if (!transcript || !selection || selection.isCollapsed || !selection.toString()) return;
-  const range = selection.getRangeAt(0);
-  if (!transcript.contains(range.commonAncestorContainer)) return;
-
-  if (!navigator.clipboard?.writeText) {
-    notify('Could not copy selection: clipboard access is unavailable. Select the text and copy it with your browser.');
+  const text = getTranscriptSelectionText();
+  if (start.pointerType === 'touch') {
+    if (text && text !== start.selectionText && text !== lastTouchSelectionText) {
+      clearTimeout(touchSelectionTimer);
+      if (await copySelectedText(text)) lastTouchSelectionText = text;
+    }
     return;
   }
-  try {
-    await navigator.clipboard.writeText(selection.toString());
-    notify('Selection copied.');
-  } catch {
-    notify('Could not copy selection. Check clipboard permission, or copy the selected text with your browser.');
+  if (Math.hypot(event.clientX - start.x, event.clientY - start.y) < 4 || !text) return;
+  await copySelectedText(text);
+});
+
+document.addEventListener('selectionchange', () => {
+  if (!touchSelectionMode) return;
+  const text = getTranscriptSelectionText();
+  if (!text) {
+    clearTimeout(touchSelectionTimer);
+    lastTouchSelectionText = '';
+    return;
   }
+  if (text === lastTouchSelectionText) return;
+  clearTimeout(touchSelectionTimer);
+  touchSelectionTimer = setTimeout(async () => {
+    const currentText = getTranscriptSelectionText();
+    if (currentText && currentText !== lastTouchSelectionText &&
+        await copySelectedText(currentText)) lastTouchSelectionText = currentText;
+  }, 250);
 });
 
 document.addEventListener('pointercancel', () => {
@@ -803,7 +844,7 @@ function renderReader() {
       <span style="width:${percent}%"></span>
     </div>
     <p class="muted small progress-label">${position ? `Reading progress: ${percent}% · line ${position.sequence} of ${currentEpisode.blocks.length}` : `Not started · ${currentEpisode.blocks.length} transcript blocks`}${isRead ? ' · Marked as read' : ''}</p>
-    <p class="muted small selection-hint">Drag across a word or phrase to copy it.</p>
+    <p class="muted small selection-hint">Drag across a word or phrase to copy it. On touchscreens, press and hold a word, then drag the handles to adjust your selection.</p>
     <div class="transcript" id="transcript">${blocks}</div>
     <div class="reader-end-nav">
       <button class="button secondary" type="button" data-episode="${episodes[index - 1]?.id || ''}" ${index <= 0 ? 'disabled' : ''}>← Previous episode</button>
