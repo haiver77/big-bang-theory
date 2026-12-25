@@ -83,7 +83,7 @@ h2 { font-size: 1.32rem; letter-spacing: -.025em; }
 .dialogue-line:nth-child(even) { background: rgba(20,94,98,.045); }
 .dialogue-text { min-width: 0; flex: 1; }
 .speaker { color: var(--teal); font-size: .83em; font-weight: 800; }
-.copy-button { flex: 0 0 auto; min-height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--ink); font-size: .78rem; font-weight: 650; cursor: pointer; }
+.copy-button { flex: 0 0 32px; width: 32px; height: 32px; min-height: 32px; padding: 0; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--ink); cursor: pointer; }
 .copy-button:hover { border-color: var(--teal); background: var(--teal-soft); }
 .reader-end-nav { display: flex; justify-content: space-between; gap: 12px; margin: 28px 0; }
 .toolbar-actions { display: flex; gap: 9px; flex-wrap: wrap; margin: 15px 0; }
@@ -130,7 +130,6 @@ body[data-theme="sepia"] {
   .reader-header { align-items: flex-start; flex-direction: column; }
   .reader-header > .button { align-self: flex-start; }
   .dialogue-line { gap: 6px; padding-right: 5px; padding-left: 7px; }
-  .copy-button { min-height: 34px; padding: 0 7px; }
   .offline-row { align-items: flex-start; flex-direction: column; }
   .reader-end-nav .button { flex: 1; padding: 0 8px; font-size: .88rem; }
 }
@@ -785,7 +784,12 @@ function renderReader() {
     }
     return `<article class="dialogue-line" id="${id}" data-block-id="${id}">
       <div class="dialogue-text"><span class="speaker">${escapeHtml(block.speaker)}</span> ${escapeHtml(block.text)}</div>
-      <button class="copy-button" type="button" data-copy-block="${id}" aria-label="Copy dialogue text by ${escapeHtml(block.speaker)}">Copy dialogue</button>
+      <button class="copy-button" type="button" data-copy-block="${id}" aria-label="Copy dialogue text by ${escapeHtml(block.speaker)}" title="Copy dialogue">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="8" width="13" height="13" rx="2"></rect>
+          <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>
+        </svg>
+      </button>
     </article>`;
   }).join('');
   return `<section class="reader" aria-labelledby="reader-title">
