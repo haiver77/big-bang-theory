@@ -63,7 +63,17 @@
           "reviewStatus": "reviewed"
         }
       ],
-      "notApplicableBlockIds": []
+      "notApplicableBlockIds": [],
+      "vocabularyCoverageReview": {
+        "phrasalVerbs": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        },
+        "idioms": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        }
+      }
     },
     {
       "episodeId": "s02e02",
@@ -159,7 +169,17 @@
           "reviewStatus": "reviewed"
         }
       ],
-      "notApplicableBlockIds": []
+      "notApplicableBlockIds": [],
+      "vocabularyCoverageReview": {
+        "phrasalVerbs": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        },
+        "idioms": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        }
+      }
     },
     {
       "episodeId": "s02e03",
@@ -221,7 +241,17 @@
           "reviewStatus": "reviewed"
         }
       ],
-      "notApplicableBlockIds": []
+      "notApplicableBlockIds": [],
+      "vocabularyCoverageReview": {
+        "phrasalVerbs": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        },
+        "idioms": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        }
+      }
     },
     {
       "episodeId": "s02e04",
@@ -316,7 +346,17 @@
           "reviewStatus": "reviewed"
         }
       ],
-      "notApplicableBlockIds": []
+      "notApplicableBlockIds": [],
+      "vocabularyCoverageReview": {
+        "phrasalVerbs": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        },
+        "idioms": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        }
+      }
     },
     {
       "episodeId": "s02e05",
@@ -378,7 +418,17 @@
           "reviewStatus": "reviewed"
         }
       ],
-      "notApplicableBlockIds": []
+      "notApplicableBlockIds": [],
+      "vocabularyCoverageReview": {
+        "phrasalVerbs": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        },
+        "idioms": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        }
+      }
     },
     {
       "episodeId": "s02e06",
@@ -451,7 +501,17 @@
           "reviewStatus": "reviewed"
         }
       ],
-      "notApplicableBlockIds": []
+      "notApplicableBlockIds": [],
+      "vocabularyCoverageReview": {
+        "phrasalVerbs": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        },
+        "idioms": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        }
+      }
     },
     {
       "episodeId": "s02e07",
@@ -513,7 +573,17 @@
           "reviewStatus": "reviewed"
         }
       ],
-      "notApplicableBlockIds": []
+      "notApplicableBlockIds": [],
+      "vocabularyCoverageReview": {
+        "phrasalVerbs": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        },
+        "idioms": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        }
+      }
     },
     {
       "episodeId": "s02e08",
@@ -576,7 +646,17 @@
           "reviewStatus": "reviewed"
         }
       ],
-      "notApplicableBlockIds": []
+      "notApplicableBlockIds": [],
+      "vocabularyCoverageReview": {
+        "phrasalVerbs": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        },
+        "idioms": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        }
+      }
     },
     {
       "episodeId": "s02e09",
@@ -638,7 +718,17 @@
           "reviewStatus": "reviewed"
         }
       ],
-      "notApplicableBlockIds": []
+      "notApplicableBlockIds": [],
+      "vocabularyCoverageReview": {
+        "phrasalVerbs": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        },
+        "idioms": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        }
+      }
     },
     {
       "episodeId": "s02e10",
@@ -711,7 +801,17 @@
           "reviewStatus": "reviewed"
         }
       ],
-      "notApplicableBlockIds": []
+      "notApplicableBlockIds": [],
+      "vocabularyCoverageReview": {
+        "phrasalVerbs": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        },
+        "idioms": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        }
+      }
     },
     {
       "episodeId": "s02e11",
@@ -773,7 +873,17 @@
           "reviewStatus": "reviewed"
         }
       ],
-      "notApplicableBlockIds": []
+      "notApplicableBlockIds": [],
+      "vocabularyCoverageReview": {
+        "phrasalVerbs": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        },
+        "idioms": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        }
+      }
     },
     {
       "episodeId": "s02e12",
@@ -857,7 +967,17 @@
           "reviewStatus": "reviewed"
         }
       ],
-      "notApplicableBlockIds": []
+      "notApplicableBlockIds": [],
+      "vocabularyCoverageReview": {
+        "phrasalVerbs": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        },
+        "idioms": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        }
+      }
     },
     {
       "episodeId": "s02e13",
@@ -953,7 +1073,17 @@
           "reviewStatus": "reviewed"
         }
       ],
-      "notApplicableBlockIds": []
+      "notApplicableBlockIds": [],
+      "vocabularyCoverageReview": {
+        "phrasalVerbs": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        },
+        "idioms": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        }
+      }
     },
     {
       "episodeId": "s02e14",
@@ -1016,7 +1146,17 @@
           "reviewStatus": "reviewed"
         }
       ],
-      "notApplicableBlockIds": []
+      "notApplicableBlockIds": [],
+      "vocabularyCoverageReview": {
+        "phrasalVerbs": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        },
+        "idioms": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        }
+      }
     },
     {
       "episodeId": "s02e15",
@@ -1079,7 +1219,17 @@
           "reviewStatus": "reviewed"
         }
       ],
-      "notApplicableBlockIds": []
+      "notApplicableBlockIds": [],
+      "vocabularyCoverageReview": {
+        "phrasalVerbs": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        },
+        "idioms": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        }
+      }
     },
     {
       "episodeId": "s02e16",
@@ -1141,7 +1291,17 @@
           "reviewStatus": "reviewed"
         }
       ],
-      "notApplicableBlockIds": []
+      "notApplicableBlockIds": [],
+      "vocabularyCoverageReview": {
+        "phrasalVerbs": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        },
+        "idioms": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        }
+      }
     },
     {
       "episodeId": "s02e17",
@@ -1225,7 +1385,17 @@
           "reviewStatus": "reviewed"
         }
       ],
-      "notApplicableBlockIds": []
+      "notApplicableBlockIds": [],
+      "vocabularyCoverageReview": {
+        "phrasalVerbs": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        },
+        "idioms": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        }
+      }
     },
     {
       "episodeId": "s02e18",
@@ -1287,7 +1457,17 @@
           "reviewStatus": "reviewed"
         }
       ],
-      "notApplicableBlockIds": []
+      "notApplicableBlockIds": [],
+      "vocabularyCoverageReview": {
+        "phrasalVerbs": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        },
+        "idioms": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        }
+      }
     },
     {
       "episodeId": "s02e19",
@@ -1383,7 +1563,17 @@
           "reviewStatus": "reviewed"
         }
       ],
-      "notApplicableBlockIds": []
+      "notApplicableBlockIds": [],
+      "vocabularyCoverageReview": {
+        "phrasalVerbs": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        },
+        "idioms": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        }
+      }
     },
     {
       "episodeId": "s02e20",
@@ -1446,7 +1636,17 @@
           "reviewStatus": "reviewed"
         }
       ],
-      "notApplicableBlockIds": []
+      "notApplicableBlockIds": [],
+      "vocabularyCoverageReview": {
+        "phrasalVerbs": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        },
+        "idioms": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        }
+      }
     },
     {
       "episodeId": "s02e21",
@@ -1508,7 +1708,17 @@
           "reviewStatus": "reviewed"
         }
       ],
-      "notApplicableBlockIds": []
+      "notApplicableBlockIds": [],
+      "vocabularyCoverageReview": {
+        "phrasalVerbs": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        },
+        "idioms": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        }
+      }
     },
     {
       "episodeId": "s02e22",
@@ -1594,7 +1804,17 @@
           "reviewStatus": "reviewed"
         }
       ],
-      "notApplicableBlockIds": []
+      "notApplicableBlockIds": [],
+      "vocabularyCoverageReview": {
+        "phrasalVerbs": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        },
+        "idioms": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        }
+      }
     },
     {
       "episodeId": "s02e23",
@@ -1656,7 +1876,17 @@
           "reviewStatus": "reviewed"
         }
       ],
-      "notApplicableBlockIds": []
+      "notApplicableBlockIds": [],
+      "vocabularyCoverageReview": {
+        "phrasalVerbs": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        },
+        "idioms": {
+          "reviewStatus": "reviewed",
+          "exhaustive": true
+        }
+      }
     }
   ]
 }

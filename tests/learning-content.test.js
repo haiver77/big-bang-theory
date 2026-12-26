@@ -5,6 +5,7 @@ const path = require('node:path');
 const test = require('node:test');
 const {
   applyLearningContent,
+  createCompletenessReport,
   episodeFromTranscript,
   getEpisodeCoverage,
   validateEpisodes,
@@ -43,7 +44,8 @@ test('season sidecars cover every source episode with reviewed, source-linked vo
   for (const episode of episodes) {
     const coverage = getEpisodeCoverage(episode);
     assert.ok(coverage.vocabularyComplete, `${episode.id} is below vocabulary coverage`);
-    assert.ok(coverage.reviewedVocabularyCount >= 5, `${episode.id} needs five reviewed terms`);
+    assert.ok(coverage.vocabularyCategoryCoverage.phrasalVerbs.reviewComplete);
+    assert.ok(coverage.vocabularyCategoryCoverage.idioms.reviewComplete);
     for (const entry of episode.vocabulary) {
       const block = episode.blocks.find((candidate) => candidate.id === entry.sourceBlockId);
       assert.ok(block, `${entry.id} has no source block`);
@@ -55,6 +57,12 @@ test('season sidecars cover every source episode with reviewed, source-linked vo
       assert.ok(entry.equivalentEs || entry.explanationEs, `${entry.id} needs reviewed Spanish`);
     }
   }
+  const report = createCompletenessReport(episodes);
+  assert.equal(report.gates.vocabulary.passed, true);
+  assert.equal(report.gates.seasonOne.passed, true);
+  assert.equal(report.gates.dialogue.passed, false);
+  assert.equal(report.gates.contextCoverage.passed, false);
+  assert.equal(report.incompleteEpisodeCount, 0);
 });
 
 test('sidecar coverage validation rejects missing, duplicate, and unexpected episode IDs', () => {
@@ -66,10 +74,21 @@ test('sidecar coverage validation rejects missing, duplicate, and unexpected epi
       episodeId: episode.id,
       translations: [],
       vocabulary: [],
+      vocabularyCoverageReview: {
+        phrasalVerbs: { reviewStatus: 'reviewed', exhaustive: true },
+        idioms: { reviewStatus: 'reviewed', exhaustive: true }
+      },
       notApplicableBlockIds: []
     }]
   };
   validateLearningContentCoverage([episode], complete, episode.season);
+  assert.throws(
+    () => validateLearningContentCoverage([episode], {
+      ...complete,
+      episodes: [{ ...complete.episodes[0], vocabularyCoverageReview: undefined }]
+    }, episode.season),
+    /missing exhaustive.*review records/
+  );
 
   assert.throws(
     () => validateLearningContentCoverage([episode], { ...complete, episodes: [] }, episode.season),
@@ -120,6 +139,10 @@ test('vocabulary accepts only the three reviewed categories and requires Spanish
     episodes: [{
       episodeId: episode.id,
       translations: [],
+      vocabularyCoverageReview: {
+        phrasalVerbs: { reviewStatus: 'reviewed', exhaustive: true },
+        idioms: { reviewStatus: 'reviewed', exhaustive: true }
+      },
       notApplicableBlockIds: [],
       vocabulary: [vocabularyEntry]
     }]
@@ -136,6 +159,79 @@ test('vocabulary accepts only the three reviewed categories and requires Spanish
   ));
 });
 
+test('episode completeness needs exhaustive reviews, not dialogue/context translations or advanced terms', () => {
+  const episode = episodeFromTranscript(
+    's01e01-example.md',
+    '# Season 01 Episode 01: Example\n\n**Sheldon:** The result is remarkable.\n'
+  );
+  const sidecar = {
+    schemaVersion: 1,
+    season: episode.season,
+    episodes: [{
+      episodeId: episode.id,
+      translations: [],
+      notApplicableBlockIds: [],
+      vocabulary: [{
+        id: `${episode.id}-v01`,
+        sourceBlockId: episode.blocks[0].id,
+        expression: 'remarkable',
+        categories: ['advanced vocabulary'],
+        definitionEn: 'Worth noting.',
+        equivalentEs: 'notable',
+        reviewStatus: 'reviewed'
+      }],
+      vocabularyCoverageReview: {
+        phrasalVerbs: { reviewStatus: 'reviewed', exhaustive: true },
+        idioms: { reviewStatus: 'reviewed', exhaustive: true }
+      }
+    }]
+  };
+
+  applyLearningContent([episode], sidecar);
+  assert.equal(getEpisodeCoverage(episode).vocabularyComplete, true);
+  assert.equal(episode.completeness.status, 'complete');
+  assert.equal(episode.completeness.translationStatus, 'not_provided');
+  assert.equal(getEpisodeCoverage(episode).reviewedVocabularyCount, 1);
+
+  sidecar.episodes[0].vocabularyCoverageReview.idioms.exhaustive = false;
+  applyLearningContent([episode], sidecar);
+  assert.equal(getEpisodeCoverage(episode).vocabularyComplete, false);
+  assert.equal(episode.completeness.status, 'incomplete');
+});
+
+test('duplicate phrasal-verb or idiom expression-and-sense entries are rejected', () => {
+  const episode = episodeFromTranscript(
+    's01e01-example.md',
+    '# Season 01 Episode 01: Example\n\n**Sheldon:** He will figure it out.\n'
+  );
+  const entry = {
+    id: `${episode.id}-v01`,
+    sourceBlockId: episode.blocks[0].id,
+    expression: 'figure it out',
+    categories: ['phrasal verb'],
+    definitionEn: 'Understand or solve something.',
+    equivalentEs: 'resolverlo',
+    reviewStatus: 'reviewed'
+  };
+  applyLearningContent([episode], {
+    schemaVersion: 1,
+    season: episode.season,
+    episodes: [{
+      episodeId: episode.id,
+      translations: [],
+      notApplicableBlockIds: [],
+      vocabularyCoverageReview: {
+        phrasalVerbs: { reviewStatus: 'reviewed', exhaustive: true },
+        idioms: { reviewStatus: 'reviewed', exhaustive: true }
+      },
+      vocabulary: [entry, { ...entry, id: `${episode.id}-v02` }]
+    }]
+  });
+  assert.ok(validateEpisodes([episode]).some((error) =>
+    error.includes('Duplicate vocabulary expression and sense')
+  ));
+});
+
 test('vocabulary expressions must occur as exact terms in their cited transcript block', () => {
   const episode = episodeFromTranscript(
     's01e01-example.md',
@@ -149,6 +245,10 @@ test('vocabulary expressions must occur as exact terms in their cited transcript
       episodeId: episode.id,
       translations: [],
       notApplicableBlockIds: [],
+      vocabularyCoverageReview: {
+        phrasalVerbs: { reviewStatus: 'reviewed', exhaustive: true },
+        idioms: { reviewStatus: 'reviewed', exhaustive: true }
+      },
       vocabulary: [{
         id: `${episode.id}-v01`,
         sourceBlockId: block.id,
@@ -183,12 +283,15 @@ test('generated packages include vocabulary and matching SHA-256 integrity data'
     assert.equal(digest, season.integritySha256);
     for (const episode of packageData.episodes) {
       assert.ok(Array.isArray(episode.vocabulary));
-      assert.ok(episode.vocabulary.length >= 5, `${episode.id} is missing package vocabulary`);
       for (const entry of episode.vocabulary) {
         assert.ok(episode.blocks.some((block) =>
           block.id === entry.sourceBlockId &&
           block.text.toLocaleLowerCase().includes(entry.expression.toLocaleLowerCase())
         ), `${entry.id} does not link to the package transcript block`);
+        if (entry.categories.includes('phrasal verb') || entry.categories.includes('idiom')) {
+          assert.equal(entry.reviewStatus, 'reviewed');
+          assert.ok(entry.equivalentEs || entry.explanationEs);
+        }
       }
     }
   }

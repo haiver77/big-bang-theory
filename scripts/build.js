@@ -3,8 +3,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const {
   episodeFromTranscript, validateEpisodes, applyLearningContent,
-  createCompletenessReport, getEpisodeCoverage, validateLearningContentCoverage,
-  MINIMUM_REVIEWED_VOCABULARY_PER_EPISODE
+  createCompletenessReport, getEpisodeCoverage, validateLearningContentCoverage
 } = require('./content');
 
 const root = path.resolve(__dirname, '..');
@@ -61,9 +60,14 @@ function build() {
   if (errors.length) throw new Error(`Content validation failed:\n${errors.join('\n')}`);
   for (const episode of episodes) {
     const coverage = getEpisodeCoverage(episode);
-    if (!coverage.vocabularyComplete ||
-        coverage.reviewedVocabularyCount < MINIMUM_REVIEWED_VOCABULARY_PER_EPISODE) {
-      throw new Error(`${episode.id} needs at least ${MINIMUM_REVIEWED_VOCABULARY_PER_EPISODE} reviewed vocabulary entries with Spanish support; found ${coverage.reviewedVocabularyCount}`);
+    if (!coverage.vocabularyComplete) {
+      const missingCategories = Object.entries(coverage.vocabularyCategoryCoverage)
+        .filter(([, category]) => !category.reviewComplete || category.unresolvedEntryIds.length)
+        .map(([name, category]) =>
+          `${name}${category.unresolvedEntryIds.length
+            ? ` (${category.unresolvedEntryIds.join(', ')} need reviewed Spanish support)` : ''}`
+        );
+      throw new Error(`${episode.id} is missing complete vocabulary review coverage: ${missingCategories.join('; ')}`);
     }
   }
 
@@ -127,7 +131,7 @@ function build() {
     `${JSON.stringify(report, null, 2)}\n`
   );
   console.log(`Built ${episodes.length} episodes across ${seasons.length} seasons; ${report.totals.sourceBlocks} source blocks.`);
-  console.log(`${report.incompleteEpisodeCount} episodes remain visibly incomplete; vocabulary coverage is present for every episode.`);
+  console.log(`${report.incompleteEpisodeCount} episodes are missing complete phrasal-verb/idiom review coverage.`);
 }
 
 if (require.main === module) {

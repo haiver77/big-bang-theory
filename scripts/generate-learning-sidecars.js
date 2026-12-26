@@ -35,7 +35,13 @@ errors.push(...validateEpisodes(episodes));
 for (const episode of episodes) {
   const coverage = getEpisodeCoverage(episode);
   if (!coverage.vocabularyComplete) {
-    errors.push(`${episode.id}: ${coverage.reviewedVocabularyCount} reviewed entries; five required`);
+    const missingCategories = Object.entries(coverage.vocabularyCategoryCoverage)
+      .filter(([, category]) => !category.reviewComplete || category.unresolvedEntryIds.length)
+      .map(([name, category]) =>
+        `${name}${category.unresolvedEntryIds.length
+          ? ` has unreviewed entries: ${category.unresolvedEntryIds.join(', ')}` : ''}`
+      );
+    errors.push(`${episode.id}: missing exhaustive vocabulary review coverage for ${missingCategories.join('; ')}`);
   }
 }
 
@@ -43,5 +49,5 @@ if (errors.length) {
   console.error(errors.join('\n'));
   process.exitCode = 1;
 } else {
-  console.log(`Validated explicit transcript-anchored vocabulary for ${episodes.length} episodes.`);
+  console.log(`Validated exhaustive phrasal-verb and idiom reviews for ${episodes.length} episodes.`);
 }

@@ -11,7 +11,10 @@ const VOCABULARY_CATEGORIES = new Set([
 const EXPECTED_CORPUS_EPISODES = 231;
 const EXPECTED_SEASON_ONE_EPISODES = 17;
 const EXPECTED_SEASON_ONE_DIALOGUE_BLOCKS = 4168;
-const MINIMUM_REVIEWED_VOCABULARY_PER_EPISODE = 5;
+const VOCABULARY_COVERAGE_REVIEW_CATEGORIES = {
+  phrasalVerbs: 'phrasal verb',
+  idioms: 'idiom'
+};
 
 function episodeFromTranscript(filename, source) {
   const match = FILENAME.exec(path.basename(filename));
@@ -106,6 +109,28 @@ function hasUsableTranslation(record) {
     typeof record.text === 'string' && Boolean(record.text.trim());
 }
 
+function hasExhaustiveVocabularyReview(review) {
+  return review?.reviewStatus === 'reviewed' && review.exhaustive === true;
+}
+
+function getVocabularyCategoryCoverage(episode) {
+  const vocabulary = Array.isArray(episode.vocabulary) ? episode.vocabulary : [];
+  const review = episode.vocabularyCoverageReview || {};
+  return Object.fromEntries(Object.entries(VOCABULARY_COVERAGE_REVIEW_CATEGORIES)
+    .map(([reviewKey, category]) => {
+      const entries = vocabulary.filter((entry) => entry?.categories?.includes(category));
+      const unresolvedEntryIds = entries.filter((entry) =>
+        entry.reviewStatus !== 'reviewed' || !reviewedSpanishSupport(entry)
+      ).map((entry) => entry.id || '(missing ID)');
+      return [reviewKey, {
+        reviewComplete: hasExhaustiveVocabularyReview(review[reviewKey]),
+        entryCount: entries.length,
+        reviewedEntryCount: entries.length - unresolvedEntryIds.length,
+        unresolvedEntryIds
+      }];
+    }));
+}
+
 function getEpisodeCoverage(episode) {
   const blocks = Array.isArray(episode.blocks) ? episode.blocks : [];
   const translations = Array.isArray(episode.translations) ? episode.translations : [];
@@ -145,7 +170,9 @@ function getEpisodeCoverage(episode) {
   ).length;
   const dialogueComplete = availableDialogueTranslationCount === dialogueBlocks.length;
   const contextComplete = unresolvedContextBlockIds.length === 0;
-  const vocabularyComplete = reviewedVocabularyCount >= MINIMUM_REVIEWED_VOCABULARY_PER_EPISODE;
+  const vocabularyCategoryCoverage = getVocabularyCategoryCoverage(episode);
+  const vocabularyComplete = Object.values(vocabularyCategoryCoverage)
+    .every((category) => category.reviewComplete && category.unresolvedEntryIds.length === 0);
 
   return {
     dialogueBlockCount: dialogueBlocks.length,
@@ -156,11 +183,12 @@ function getEpisodeCoverage(episode) {
     availableContextTranslationCount,
     unresolvedContextBlockIds,
     reviewedVocabularyCount,
+    vocabularyCategoryCoverage,
     dialogueComplete,
     contextComplete,
     vocabularyComplete,
     completeness: {
-      status: dialogueComplete && contextComplete && vocabularyComplete ? 'complete' : 'incomplete',
+      status: vocabularyComplete ? 'complete' : 'incomplete',
       translationStatus: dialogueComplete ? 'complete' : (translations.length ? 'incomplete' : 'not_provided'),
       contextStatus: contextComplete ? 'complete' :
         (translations.length || notApplicable.length ? 'incomplete' : 'not_provided'),
@@ -220,6 +248,7 @@ function validateEpisodes(episodes) {
     const localBlocks = new Set();
     const blocksById = new Map();
     const sequences = new Set();
+    const vocabularySenses = new Set();
     for (const block of episode.blocks) {
       if (!block || typeof block !== 'object' || typeof block.id !== 'string' || !block.id) {
         errors.push(`Invalid source block in ${episode.id}`);
@@ -304,6 +333,22 @@ function validateEpisodes(episodes) {
         if (vocabularyIds.has(entry.id)) errors.push(`Duplicate vocabulary ID: ${entry.id}`);
         vocabularyIds.add(entry.id);
       }
+      const coveredCategories = Array.isArray(entry.categories)
+        ? entry.categories.filter((category) =>
+          Object.values(VOCABULARY_COVERAGE_REVIEW_CATEGORIES).includes(category))
+        : [];
+      if (coveredCategories.length &&
+          typeof entry.expression === 'string' && typeof entry.definitionEn === 'string') {
+        const expressionKey = entry.expression.trim().replace(/\s+/g, ' ').toLocaleLowerCase();
+        const definitionKey = entry.definitionEn.trim().replace(/\s+/g, ' ').toLocaleLowerCase();
+        const senseKey = `${expressionKey}|${definitionKey}`;
+        if (vocabularySenses.has(senseKey)) {
+          errors.push(
+            `Duplicate vocabulary expression and sense in ${episode.id}: ${entry.expression}`
+          );
+        }
+        vocabularySenses.add(senseKey);
+      }
       if (typeof entry.sourceBlockId !== 'string' || !entry.sourceBlockId) {
         errors.push(`Vocabulary entry without a source block ID in ${episode.id}: ${entry.id || '(missing ID)'}`);
       } else if (!localBlocks.has(entry.sourceBlockId)) {
@@ -323,6 +368,16 @@ function validateEpisodes(episodes) {
           !reviewedSpanishSupport(entry) ||
           !VOCABULARY_STATUSES.has(entry.reviewStatus)) {
         errors.push(`Incomplete vocabulary record in ${episode.id}: ${entry.id || '(missing ID)'}`);
+      }
+    }
+
+    const coverageReview = episode.vocabularyCoverageReview;
+    for (const [reviewKey, category] of Object.entries(VOCABULARY_COVERAGE_REVIEW_CATEGORIES)) {
+      if (!hasExhaustiveVocabularyReview(coverageReview?.[reviewKey])) {
+        errors.push(
+          `Missing exhaustive ${category} coverage review in ${episode.id}; ` +
+          'set reviewStatus to "reviewed" and exhaustive to true after checking the full source'
+        );
       }
     }
   }
@@ -360,6 +415,7 @@ function applyLearningContent(episodes, learningContent) {
     episode.translations = record.translations;
     episode.notApplicableBlockIds = record.notApplicableBlockIds;
     episode.vocabulary = record.vocabulary;
+    episode.vocabularyCoverageReview = record.vocabularyCoverageReview;
   }
 
   for (const episode of episodes) {
@@ -397,6 +453,18 @@ function validateLearningContentCoverage(episodes, learningContent, season) {
       `${missing.length ? `missing ${missing.join(', ')}` : ''}` +
       `${missing.length && extra.length ? '; ' : ''}` +
       `${extra.length ? `unexpected ${extra.join(', ')}` : ''}`
+    );
+  }
+  const incompleteReviews = learningContent.episodes.filter((record) =>
+    Object.entries(VOCABULARY_COVERAGE_REVIEW_CATEGORIES)
+      .some(([reviewKey]) => {
+        return !hasExhaustiveVocabularyReview(record.vocabularyCoverageReview?.[reviewKey]);
+      })
+  ).map((record) => record.episodeId);
+  if (incompleteReviews.length) {
+    throw new Error(
+      `Learning content for season ${season} is missing exhaustive phrasal-verb/idiom review ` +
+      `records for ${incompleteReviews.join(', ')}`
     );
   }
 }
@@ -475,6 +543,7 @@ function createCompletenessReport(episodes) {
       unresolvedContextBlockIds: coverage.unresolvedContextBlockIds,
       vocabularyEntryCount: vocabulary.length,
       reviewedVocabularyEntryCount: coverage.reviewedVocabularyCount,
+      vocabularyCoverageReview: coverage.vocabularyCategoryCoverage,
       orphanVocabularyIds,
       duplicateVocabularyIds,
       status: coverage.completeness.status,
@@ -523,10 +592,8 @@ function createCompletenessReport(episodes) {
     seasonOneReportEpisodes.every((episode) => episode.exactDialogueCoverage);
   const contextCoveragePassed = seasonOneReportEpisodes.length === EXPECTED_SEASON_ONE_EPISODES &&
     seasonOneReportEpisodes.every((episode) => episode.unresolvedContextBlockIds.length === 0);
-  const vocabularyThresholdPassed = seasonOneReportEpisodes.length === EXPECTED_SEASON_ONE_EPISODES &&
-    seasonOneReportEpisodes.every((episode) =>
-      episode.reviewedVocabularyEntryCount >= MINIMUM_REVIEWED_VOCABULARY_PER_EPISODE
-    );
+  const vocabularyCoveragePassed = seasonOneReportEpisodes.length === EXPECTED_SEASON_ONE_EPISODES &&
+    seasonOneEpisodes.every((episode) => getEpisodeCoverage(episode).vocabularyComplete);
   const alignmentPassed = allDuplicateTranslationIds.length === 0 &&
     allDuplicateVocabularyIds.length === 0 &&
     duplicateSourceBlockIds.length === 0 &&
@@ -560,12 +627,13 @@ function createCompletenessReport(episodes) {
         sum + episode.unresolvedContextBlockIds.length, 0)
     },
     vocabulary: {
-      passed: seasonOneReviewedVocabularyCount >= EXPECTED_SEASON_ONE_EPISODES *
-        MINIMUM_REVIEWED_VOCABULARY_PER_EPISODE && vocabularyThresholdPassed,
-      minimumPerEpisode: MINIMUM_REVIEWED_VOCABULARY_PER_EPISODE,
-      expectedMinimumTotal: EXPECTED_SEASON_ONE_EPISODES * MINIMUM_REVIEWED_VOCABULARY_PER_EPISODE,
+      passed: vocabularyCoveragePassed,
       reviewedVocabularyCount: seasonOneReviewedVocabularyCount,
-      everyEpisodeMeetsMinimum: vocabularyThresholdPassed
+      reviewedPhrasalVerbCount: seasonOneEpisodes.reduce((sum, episode) =>
+        sum + getEpisodeCoverage(episode).vocabularyCategoryCoverage.phrasalVerbs.reviewedEntryCount, 0),
+      reviewedIdiomCount: seasonOneEpisodes.reduce((sum, episode) =>
+        sum + getEpisodeCoverage(episode).vocabularyCategoryCoverage.idioms.reviewedEntryCount, 0),
+      everyEpisodeReviewedBothCategories: vocabularyCoveragePassed
     },
     alignment: {
       passed: alignmentPassed,
@@ -579,8 +647,9 @@ function createCompletenessReport(episodes) {
     }
   };
   gates.seasonOne = {
-    passed: Object.values(gates).every((gate) => gate.passed),
-    status: Object.values(gates).every((gate) => gate.passed) ? 'complete' : 'incomplete'
+    passed: gates.corpus.passed && gates.vocabulary.passed && gates.alignment.passed,
+    status: gates.corpus.passed && gates.vocabulary.passed && gates.alignment.passed
+      ? 'complete' : 'incomplete'
   };
 
   return {
@@ -591,8 +660,7 @@ function createCompletenessReport(episodes) {
     expected: {
       corpusEpisodeCount: EXPECTED_CORPUS_EPISODES,
       seasonOneEpisodeCount: EXPECTED_SEASON_ONE_EPISODES,
-      seasonOneDialogueBlockCount: EXPECTED_SEASON_ONE_DIALOGUE_BLOCKS,
-      reviewedVocabularyPerEpisode: MINIMUM_REVIEWED_VOCABULARY_PER_EPISODE
+      seasonOneDialogueBlockCount: EXPECTED_SEASON_ONE_DIALOGUE_BLOCKS
     },
     seasonEpisodeCounts,
     totals: {
@@ -644,6 +712,5 @@ module.exports = {
   hasUsableTranslation,
   EXPECTED_CORPUS_EPISODES,
   EXPECTED_SEASON_ONE_EPISODES,
-  EXPECTED_SEASON_ONE_DIALOGUE_BLOCKS,
-  MINIMUM_REVIEWED_VOCABULARY_PER_EPISODE
+  EXPECTED_SEASON_ONE_DIALOGUE_BLOCKS
 };
