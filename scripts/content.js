@@ -3,7 +3,6 @@ const crypto = require('node:crypto');
 
 const FILENAME = /^s(\d{2})e(\d{2})-(.+)\.md$/i;
 const TRANSLATION_STATUSES = new Set(['reviewed', 'machine_generated', 'uncertain', 'missing']);
-const VOCABULARY_STATUSES = new Set(['reviewed', 'draft', 'uncertain']);
 const TRANSLATABLE_BLOCK_TYPES = new Set(['dialogue', 'scene_heading', 'stage_direction']);
 const CONTEXT_BLOCK_TYPES = new Set(['scene_heading', 'stage_direction']);
 const VOCABULARY_CATEGORIES = new Set([
@@ -134,7 +133,7 @@ function episodeFromTranscript(filename, source) {
   };
 }
 
-function reviewedSpanishSupport(entry) {
+function hasSpanishSupport(entry) {
   return (typeof entry?.equivalentEs === 'string' && entry.equivalentEs.trim()) ||
     (typeof entry?.explanationEs === 'string' && entry.explanationEs.trim());
 }
@@ -173,14 +172,14 @@ function getVocabularyCategoryCoverage(episode) {
     .map(([reviewKey, category]) => {
       const entries = vocabulary.filter((entry) => entry?.categories?.includes(category));
       const unresolvedEntryIds = entries.filter((entry) =>
-        entry.reviewStatus !== 'reviewed' || !reviewedSpanishSupport(entry)
+        !hasSpanishSupport(entry)
       ).map((entry) => entry.id || '(missing ID)');
       return [reviewKey, {
         reviewComplete: hasExhaustiveVocabularyReview(
           review[reviewKey], episode, entries, reviewKey === 'idioms'
         ),
         entryCount: entries.length,
-        reviewedEntryCount: entries.length - unresolvedEntryIds.length,
+        entriesWithSpanishSupportCount: entries.length - unresolvedEntryIds.length,
         unresolvedEntryIds
       }];
     }));
@@ -220,8 +219,8 @@ function getEpisodeCoverage(episode) {
   const unresolvedContextBlockIds = contextBlocks
     .filter((block) => !notApplicable.includes(block.id) && !exactlyTranslated(block))
     .map((block) => block.id);
-  const reviewedVocabularyCount = vocabulary.filter((entry) =>
-    entry?.reviewStatus === 'reviewed' && Boolean(reviewedSpanishSupport(entry))
+  const vocabularyWithSpanishSupportCount = vocabulary.filter((entry) =>
+    Boolean(hasSpanishSupport(entry))
   ).length;
   const dialogueComplete = availableDialogueTranslationCount === dialogueBlocks.length;
   const contextComplete = unresolvedContextBlockIds.length === 0;
@@ -240,7 +239,7 @@ function getEpisodeCoverage(episode) {
     reviewedDialogueTranslationCount,
     availableContextTranslationCount,
     unresolvedContextBlockIds,
-    reviewedVocabularyCount,
+    vocabularyWithSpanishSupportCount,
     vocabularyCategoryCoverage,
     pilotVocabularyMinimumPassed,
     dialogueComplete,
@@ -439,8 +438,7 @@ function validateEpisodes(episodes) {
           !Array.isArray(entry.categories) || !entry.categories.length ||
           entry.categories.some((category) => !VOCABULARY_CATEGORIES.has(category)) ||
           typeof entry.definitionEn !== 'string' || !entry.definitionEn.trim() ||
-          !reviewedSpanishSupport(entry) ||
-          !VOCABULARY_STATUSES.has(entry.reviewStatus)) {
+          !hasSpanishSupport(entry)) {
         errors.push(`Incomplete vocabulary record in ${episode.id}: ${entry.id || '(missing ID)'}`);
       }
     }
@@ -636,7 +634,7 @@ function createCompletenessReport(episodes) {
           vocabulary.filter((entry) => entry.categories?.includes(category)).length
         ])
       ),
-      reviewedVocabularyEntryCount: coverage.reviewedVocabularyCount,
+      vocabularyWithSpanishSupportCount: coverage.vocabularyWithSpanishSupportCount,
       vocabularyCoverageReview: coverage.vocabularyCategoryCoverage,
       orphanVocabularyIds,
       duplicateVocabularyIds,
@@ -663,8 +661,8 @@ function createCompletenessReport(episodes) {
     sum + episode.availableDialogueTranslationCount, 0);
   const seasonOneMachineGeneratedDialogueCount = seasonOneReportEpisodes.reduce((sum, episode) =>
     sum + episode.machineGeneratedDialogueTranslationCount, 0);
-  const seasonOneReviewedVocabularyCount = seasonOneReportEpisodes.reduce((sum, episode) =>
-    sum + episode.reviewedVocabularyEntryCount, 0);
+  const seasonOneVocabularyWithSpanishSupportCount = seasonOneReportEpisodes.reduce((sum, episode) =>
+    sum + episode.vocabularyWithSpanishSupportCount, 0);
   const countValues = (values) => {
     const counts = new Map();
     for (const value of values) {
@@ -731,11 +729,11 @@ function createCompletenessReport(episodes) {
         getEpisodeCoverage(episode).vocabularyComplete).length,
       expectedEpisodeCount: EXPECTED_CORPUS_EPISODES,
       totalEntryCount: episodes.reduce((sum, episode) => sum + episode.vocabulary.length, 0),
-      reviewedVocabularyCount: seasonOneReviewedVocabularyCount,
-      reviewedPhrasalVerbCount: seasonOneEpisodes.reduce((sum, episode) =>
-        sum + getEpisodeCoverage(episode).vocabularyCategoryCoverage.phrasalVerbs.reviewedEntryCount, 0),
-      reviewedIdiomCount: seasonOneEpisodes.reduce((sum, episode) =>
-        sum + getEpisodeCoverage(episode).vocabularyCategoryCoverage.idioms.reviewedEntryCount, 0),
+      vocabularyWithSpanishSupportCount: seasonOneVocabularyWithSpanishSupportCount,
+      phrasalVerbsWithSpanishSupportCount: seasonOneEpisodes.reduce((sum, episode) =>
+        sum + getEpisodeCoverage(episode).vocabularyCategoryCoverage.phrasalVerbs.entriesWithSpanishSupportCount, 0),
+      idiomsWithSpanishSupportCount: seasonOneEpisodes.reduce((sum, episode) =>
+        sum + getEpisodeCoverage(episode).vocabularyCategoryCoverage.idioms.entriesWithSpanishSupportCount, 0),
       everyEpisodeReviewedBothCategories: vocabularyCoveragePassed
     },
     alignment: {
@@ -786,9 +784,8 @@ function createCompletenessReport(episodes) {
       availableDialogueTranslations: seasonOneAvailableDialogueCount,
       machineGeneratedDialogueTranslations: seasonOneMachineGeneratedDialogueCount,
       vocabularyRecords: episodes.reduce((sum, episode) => sum + episode.vocabulary.length, 0),
-      reviewedVocabularyRecords: episodes.reduce((sum, episode) =>
-        sum + episode.vocabulary.filter((item) => item.reviewStatus === 'reviewed' &&
-          Boolean(reviewedSpanishSupport(item))).length, 0),
+      vocabularyRecordsWithSpanishSupport: episodes.reduce((sum, episode) =>
+        sum + episode.vocabulary.filter((item) => Boolean(hasSpanishSupport(item))).length, 0),
       seasonOneReviewedVocabularyRecords: seasonOneReviewedVocabularyCount,
       vocabularyCategoryCounts: Object.fromEntries(
         [...VOCABULARY_CATEGORIES].map((category) => [

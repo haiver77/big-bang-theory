@@ -56,7 +56,26 @@ function reviewRecords(episode, vocabulary) {
   };
 }
 
-test('season sidecars cover every source episode with reviewed, source-linked vocabulary', () => {
+test('vocabulary sidecars have English definitions and no per-entry review status', () => {
+  let vocabularyEntryCount = 0;
+  for (const filename of fs.readdirSync(sidecarDirectory)
+    .filter((name) => /^season-\d{2}-learning\.json$/.test(name))) {
+    const sidecar = JSON.parse(fs.readFileSync(path.join(sidecarDirectory, filename), 'utf8'));
+    for (const episode of sidecar.episodes) {
+      for (const entry of episode.vocabulary) {
+        vocabularyEntryCount += 1;
+        assert.equal(Object.hasOwn(entry, 'reviewStatus'), false, `${entry.id} has reviewStatus`);
+        assert.ok(
+          typeof entry.definitionEn === 'string' && entry.definitionEn.trim(),
+          `${entry.id} has no English definition`
+        );
+      }
+    }
+  }
+  assert.ok(vocabularyEntryCount > 0);
+});
+
+test('season sidecars cover every source episode with complete, source-linked vocabulary', () => {
   const episodes = readEpisodes();
   const seasons = [...new Set(episodes.map((episode) => episode.season))];
 
@@ -87,7 +106,8 @@ test('season sidecars cover every source episode with reviewed, source-linked vo
         ),
         `${entry.id} expression is absent from its cited source block`
       );
-      assert.equal(entry.reviewStatus, 'reviewed');
+      assert.equal(Object.hasOwn(entry, 'reviewStatus'), false);
+      assert.ok(entry.definitionEn, `${entry.id} needs an English definition`);
       assert.ok(entry.equivalentEs || entry.explanationEs, `${entry.id} needs reviewed Spanish`);
     }
   }
@@ -179,7 +199,7 @@ test('sidecar coverage validation rejects missing, duplicate, and unexpected epi
   );
 });
 
-test('vocabulary accepts only the three reviewed categories and requires Spanish support', () => {
+test('vocabulary accepts only the three categories and requires Spanish support', () => {
   const episode = readEpisodes()[0];
   const block = episode.blocks.find((candidate) => candidate.type === 'dialogue');
   const entry = {
@@ -188,8 +208,7 @@ test('vocabulary accepts only the three reviewed categories and requires Spanish
     expression: 'So',
     categories: ['idiom'],
     definitionEn: 'A test term.',
-    equivalentEs: 'así que',
-    reviewStatus: 'reviewed'
+    equivalentEs: 'así que'
   };
   const applyEntry = (vocabularyEntry) => applyLearningContent([episode], {
     schemaVersion: 1,
@@ -232,8 +251,7 @@ test('episode completeness needs exhaustive reviews, not dialogue/context transl
         expression: 'remarkable',
         categories: ['advanced vocabulary'],
         definitionEn: 'Worth noting.',
-        equivalentEs: 'notable',
-        reviewStatus: 'reviewed'
+        equivalentEs: 'notable'
       }],
       vocabularyCoverageReview: reviewRecords(episode, [{
         id: `${episode.id}-v01`, categories: ['advanced vocabulary']
@@ -245,7 +263,7 @@ test('episode completeness needs exhaustive reviews, not dialogue/context transl
   assert.equal(getEpisodeCoverage(episode).vocabularyComplete, true);
   assert.equal(episode.completeness.status, 'complete');
   assert.equal(episode.completeness.translationStatus, 'not_provided');
-  assert.equal(getEpisodeCoverage(episode).reviewedVocabularyCount, 1);
+  assert.equal(getEpisodeCoverage(episode).vocabularyWithSpanishSupportCount, 1);
 
   sidecar.episodes[0].vocabularyCoverageReview.idioms.exhaustive = false;
   applyLearningContent([episode], sidecar);
@@ -286,8 +304,7 @@ test('duplicate phrasal-verb or idiom expression-and-sense entries are rejected'
     sourceForm: 'figured it out',
     categories: ['phrasal verb'],
     definitionEn: 'Understand or solve something.',
-    equivalentEs: 'resolverlo',
-    reviewStatus: 'reviewed'
+    equivalentEs: 'resolverlo'
   };
   applyLearningContent([episode], {
     schemaVersion: 1,
@@ -327,8 +344,7 @@ test('vocabulary expressions must occur as exact terms in their cited transcript
         expression: 'know',
         categories: ['advanced vocabulary'],
         definitionEn: 'A test term.',
-        equivalentEs: 'saber',
-        reviewStatus: 'reviewed'
+        equivalentEs: 'saber'
       }]
     }]
   };
@@ -350,8 +366,7 @@ test('canonical expressions retain an exact cited source form', () => {
     sourceForm: 'figured it out',
     categories: ['phrasal verb'],
     definitionEn: 'Understand or solve something through thought.',
-    equivalentEs: 'resolverlo',
-    reviewStatus: 'reviewed'
+    equivalentEs: 'resolverlo'
   };
   applyLearningContent([episode], {
     schemaVersion: 1,
@@ -393,8 +408,7 @@ test('browser package validation accepts an inflected source form for its canoni
       sourceForm: 'fell in love',
       categories: ['idiom'],
       definitionEn: 'To begin to love someone.',
-      equivalentEs: 'enamorarse',
-      reviewStatus: 'reviewed'
+      equivalentEs: 'enamorarse'
     }]
   };
   const data = {
@@ -442,8 +456,7 @@ test('a shorter phrasal-verb entry cannot stand in for a distinct longer express
     sourceForm: 'made up',
     categories: ['phrasal verb'],
     definitionEn: 'Invent a story or excuse.',
-    equivalentEs: 'inventar',
-    reviewStatus: 'reviewed'
+    equivalentEs: 'inventar'
   };
   applyLearningContent([episode], {
     schemaVersion: 1,
@@ -485,8 +498,8 @@ test('generated packages include vocabulary and matching SHA-256 integrity data'
             (entry.sourceForm || entry.expression).toLocaleLowerCase()
           )
         ), `${entry.id} does not link to the package transcript block`);
+        assert.equal(Object.hasOwn(entry, 'reviewStatus'), false);
         if (entry.categories.includes('phrasal verb') || entry.categories.includes('idiom')) {
-          assert.equal(entry.reviewStatus, 'reviewed');
           assert.ok(entry.equivalentEs || entry.explanationEs);
         }
       }

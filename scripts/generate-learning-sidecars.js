@@ -39,7 +39,7 @@ for (const episode of episodes) {
       .filter(([, category]) => !category.reviewComplete || category.unresolvedEntryIds.length)
       .map(([name, category]) =>
         `${name}${category.unresolvedEntryIds.length
-          ? ` has unreviewed entries: ${category.unresolvedEntryIds.join(', ')}` : ''}`
+          ? ` has entries without Spanish support: ${category.unresolvedEntryIds.join(', ')}` : ''}`
       );
     errors.push(`${episode.id}: missing exhaustive vocabulary review coverage for ${missingCategories.join('; ')}`);
   }

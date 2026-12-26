@@ -775,7 +775,6 @@ function validateSeasonPackage(data, seasonNumber) {
             entry.expression.length > 60 || !Array.isArray(entry.categories) ||
             !entry.categories.length ||
             typeof entry.definitionEn !== 'string' || !entry.definitionEn.trim() ||
-            entry.reviewStatus !== 'reviewed' ||
             !(typeof entry.equivalentEs === 'string' && entry.equivalentEs.trim()) &&
               !(typeof entry.explanationEs === 'string' && entry.explanationEs.trim()) ||
             !sourceBlock || !hasVocabularyExpression(

@@ -65,7 +65,7 @@ function build() {
         .filter(([, category]) => !category.reviewComplete || category.unresolvedEntryIds.length)
         .map(([name, category]) =>
           `${name}${category.unresolvedEntryIds.length
-            ? ` (${category.unresolvedEntryIds.join(', ')} need reviewed Spanish support)` : ''}`
+            ? ` (${category.unresolvedEntryIds.join(', ')} need Spanish support)` : ''}`
         );
       throw new Error(`${episode.id} is missing complete vocabulary review coverage: ${missingCategories.join('; ')}`);
     }
