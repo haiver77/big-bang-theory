@@ -49,5 +49,19 @@ if (errors.length) {
   console.error(errors.join('\n'));
   process.exitCode = 1;
 } else {
-  console.log(`Validated exhaustive phrasal-verb and idiom reviews for ${episodes.length} episodes.`);
+  for (const episode of episodes) {
+    const counts = Object.fromEntries([
+      ['advanced vocabulary', 'advanced'],
+      ['phrasal verb', 'phrasal verbs'],
+      ['idiom', 'idioms']
+    ].map(([category, label]) => [
+      label,
+      episode.vocabulary.filter((entry) => entry.categories.includes(category)).length
+    ]));
+    console.log(
+      `${episode.id}: total=${episode.vocabulary.length}, advanced=${counts.advanced}, ` +
+      `phrasalVerbs=${counts['phrasal verbs']}, idioms=${counts.idioms}`
+    );
+  }
+  console.log(`Validated source-linked phrasal-verb and idiom reviews for ${episodes.length} episodes.`);
 }

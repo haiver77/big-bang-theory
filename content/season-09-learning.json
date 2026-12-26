@@ -9,13 +9,14 @@
         {
           "id": "s09e01-v01",
           "sourceBlockId": "s09e01-b00149",
-          "expression": "make up your mind",
+          "expression": "make up one's mind",
           "categories": [
             "idiom"
           ],
-          "definitionEn": "Make a decision.",
+          "definitionEn": "Make a decision after considering alternatives.",
           "equivalentEs": "decidirse",
-          "reviewStatus": "reviewed"
+          "reviewStatus": "reviewed",
+          "sourceForm": "make up your mind"
         },
         {
           "id": "s09e01-v02",
@@ -41,47 +42,81 @@
         },
         {
           "id": "s09e01-v04",
-          "sourceBlockId": "s09e01-b00149",
-          "expression": "make up",
+          "sourceBlockId": "s09e01-b00218",
+          "expression": "go through with",
           "categories": [
             "phrasal verb"
           ],
-          "definitionEn": "Invent a story or excuse; also reconcile after an argument.",
-          "equivalentEs": "inventar",
-          "reviewStatus": "reviewed"
+          "definitionEn": "Proceed with or carry out a planned action despite doubts or difficulty.",
+          "equivalentEs": "seguir adelante con",
+          "reviewStatus": "reviewed",
+          "sourceForm": "go through with"
         },
         {
           "id": "s09e01-v05",
-          "sourceBlockId": "s09e01-b00218",
-          "expression": "go through",
+          "sourceBlockId": "s09e01-b00161",
+          "expression": "hang on",
           "categories": [
             "phrasal verb"
           ],
-          "definitionEn": "Experience a difficult situation or examine something carefully.",
-          "equivalentEs": "pasar por",
+          "definitionEn": "Wait briefly or remain on the line.",
+          "equivalentEs": "esperar",
           "reviewStatus": "reviewed"
         },
         {
           "id": "s09e01-v06",
-          "sourceBlockId": "s09e01-b00259",
+          "sourceBlockId": "s09e01-b00155",
+          "expression": "come on",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "An exclamation urging someone to listen or respond.",
+          "equivalentEs": "vamos",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e01-v07",
+          "sourceBlockId": "s09e01-b00030",
+          "expression": "come over",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Visit someone at their home.",
+          "equivalentEs": "venir de visita",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e01-v08",
+          "sourceBlockId": "s09e01-b00020",
           "expression": "break up",
           "categories": [
             "phrasal verb"
           ],
           "definitionEn": "End a romantic relationship.",
           "equivalentEs": "romper",
-          "reviewStatus": "reviewed"
+          "reviewStatus": "reviewed",
+          "sourceForm": "broke up"
         }
       ],
       "notApplicableBlockIds": [],
       "vocabularyCoverageReview": {
         "phrasalVerbs": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "c9f73d2a90f6c80344f498bb766d0a535d1f066912b4cefb2fb573c5d2a2a565",
+          "reviewedBlockCount": 273,
+          "reviewedBlockIdsSha256": "6e78e98aa0fe06282dde1edf54689bda57a6dd2934c1569f5fa4c628318d7358",
+          "reviewedEntryCount": 6,
+          "reviewedEntryIdsSha256": "0f53e9e7d6dc140d9b1d31123af9f48e6107619b3100ed2e2867792ced454eb3"
         },
         "idioms": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "c9f73d2a90f6c80344f498bb766d0a535d1f066912b4cefb2fb573c5d2a2a565",
+          "reviewedBlockCount": 273,
+          "reviewedBlockIdsSha256": "6e78e98aa0fe06282dde1edf54689bda57a6dd2934c1569f5fa4c628318d7358",
+          "reviewedEntryCount": 2,
+          "reviewedEntryIdsSha256": "87523ea149b13193ef2aa8d222e84cb86703eb03731be3413c5e6071bca70152"
         }
       }
     },
@@ -118,54 +153,113 @@
           "categories": [
             "phrasal verb"
           ],
-          "definitionEn": "Experience a difficult situation or examine something carefully.",
+          "definitionEn": "Experience or endure a difficult situation or period.",
           "equivalentEs": "pasar por",
-          "reviewStatus": "reviewed"
+          "reviewStatus": "reviewed",
+          "sourceForm": "go through"
         },
         {
           "id": "s09e02-v04",
           "sourceBlockId": "s09e02-b00068",
-          "expression": "broke up",
+          "expression": "break up",
           "categories": [
             "phrasal verb"
           ],
           "definitionEn": "Ended a romantic relationship.",
           "equivalentEs": "terminar con",
           "explanationEs": "Se refiere a poner fin a una relación.",
-          "reviewStatus": "reviewed"
+          "reviewStatus": "reviewed",
+          "sourceForm": "broke up"
         },
         {
           "id": "s09e02-v05",
           "sourceBlockId": "s09e02-b00119",
-          "expression": "found out",
+          "expression": "find out",
           "categories": [
             "phrasal verb"
           ],
           "definitionEn": "Discovered information that was not known.",
           "equivalentEs": "averiguó",
-          "reviewStatus": "reviewed"
+          "reviewStatus": "reviewed",
+          "sourceForm": "found out"
         },
         {
           "id": "s09e02-v06",
-          "sourceBlockId": "s09e02-b00191",
+          "sourceBlockId": "s09e02-b00049",
+          "expression": "hang on",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Wait briefly or remain on the line.",
+          "equivalentEs": "esperar",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e02-v07",
+          "sourceBlockId": "s09e02-b00121",
+          "expression": "come on",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "An exclamation urging someone to listen or respond.",
+          "equivalentEs": "vamos",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e02-v08",
+          "sourceBlockId": "s09e02-b00120",
+          "expression": "fall in love",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Developed romantic love for someone.",
+          "equivalentEs": "se enamor?",
+          "reviewStatus": "reviewed",
+          "sourceForm": "fell in love"
+        },
+        {
+          "id": "s09e02-v09",
+          "sourceBlockId": "s09e02-b00130",
+          "expression": "go on",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Continue speaking or doing something.",
+          "equivalentEs": "seguir",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e02-v10",
+          "sourceBlockId": "s09e02-b00179",
           "expression": "come up with",
           "categories": [
             "phrasal verb"
           ],
           "definitionEn": "Think of or produce an idea or plan.",
           "equivalentEs": "ocurrírsele",
-          "reviewStatus": "reviewed"
+          "reviewStatus": "reviewed",
+          "sourceForm": "came up with"
         }
       ],
       "notApplicableBlockIds": [],
       "vocabularyCoverageReview": {
         "phrasalVerbs": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "665760134fa1c9f366081ab37a7cd821bfba7a64da8b6e0686c0dc2a123deb94",
+          "reviewedBlockCount": 223,
+          "reviewedBlockIdsSha256": "4a846fac7d7d13665a873e35cd4614c2a6fa5e6ae91980c2e41952cf088d3ed1",
+          "reviewedEntryCount": 6,
+          "reviewedEntryIdsSha256": "a95df279a83577b29275f4025e1eddf821709c749749cc14ef935bc71fef425b"
         },
         "idioms": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "665760134fa1c9f366081ab37a7cd821bfba7a64da8b6e0686c0dc2a123deb94",
+          "reviewedBlockCount": 223,
+          "reviewedBlockIdsSha256": "4a846fac7d7d13665a873e35cd4614c2a6fa5e6ae91980c2e41952cf088d3ed1",
+          "reviewedEntryCount": 2,
+          "reviewedEntryIdsSha256": "fde7e6573d976d43edca62a7b0f6d8c6b69f48255273b405909b3727cd117a20"
         }
       }
     },
@@ -198,14 +292,15 @@
         {
           "id": "s09e03-v03",
           "sourceBlockId": "s09e03-b00034",
-          "expression": "picked up",
+          "expression": "pick up",
           "categories": [
             "phrasal verb"
           ],
-          "definitionEn": "Collected someone or something, or learned something informally.",
-          "equivalentEs": "aprender o captar",
+          "definitionEn": "Approach someone in the hope of starting a romantic or sexual encounter.",
+          "equivalentEs": "ligar con",
           "explanationEs": "En este contexto significa adquirir algo de manera informal.",
-          "reviewStatus": "reviewed"
+          "reviewStatus": "reviewed",
+          "sourceForm": "picked up"
         },
         {
           "id": "s09e03-v04",
@@ -221,14 +316,15 @@
         {
           "id": "s09e03-v05",
           "sourceBlockId": "s09e03-b00152",
-          "expression": "broke up",
+          "expression": "break up",
           "categories": [
             "phrasal verb"
           ],
           "definitionEn": "Ended a romantic relationship.",
           "equivalentEs": "terminar con",
           "explanationEs": "Se refiere a poner fin a una relación.",
-          "reviewStatus": "reviewed"
+          "reviewStatus": "reviewed",
+          "sourceForm": "broke up"
         },
         {
           "id": "s09e03-v06",
@@ -240,17 +336,49 @@
           "definitionEn": "Communicate an idea successfully.",
           "equivalentEs": "transmitir",
           "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e03-v07",
+          "sourceBlockId": "s09e03-b00211",
+          "expression": "hang on",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Wait briefly or remain on the line.",
+          "equivalentEs": "esperar",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e03-v08",
+          "sourceBlockId": "s09e03-b00049",
+          "expression": "come on",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "An exclamation urging someone to listen or respond.",
+          "equivalentEs": "vamos",
+          "reviewStatus": "reviewed"
         }
       ],
       "notApplicableBlockIds": [],
       "vocabularyCoverageReview": {
         "phrasalVerbs": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "a46052740c6c5608be91f3180be0c89aef135eaa68d6ee552e960638ee530959",
+          "reviewedBlockCount": 258,
+          "reviewedBlockIdsSha256": "7653f52cd450bd280e5685a6f538677dfa3671fdf59522103e094f5d100669e8",
+          "reviewedEntryCount": 5,
+          "reviewedEntryIdsSha256": "2bc974050dec2693997c77ce2274d8677137c5d964c3a1ddbb4fca7c7e9f1141"
         },
         "idioms": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "a46052740c6c5608be91f3180be0c89aef135eaa68d6ee552e960638ee530959",
+          "reviewedBlockCount": 258,
+          "reviewedBlockIdsSha256": "7653f52cd450bd280e5685a6f538677dfa3671fdf59522103e094f5d100669e8",
+          "reviewedEntryCount": 1,
+          "reviewedEntryIdsSha256": "4a3dd13de2f94125482ef9dcc9fdda747ec17d5811099a5667de586ac2eb5c22"
         }
       }
     },
@@ -294,13 +422,14 @@
         {
           "id": "s09e04-v04",
           "sourceBlockId": "s09e04-b00078",
-          "expression": "worked out",
+          "expression": "work out",
           "categories": [
             "phrasal verb"
           ],
           "definitionEn": "Found a solution or reached a successful result.",
           "equivalentEs": "resolvió",
-          "reviewStatus": "reviewed"
+          "reviewStatus": "reviewed",
+          "sourceForm": "worked out"
         },
         {
           "id": "s09e04-v05",
@@ -312,17 +441,49 @@
           "definitionEn": "Understand or solve something through thought.",
           "equivalentEs": "descifrar",
           "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e04-v06",
+          "sourceBlockId": "s09e04-b00079",
+          "expression": "hang on",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Wait briefly or remain on the line.",
+          "equivalentEs": "esperar",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e04-v07",
+          "sourceBlockId": "s09e04-b00011",
+          "expression": "come on",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "An exclamation urging someone to listen or respond.",
+          "equivalentEs": "vamos",
+          "reviewStatus": "reviewed"
         }
       ],
       "notApplicableBlockIds": [],
       "vocabularyCoverageReview": {
         "phrasalVerbs": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "bd892f6bc1863309dba981b5847bf71a4e8b3441623c1dfe3ae6977127621f15",
+          "reviewedBlockCount": 203,
+          "reviewedBlockIdsSha256": "9133474957b98e925ac7ad67e645ddf4561d6c656416a969e8adaae6bc46e1d6",
+          "reviewedEntryCount": 3,
+          "reviewedEntryIdsSha256": "5643534920a4f2150842e30b018b27d5bb6e1784affa3562166b660a58119488"
         },
         "idioms": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "bd892f6bc1863309dba981b5847bf71a4e8b3441623c1dfe3ae6977127621f15",
+          "reviewedBlockCount": 203,
+          "reviewedBlockIdsSha256": "9133474957b98e925ac7ad67e645ddf4561d6c656416a969e8adaae6bc46e1d6",
+          "reviewedEntryCount": 1,
+          "reviewedEntryIdsSha256": "cbc6138707300a83561ad27769e53c1d780e4151bd5f12c120bbe8759d631413"
         }
       }
     },
@@ -355,26 +516,28 @@
         {
           "id": "s09e05-v03",
           "sourceBlockId": "s09e05-b00100",
-          "expression": "broke up",
+          "expression": "break up",
           "categories": [
             "phrasal verb"
           ],
           "definitionEn": "Ended a romantic relationship.",
           "equivalentEs": "terminar con",
           "explanationEs": "Se refiere a poner fin a una relación.",
-          "reviewStatus": "reviewed"
+          "reviewStatus": "reviewed",
+          "sourceForm": "broke up"
         },
         {
           "id": "s09e05-v04",
           "sourceBlockId": "s09e05-b00138",
-          "expression": "go out",
+          "expression": "go out with",
           "categories": [
             "phrasal verb"
           ],
-          "definitionEn": "Leave home to socialize or go on a date.",
+          "definitionEn": "Date or spend time socially with someone, usually as a romantic partner.",
           "equivalentEs": "salir con",
           "explanationEs": "Se refiere a salir con alguien, a menudo en una cita.",
-          "reviewStatus": "reviewed"
+          "reviewStatus": "reviewed",
+          "sourceForm": "go out with"
         },
         {
           "id": "s09e05-v05",
@@ -386,17 +549,111 @@
           "definitionEn": "Refuse an offer or request.",
           "equivalentEs": "rechazar",
           "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e05-v06",
+          "sourceBlockId": "s09e05-b00039",
+          "expression": "get in the door",
+          "sourceForm": "get you in the door",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Gain entry or attract someone to a place.",
+          "equivalentEs": "hacer que entres por la puerta",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e05-v07",
+          "sourceBlockId": "s09e05-b00119",
+          "expression": "worth one’s salt",
+          "sourceForm": "worth your salt",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Competent and deserving of one’s position.",
+          "equivalentEs": "estar a la altura",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e05-v08",
+          "sourceBlockId": "s09e05-b00009",
+          "expression": "run away",
+          "sourceForm": "ran away from her",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Escape by running.",
+          "equivalentEs": "salí corriendo de ella",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e05-v09",
+          "sourceBlockId": "s09e05-b00076",
+          "expression": "put up",
+          "sourceForm": "put up a sign",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Place or display something in a visible position.",
+          "equivalentEs": "colgar un letrero",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e05-v10",
+          "sourceBlockId": "s09e05-b00033",
+          "expression": "come by",
+          "sourceForm": "coming by",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Visit a place briefly.",
+          "equivalentEs": "pasarse por aquí",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e05-v11",
+          "sourceBlockId": "s09e05-b00053",
+          "expression": "put in",
+          "sourceForm": "put in the effowt",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Devote time or effort to something.",
+          "equivalentEs": "dedicar esfuerzo",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e05-v12",
+          "sourceBlockId": "s09e05-b00147",
+          "expression": "rub up against",
+          "sourceForm": "rubs up against",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Come into conflict with or worsen an existing concern.",
+          "equivalentEs": "chocar con",
+          "reviewStatus": "reviewed"
         }
       ],
       "notApplicableBlockIds": [],
       "vocabularyCoverageReview": {
         "phrasalVerbs": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "c2ee861e172b4d3c6d37d0b057beffa44393e406deaf6c296ae980a7b2d253dd",
+          "reviewedBlockCount": 213,
+          "reviewedBlockIdsSha256": "b8f54b39f61dca9e60c250c4a1a739da0a87143fdbd3caebc8b984262d556b42",
+          "reviewedEntryCount": 8,
+          "reviewedEntryIdsSha256": "c7104181f611ff1d88c74c5b6a225e6389086da700839d57faf7c4e976bff819"
         },
         "idioms": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "c2ee861e172b4d3c6d37d0b057beffa44393e406deaf6c296ae980a7b2d253dd",
+          "reviewedBlockCount": 213,
+          "reviewedBlockIdsSha256": "b8f54b39f61dca9e60c250c4a1a739da0a87143fdbd3caebc8b984262d556b42",
+          "reviewedEntryCount": 2,
+          "reviewedEntryIdsSha256": "7ef1ab9b18f8012276895e4c36c577ab2ae0375af8fbcb7df4781ebe907f7d26"
         }
       }
     },
@@ -483,7 +740,74 @@
         },
         {
           "id": "s09e06-v08",
-          "sourceBlockId": "s09e06-b00052",
+          "sourceBlockId": "s09e06-b00107",
+          "expression": "hang on",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Wait briefly or remain on the line.",
+          "equivalentEs": "esperar",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e06-v09",
+          "sourceBlockId": "s09e06-b00250",
+          "expression": "take your time",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Proceed without hurrying.",
+          "equivalentEs": "t?mate tu tiempo",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e06-v10",
+          "sourceBlockId": "s09e06-b00022",
+          "expression": "come on",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "An exclamation urging someone to listen or respond.",
+          "equivalentEs": "vamos",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e06-v11",
+          "sourceBlockId": "s09e06-b00146",
+          "expression": "go on",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Continue speaking or doing something.",
+          "equivalentEs": "seguir",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e06-v12",
+          "sourceBlockId": "s09e06-b00159",
+          "expression": "check out",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Look at or examine something.",
+          "equivalentEs": "echar un vistazo",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e06-v13",
+          "sourceBlockId": "s09e06-b00134",
+          "expression": "figure out",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Understood or solved something through thought.",
+          "equivalentEs": "descifró",
+          "reviewStatus": "reviewed",
+          "sourceForm": "figured out"
+        },
+        {
+          "id": "s09e06-v14",
+          "sourceBlockId": "s09e06-b00045",
           "expression": "go out",
           "categories": [
             "phrasal verb"
@@ -491,18 +815,29 @@
           "definitionEn": "Leave home to socialize or go on a date.",
           "equivalentEs": "salir con",
           "explanationEs": "Se refiere a salir con alguien, a menudo en una cita.",
-          "reviewStatus": "reviewed"
+          "reviewStatus": "reviewed",
+          "sourceForm": "went out"
         }
       ],
       "notApplicableBlockIds": [],
       "vocabularyCoverageReview": {
         "phrasalVerbs": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "a059d9d68db72e8ed577706b0fe72c1d2da6f5526532fc68cc256d7ba54e39f7",
+          "reviewedBlockCount": 262,
+          "reviewedBlockIdsSha256": "a1040805f08c6444071f71127512e4d820b1a34c600fb2ea8023054c152cfb18",
+          "reviewedEntryCount": 5,
+          "reviewedEntryIdsSha256": "60ca05211c9a29f68caae33df3651830154d61c1f5c1fe527c7fafcb32205566"
         },
         "idioms": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "a059d9d68db72e8ed577706b0fe72c1d2da6f5526532fc68cc256d7ba54e39f7",
+          "reviewedBlockCount": 262,
+          "reviewedBlockIdsSha256": "a1040805f08c6444071f71127512e4d820b1a34c600fb2ea8023054c152cfb18",
+          "reviewedEntryCount": 4,
+          "reviewedEntryIdsSha256": "b84abd213852b4b6359c87045ff2098b151f47a79000237277d207b162f0faa5"
         }
       }
     },
@@ -535,25 +870,27 @@
         {
           "id": "s09e07-v03",
           "sourceBlockId": "s09e07-b00117",
-          "expression": "broke up",
+          "expression": "break up",
           "categories": [
             "phrasal verb"
           ],
           "definitionEn": "Ended a romantic relationship.",
           "equivalentEs": "terminar con",
           "explanationEs": "Se refiere a poner fin a una relación.",
-          "reviewStatus": "reviewed"
+          "reviewStatus": "reviewed",
+          "sourceForm": "broke up"
         },
         {
           "id": "s09e07-v04",
           "sourceBlockId": "s09e07-b00119",
-          "expression": "worked out",
+          "expression": "work out",
           "categories": [
             "phrasal verb"
           ],
           "definitionEn": "Found a solution or reached a successful result.",
           "equivalentEs": "resolvió",
-          "reviewStatus": "reviewed"
+          "reviewStatus": "reviewed",
+          "sourceForm": "worked out"
         },
         {
           "id": "s09e07-v05",
@@ -565,17 +902,183 @@
           "definitionEn": "Start talking about a subject.",
           "equivalentEs": "mencionar",
           "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e07-v06",
+          "sourceBlockId": "s09e07-b00018",
+          "expression": "up someone’s butt",
+          "sourceForm": "up my butt",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Demanding someone’s attention persistently or bothering them.",
+          "equivalentEs": "dándome la lata",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e07-v07",
+          "sourceBlockId": "s09e07-b00082",
+          "expression": "back someone up",
+          "sourceForm": "back me up",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Support someone or confirm what they say.",
+          "equivalentEs": "apóyame",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e07-v08",
+          "sourceBlockId": "s09e07-b00093",
+          "expression": "switch sides",
+          "sourceForm": "switch sides",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Change allegiance or support from one side to another.",
+          "equivalentEs": "cambiar de bando",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e07-v09",
+          "sourceBlockId": "s09e07-b00115",
+          "expression": "track down",
+          "sourceForm": "tracked them down",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Find someone after searching for them.",
+          "equivalentEs": "los localizaron",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e07-v10",
+          "sourceBlockId": "s09e07-b00100",
+          "expression": "throw away",
+          "sourceForm": "gets thrown away",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Discard something.",
+          "equivalentEs": "se tira",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e07-v11",
+          "sourceBlockId": "s09e07-b00142",
+          "expression": "put behind",
+          "sourceForm": "put this Amy nonsense behind me",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Stop thinking about or being affected by something.",
+          "equivalentEs": "dejar atrás todo este asunto con Amy",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e07-v12",
+          "sourceBlockId": "s09e07-b00061",
+          "expression": "be hooked on",
+          "sourceForm": "hooked",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Be very enthusiastic about or captivated by something.",
+          "equivalentEs": "engancharse a",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e07-v13",
+          "sourceBlockId": "s09e07-b00025",
+          "expression": "start over",
+          "sourceForm": "start over",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Begin again from the beginning.",
+          "equivalentEs": "empezar de nuevo",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e07-v14",
+          "sourceBlockId": "s09e07-b00113",
+          "expression": "cut off",
+          "sourceForm": "cut off",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Remove something by cutting through it.",
+          "equivalentEs": "cortar",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e07-v15",
+          "sourceBlockId": "s09e07-b00180",
+          "expression": "put something behind oneself",
+          "sourceForm": "put this behind us",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Stop dwelling on an unpleasant past event.",
+          "equivalentEs": "dejar esto atrás",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e07-v16",
+          "sourceBlockId": "s09e07-b00188",
+          "expression": "miss out",
+          "sourceForm": "miss out",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Fail to experience or obtain something desirable.",
+          "equivalentEs": "perderse algo",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e07-v17",
+          "sourceBlockId": "s09e07-b00186",
+          "expression": "throw someone under the bus",
+          "sourceForm": "throwing me under the bus",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "Blame or sacrifice someone to protect oneself.",
+          "equivalentEs": "echarle la culpa a otro para salvarse",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e07-v18",
+          "sourceBlockId": "s09e07-b00086",
+          "expression": "take down",
+          "sourceForm": "taking down",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Remove or demolish something.",
+          "equivalentEs": "derribar",
+          "reviewStatus": "reviewed"
         }
       ],
       "notApplicableBlockIds": [],
       "vocabularyCoverageReview": {
         "phrasalVerbs": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "a986faece4209932eb37f29a42ca4e9e290e04c90a9f18cfc6aacaca3ce64447",
+          "reviewedBlockCount": 211,
+          "reviewedBlockIdsSha256": "155e9ef99e24619d5cf94fdd3a8a8ae6b278d653cf76319d0af26af09167cedc",
+          "reviewedEntryCount": 12,
+          "reviewedEntryIdsSha256": "ff18a12244cf55dcbaf26d73441614730d3f938ac44a9e024d00c84c2d15bcf7"
         },
         "idioms": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "a986faece4209932eb37f29a42ca4e9e290e04c90a9f18cfc6aacaca3ce64447",
+          "reviewedBlockCount": 211,
+          "reviewedBlockIdsSha256": "155e9ef99e24619d5cf94fdd3a8a8ae6b278d653cf76319d0af26af09167cedc",
+          "reviewedEntryCount": 5,
+          "reviewedEntryIdsSha256": "31dabb6fdb9093dd7097d0da28c92561c6e7442fbf0a9793ece4f7209d310c38"
         }
       }
     },
@@ -630,12 +1133,24 @@
         {
           "id": "s09e08-v05",
           "sourceBlockId": "s09e08-b00223",
-          "expression": "came across",
+          "expression": "come across",
           "categories": [
             "phrasal verb"
           ],
           "definitionEn": "Found or met something unexpectedly.",
           "equivalentEs": "se encontró con",
+          "reviewStatus": "reviewed",
+          "sourceForm": "came across"
+        },
+        {
+          "id": "s09e08-v06",
+          "sourceBlockId": "s09e08-b00039",
+          "expression": "come on",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "An exclamation urging someone to listen or respond.",
+          "equivalentEs": "vamos",
           "reviewStatus": "reviewed"
         }
       ],
@@ -643,11 +1158,21 @@
       "vocabularyCoverageReview": {
         "phrasalVerbs": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "88ca7c9d0330c43e13a433ba0a6e854e0d272972aa25344f351f202c6edffe99",
+          "reviewedBlockCount": 243,
+          "reviewedBlockIdsSha256": "d807aa91272021654ce5908a4fbc52a98cd62421b9fae8b9e5b4058e302e7007",
+          "reviewedEntryCount": 2,
+          "reviewedEntryIdsSha256": "ad2d5ecfdde595b8b3525b367a01d0d101950167de26f27bb378b382f4970817"
         },
         "idioms": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "88ca7c9d0330c43e13a433ba0a6e854e0d272972aa25344f351f202c6edffe99",
+          "reviewedBlockCount": 243,
+          "reviewedBlockIdsSha256": "d807aa91272021654ce5908a4fbc52a98cd62421b9fae8b9e5b4058e302e7007",
+          "reviewedEntryCount": 1,
+          "reviewedEntryIdsSha256": "11617fecbe955634b61e53b86c3016d7e5254ab3d14592078eb8c44c110bbe79"
         }
       }
     },
@@ -709,17 +1234,49 @@
           "definitionEn": "Discover information that was not known.",
           "equivalentEs": "averiguar",
           "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e09-v06",
+          "sourceBlockId": "s09e09-b00118",
+          "expression": "hang on",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Wait briefly or remain on the line.",
+          "equivalentEs": "esperar",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e09-v07",
+          "sourceBlockId": "s09e09-b00143",
+          "expression": "come on",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "An exclamation urging someone to listen or respond.",
+          "equivalentEs": "vamos",
+          "reviewStatus": "reviewed"
         }
       ],
       "notApplicableBlockIds": [],
       "vocabularyCoverageReview": {
         "phrasalVerbs": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "76f96dce4b4d337d0912e91764ab564493f2dead4f48baf2577a1f0bdb7450f1",
+          "reviewedBlockCount": 245,
+          "reviewedBlockIdsSha256": "9317dbbd174e1a6cd444f3fac978e5f0149e5aba88d53021c73aab16628a215f",
+          "reviewedEntryCount": 2,
+          "reviewedEntryIdsSha256": "64ff3a3dc5a40ae5748a8c5453b338d39660561a52a6df83fb38a0a3fc9d250d"
         },
         "idioms": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "76f96dce4b4d337d0912e91764ab564493f2dead4f48baf2577a1f0bdb7450f1",
+          "reviewedBlockCount": 245,
+          "reviewedBlockIdsSha256": "9317dbbd174e1a6cd444f3fac978e5f0149e5aba88d53021c73aab16628a215f",
+          "reviewedEntryCount": 2,
+          "reviewedEntryIdsSha256": "4a722865aa3abeab18dbdfe03aefef7aacaaf673a062847b2c1ec1f5411d7677"
         }
       }
     },
@@ -803,17 +1360,38 @@
           "definitionEn": "Look at or examine something.",
           "equivalentEs": "echar un vistazo",
           "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e10-v08",
+          "sourceBlockId": "s09e10-b00101",
+          "expression": "come on",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "An exclamation urging someone to listen or respond.",
+          "equivalentEs": "vamos",
+          "reviewStatus": "reviewed"
         }
       ],
       "notApplicableBlockIds": [],
       "vocabularyCoverageReview": {
         "phrasalVerbs": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "5abeb66d10d2d098eb397247083d77b5da68e73a14649defe6d49e5948c76544",
+          "reviewedBlockCount": 216,
+          "reviewedBlockIdsSha256": "560b27cd14ea2208371c7bb9e55f2332b1c6ef7229bd0828355264360c49080b",
+          "reviewedEntryCount": 3,
+          "reviewedEntryIdsSha256": "2478e2d46127a78505b73c7c32eef93aaf050adf9f3097c70786fc9351584bd1"
         },
         "idioms": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "5abeb66d10d2d098eb397247083d77b5da68e73a14649defe6d49e5948c76544",
+          "reviewedBlockCount": 216,
+          "reviewedBlockIdsSha256": "560b27cd14ea2208371c7bb9e55f2332b1c6ef7229bd0828355264360c49080b",
+          "reviewedEntryCount": 1,
+          "reviewedEntryIdsSha256": "09c86daef0af18e77520aa1fbd8b00bcf8a4e2e3c928299d052a93a31f5e5094"
         }
       }
     },
@@ -879,13 +1457,14 @@
         {
           "id": "s09e11-v06",
           "sourceBlockId": "s09e11-b00210",
-          "expression": "go through",
+          "expression": "go through with",
           "categories": [
             "phrasal verb"
           ],
-          "definitionEn": "Experience a difficult situation or examine something carefully.",
-          "equivalentEs": "pasar por",
-          "reviewStatus": "reviewed"
+          "definitionEn": "Proceed with or carry out a planned action despite doubts or difficulty.",
+          "equivalentEs": "seguir adelante con",
+          "reviewStatus": "reviewed",
+          "sourceForm": "go through with"
         },
         {
           "id": "s09e11-v07",
@@ -897,17 +1476,38 @@
           "definitionEn": "Feel pleased and excited about something that will happen.",
           "equivalentEs": "tener ganas de",
           "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e11-v08",
+          "sourceBlockId": "s09e11-b00184",
+          "expression": "come on",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "An exclamation urging someone to listen or respond.",
+          "equivalentEs": "vamos",
+          "reviewStatus": "reviewed"
         }
       ],
       "notApplicableBlockIds": [],
       "vocabularyCoverageReview": {
         "phrasalVerbs": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "29c89b0001ab8b94a8d9a219048e858301086ac639acd25308347e1f57b2e0eb",
+          "reviewedBlockCount": 251,
+          "reviewedBlockIdsSha256": "c934dd07947f380afb358e5f49d647404b52dbb2318d3f18c412c88bb0b3f329",
+          "reviewedEntryCount": 5,
+          "reviewedEntryIdsSha256": "660d92dcaf0da58986aa9742f11e57a4495dc636ace5a9980c8a8cfb3fbab561"
         },
         "idioms": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "29c89b0001ab8b94a8d9a219048e858301086ac639acd25308347e1f57b2e0eb",
+          "reviewedBlockCount": 251,
+          "reviewedBlockIdsSha256": "c934dd07947f380afb358e5f49d647404b52dbb2318d3f18c412c88bb0b3f329",
+          "reviewedEntryCount": 1,
+          "reviewedEntryIdsSha256": "779abefc7e38c6f41403767d3ff0f06a1f3c43c57ff8ce1c0d3886d7bf22671e"
         }
       }
     },
@@ -951,13 +1551,14 @@
         {
           "id": "s09e12-v04",
           "sourceBlockId": "s09e12-b00086",
-          "expression": "figured out",
+          "expression": "figure out",
           "categories": [
             "phrasal verb"
           ],
           "definitionEn": "Understood or solved something through thought.",
           "equivalentEs": "descifró",
-          "reviewStatus": "reviewed"
+          "reviewStatus": "reviewed",
+          "sourceForm": "figured out"
         },
         {
           "id": "s09e12-v05",
@@ -966,9 +1567,10 @@
           "categories": [
             "phrasal verb"
           ],
-          "definitionEn": "Experience a difficult situation or examine something carefully.",
-          "equivalentEs": "pasar por",
-          "reviewStatus": "reviewed"
+          "definitionEn": "Examine or review something from beginning to end.",
+          "equivalentEs": "revisar",
+          "reviewStatus": "reviewed",
+          "sourceForm": "go through"
         },
         {
           "id": "s09e12-v06",
@@ -980,17 +1582,49 @@
           "definitionEn": "Think of or produce an idea or plan.",
           "equivalentEs": "ocurrírsele",
           "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e12-v07",
+          "sourceBlockId": "s09e12-b00065",
+          "expression": "hang on",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Wait briefly or remain on the line.",
+          "equivalentEs": "esperar",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e12-v08",
+          "sourceBlockId": "s09e12-b00139",
+          "expression": "come on",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "An exclamation urging someone to listen or respond.",
+          "equivalentEs": "vamos",
+          "reviewStatus": "reviewed"
         }
       ],
       "notApplicableBlockIds": [],
       "vocabularyCoverageReview": {
         "phrasalVerbs": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "a9030aa85e123d1688c0292d704cd0b28979e9fdd1cb33b0c2cd3f87f3eb2422",
+          "reviewedBlockCount": 257,
+          "reviewedBlockIdsSha256": "19a8d7d4847b82823ca6399b835ffcedc492d4e0760218d6198fa06401b7dd9e",
+          "reviewedEntryCount": 4,
+          "reviewedEntryIdsSha256": "eaed604e7665b1130f0a1bfc7138b78057855ef5735ca16ce878a93165e96037"
         },
         "idioms": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "a9030aa85e123d1688c0292d704cd0b28979e9fdd1cb33b0c2cd3f87f3eb2422",
+          "reviewedBlockCount": 257,
+          "reviewedBlockIdsSha256": "19a8d7d4847b82823ca6399b835ffcedc492d4e0760218d6198fa06401b7dd9e",
+          "reviewedEntryCount": 2,
+          "reviewedEntryIdsSha256": "a01f502328eda201c73c639a1efc56e412b562540f5a15ba75b6147b6ccc29ea"
         }
       }
     },
@@ -1052,17 +1686,49 @@
           "definitionEn": "Look at or examine something.",
           "equivalentEs": "echar un vistazo",
           "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e13-v06",
+          "sourceBlockId": "s09e13-b00180",
+          "expression": "come on",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "An exclamation urging someone to listen or respond.",
+          "equivalentEs": "vamos",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e13-v07",
+          "sourceBlockId": "s09e13-b00115",
+          "expression": "go on",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Continue speaking or doing something.",
+          "equivalentEs": "seguir",
+          "reviewStatus": "reviewed"
         }
       ],
       "notApplicableBlockIds": [],
       "vocabularyCoverageReview": {
         "phrasalVerbs": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "bf6abcfb1d0ace4f5b0d146df41c1aa30b07c87b01cc13f9b0a0cf7747e39d94",
+          "reviewedBlockCount": 239,
+          "reviewedBlockIdsSha256": "e2ccfbf641d80ab75c5ff371182f02bc92085fdf665d18a173f8eb1d8d2a771d",
+          "reviewedEntryCount": 2,
+          "reviewedEntryIdsSha256": "bdb4f9a206fdd888624f3cc85e87b21d98954ff39cf32a9860c2542b12b6f87d"
         },
         "idioms": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "bf6abcfb1d0ace4f5b0d146df41c1aa30b07c87b01cc13f9b0a0cf7747e39d94",
+          "reviewedBlockCount": 239,
+          "reviewedBlockIdsSha256": "e2ccfbf641d80ab75c5ff371182f02bc92085fdf665d18a173f8eb1d8d2a771d",
+          "reviewedEntryCount": 1,
+          "reviewedEntryIdsSha256": "7affe7f14bc8d74daac0c3d6d4f7a37a7cf31fde148ca3e6a09c1f17693919fe"
         }
       }
     },
@@ -1073,40 +1739,31 @@
         {
           "id": "s09e14-v01",
           "sourceBlockId": "s09e14-b00150",
-          "expression": "broke up",
+          "expression": "break up",
           "categories": [
             "phrasal verb"
           ],
           "definitionEn": "Ended a romantic relationship.",
           "equivalentEs": "rompió",
-          "reviewStatus": "reviewed"
+          "reviewStatus": "reviewed",
+          "sourceForm": "broke up"
         },
         {
           "id": "s09e14-v02",
           "sourceBlockId": "s09e14-b00178",
-          "expression": "worked out",
+          "expression": "work out",
           "categories": [
             "phrasal verb"
           ],
           "definitionEn": "Found a solution or reached a successful result.",
           "equivalentEs": "resolvió",
-          "reviewStatus": "reviewed"
+          "reviewStatus": "reviewed",
+          "sourceForm": "worked out"
         },
         {
           "id": "s09e14-v03",
-          "sourceBlockId": "s09e14-b00191",
-          "expression": "made up",
-          "categories": [
-            "phrasal verb"
-          ],
-          "definitionEn": "Invented a story or excuse; also reconciled after an argument.",
-          "equivalentEs": "inventó",
-          "reviewStatus": "reviewed"
-        },
-        {
-          "id": "s09e14-v04",
           "sourceBlockId": "s09e14-b00199",
-          "expression": "Figure out",
+          "expression": "figure out",
           "categories": [
             "phrasal verb"
           ],
@@ -1115,7 +1772,7 @@
           "reviewStatus": "reviewed"
         },
         {
-          "id": "s09e14-v05",
+          "id": "s09e14-v04",
           "sourceBlockId": "s09e14-b00222",
           "expression": "put up with",
           "categories": [
@@ -1124,17 +1781,49 @@
           "definitionEn": "Tolerate something unpleasant.",
           "equivalentEs": "soportar",
           "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e14-v05",
+          "sourceBlockId": "s09e14-b00211",
+          "expression": "hang on",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Wait briefly or remain on the line.",
+          "equivalentEs": "esperar",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e14-v06",
+          "sourceBlockId": "s09e14-b00206",
+          "expression": "come on",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "An exclamation urging someone to listen or respond.",
+          "equivalentEs": "vamos",
+          "reviewStatus": "reviewed"
         }
       ],
       "notApplicableBlockIds": [],
       "vocabularyCoverageReview": {
         "phrasalVerbs": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "bfea4820f9fce824e82c51c7a2527f34c9750831a3d2586d32008b3c8fa7d1eb",
+          "reviewedBlockCount": 256,
+          "reviewedBlockIdsSha256": "27bfda940a30055b9ea5fb5ab29544ffcb7a2399b5ad2a99dffb6df154754f88",
+          "reviewedEntryCount": 5,
+          "reviewedEntryIdsSha256": "e90e59ac088f34adbadcd08f0a6bb2846658ea9457df8974ec4f6c62e99ca4c2"
         },
         "idioms": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "bfea4820f9fce824e82c51c7a2527f34c9750831a3d2586d32008b3c8fa7d1eb",
+          "reviewedBlockCount": 256,
+          "reviewedBlockIdsSha256": "27bfda940a30055b9ea5fb5ab29544ffcb7a2399b5ad2a99dffb6df154754f88",
+          "reviewedEntryCount": 1,
+          "reviewedEntryIdsSha256": "65898a088e12721016a0a9fc81fe1f4639d5e1a5fdf2734a9e2544e9da32f52a"
         }
       }
     },
@@ -1208,17 +1897,38 @@
           "definitionEn": "Look at or examine something.",
           "equivalentEs": "echar un vistazo",
           "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e15-v07",
+          "sourceBlockId": "s09e15-b00129",
+          "expression": "come on",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "An exclamation urging someone to listen or respond.",
+          "equivalentEs": "vamos",
+          "reviewStatus": "reviewed"
         }
       ],
       "notApplicableBlockIds": [],
       "vocabularyCoverageReview": {
         "phrasalVerbs": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "a46fff89d02417f3bd10b42085ecc35f99770b4f135cc704f4e0947c904b6394",
+          "reviewedBlockCount": 247,
+          "reviewedBlockIdsSha256": "0a6f113f2cc079f4fa58ffc6ffb9aa41a0704c246263d76a441e0a1c5c94d0eb",
+          "reviewedEntryCount": 3,
+          "reviewedEntryIdsSha256": "8e0e770827f76b143dc695a35fed986a0d5d19fd21a20c98722a71f8b54cd4a3"
         },
         "idioms": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "a46fff89d02417f3bd10b42085ecc35f99770b4f135cc704f4e0947c904b6394",
+          "reviewedBlockCount": 247,
+          "reviewedBlockIdsSha256": "0a6f113f2cc079f4fa58ffc6ffb9aa41a0704c246263d76a441e0a1c5c94d0eb",
+          "reviewedEntryCount": 1,
+          "reviewedEntryIdsSha256": "178a90548e800578467b7d051e345be0f413264966601ce4b6e932da298243d7"
         }
       }
     },
@@ -1280,17 +1990,73 @@
           "definitionEn": "Think of or produce an idea or plan.",
           "equivalentEs": "ocurrírsele",
           "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e16-v06",
+          "sourceBlockId": "s09e16-b00147",
+          "expression": "hang on",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Wait briefly or remain on the line.",
+          "equivalentEs": "esperar",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e16-v07",
+          "sourceBlockId": "s09e16-b00058",
+          "expression": "come on",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "An exclamation urging someone to listen or respond.",
+          "equivalentEs": "vamos",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e16-v08",
+          "sourceBlockId": "s09e16-b00068",
+          "expression": "come over",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Visit someone at their home.",
+          "equivalentEs": "venir de visita",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e16-v09",
+          "sourceBlockId": "s09e16-b00146",
+          "expression": "go out",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Left home to socialize or go on a date.",
+          "equivalentEs": "salir con",
+          "explanationEs": "Se refiere a salir con alguien, a menudo en una cita.",
+          "reviewStatus": "reviewed",
+          "sourceForm": "went out"
         }
       ],
       "notApplicableBlockIds": [],
       "vocabularyCoverageReview": {
         "phrasalVerbs": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "fddb55f94354e0954e45873452d3d8a8acf99be63ec2103b140f1a55a8a29702",
+          "reviewedBlockCount": 235,
+          "reviewedBlockIdsSha256": "a2e1dceb9ee3d3e7b769e6b054f66aa31a36e2d088447da9b7a26c4d8b0118a6",
+          "reviewedEntryCount": 4,
+          "reviewedEntryIdsSha256": "67bdf5ea76746b05303acc16d6e3f43fe91c42c2d4e40ed9cd00890cf7db7e64"
         },
         "idioms": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "fddb55f94354e0954e45873452d3d8a8acf99be63ec2103b140f1a55a8a29702",
+          "reviewedBlockCount": 235,
+          "reviewedBlockIdsSha256": "a2e1dceb9ee3d3e7b769e6b054f66aa31a36e2d088447da9b7a26c4d8b0118a6",
+          "reviewedEntryCount": 1,
+          "reviewedEntryIdsSha256": "d5b6ac6a6b5b5bae5b53050034657932fd8980f8a3f1f5ec01cc8a52ab0daf2f"
         }
       }
     },
@@ -1349,8 +2115,20 @@
           "categories": [
             "phrasal verb"
           ],
-          "definitionEn": "Manage to finish or survive something difficult.",
-          "equivalentEs": "superar",
+          "definitionEn": "Make it through a period without something happening.",
+          "equivalentEs": "pasar esta noche sin",
+          "reviewStatus": "reviewed",
+          "sourceForm": "get through"
+        },
+        {
+          "id": "s09e17-v06",
+          "sourceBlockId": "s09e17-b00069",
+          "expression": "come on",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "An exclamation urging someone to listen or respond.",
+          "equivalentEs": "vamos",
           "reviewStatus": "reviewed"
         }
       ],
@@ -1358,11 +2136,21 @@
       "vocabularyCoverageReview": {
         "phrasalVerbs": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "30d1f28292381d2be092eb69590e2ad023640bcd3693009a3dd56920ec55400a",
+          "reviewedBlockCount": 207,
+          "reviewedBlockIdsSha256": "e5f65ab8554f44448cbaaa47d7649654872b6be9739354fac798575b4824a3ba",
+          "reviewedEntryCount": 1,
+          "reviewedEntryIdsSha256": "9553f096321434bc4730d2117c42b93c667199677f16ae798a08bc7d166414db"
         },
         "idioms": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "30d1f28292381d2be092eb69590e2ad023640bcd3693009a3dd56920ec55400a",
+          "reviewedBlockCount": 207,
+          "reviewedBlockIdsSha256": "e5f65ab8554f44448cbaaa47d7649654872b6be9739354fac798575b4824a3ba",
+          "reviewedEntryCount": 2,
+          "reviewedEntryIdsSha256": "52b1403f66a0c856c592408569f3bf694a0a8a2e5741a41332b6d9c5fba9b577"
         }
       }
     },
@@ -1395,14 +2183,15 @@
         {
           "id": "s09e18-v03",
           "sourceBlockId": "s09e18-b00048",
-          "expression": "broke up",
+          "expression": "break up",
           "categories": [
             "phrasal verb"
           ],
           "definitionEn": "Ended a romantic relationship.",
           "equivalentEs": "terminar con",
           "explanationEs": "Se refiere a poner fin a una relación.",
-          "reviewStatus": "reviewed"
+          "reviewStatus": "reviewed",
+          "sourceForm": "broke up"
         },
         {
           "id": "s09e18-v04",
@@ -1429,13 +2218,14 @@
         {
           "id": "s09e18-v06",
           "sourceBlockId": "s09e18-b00128",
-          "expression": "ran into",
+          "expression": "run into",
           "categories": [
             "phrasal verb"
           ],
           "definitionEn": "Met someone unexpectedly.",
           "equivalentEs": "se encontró con",
-          "reviewStatus": "reviewed"
+          "reviewStatus": "reviewed",
+          "sourceForm": "ran into"
         },
         {
           "id": "s09e18-v07",
@@ -1444,9 +2234,10 @@
           "categories": [
             "phrasal verb"
           ],
-          "definitionEn": "Experience a difficult situation or examine something carefully.",
+          "definitionEn": "Experience or endure a difficult situation or period.",
           "equivalentEs": "pasar por",
-          "reviewStatus": "reviewed"
+          "reviewStatus": "reviewed",
+          "sourceForm": "go through"
         },
         {
           "id": "s09e18-v08",
@@ -1458,17 +2249,60 @@
           "definitionEn": "Find a solution or reach a successful result.",
           "equivalentEs": "resolver",
           "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e18-v09",
+          "sourceBlockId": "s09e18-b00190",
+          "expression": "hang on",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Wait briefly or remain on the line.",
+          "equivalentEs": "esperar",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e18-v10",
+          "sourceBlockId": "s09e18-b00007",
+          "expression": "come on",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "An exclamation urging someone to listen or respond.",
+          "equivalentEs": "vamos",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e18-v11",
+          "sourceBlockId": "s09e18-b00109",
+          "expression": "come over",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Visit someone at their home.",
+          "equivalentEs": "venir de visita",
+          "reviewStatus": "reviewed"
         }
       ],
       "notApplicableBlockIds": [],
       "vocabularyCoverageReview": {
         "phrasalVerbs": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "07d72f7232f273fadef26a9a2a66d173f372e971568aeed03777d81b5f38b28f",
+          "reviewedBlockCount": 244,
+          "reviewedBlockIdsSha256": "8e2dc0a4bf234c64b430265fa58bc8f5d6372e890917311b5153f6ba66a75c1a",
+          "reviewedEntryCount": 9,
+          "reviewedEntryIdsSha256": "5beea46df3b65d0bc1293fc11baadf11ee95b9d9947415b85187fd21dc3bf901"
         },
         "idioms": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "07d72f7232f273fadef26a9a2a66d173f372e971568aeed03777d81b5f38b28f",
+          "reviewedBlockCount": 244,
+          "reviewedBlockIdsSha256": "8e2dc0a4bf234c64b430265fa58bc8f5d6372e890917311b5153f6ba66a75c1a",
+          "reviewedEntryCount": 2,
+          "reviewedEntryIdsSha256": "4fcf443779a0d3df237ad6bf0d6015847b760c73511a724401e2342d7c76f7ef"
         }
       }
     },
@@ -1505,9 +2339,10 @@
           "categories": [
             "phrasal verb"
           ],
-          "definitionEn": "Manage to finish or survive something difficult.",
-          "equivalentEs": "superar",
-          "reviewStatus": "reviewed"
+          "definitionEn": "Finish or complete a process or series of steps.",
+          "equivalentEs": "terminar la configuraci?n",
+          "reviewStatus": "reviewed",
+          "sourceForm": "get through"
         },
         {
           "id": "s09e19-v04",
@@ -1552,17 +2387,49 @@
           "definitionEn": "Contact someone to offer help or communicate.",
           "equivalentEs": "ponerse en contacto",
           "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e19-v08",
+          "sourceBlockId": "s09e19-b00110",
+          "expression": "hang on",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Wait briefly or remain on the line.",
+          "equivalentEs": "esperar",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e19-v09",
+          "sourceBlockId": "s09e19-b00142",
+          "expression": "come on",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "An exclamation urging someone to listen or respond.",
+          "equivalentEs": "vamos",
+          "reviewStatus": "reviewed"
         }
       ],
       "notApplicableBlockIds": [],
       "vocabularyCoverageReview": {
         "phrasalVerbs": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "736cdd5446dd15bd13b75578950bb464159189b5f13d7b8403af85fe033dcdd3",
+          "reviewedBlockCount": 261,
+          "reviewedBlockIdsSha256": "e15eff0b52aafa2a6b97999ad75df1adbee9da43d43013ecfb1d6a86cf0a51ef",
+          "reviewedEntryCount": 7,
+          "reviewedEntryIdsSha256": "b7c09da7899e472e29c2db48eeb2e843f210b27419e0c5822353345465db4d12"
         },
         "idioms": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "736cdd5446dd15bd13b75578950bb464159189b5f13d7b8403af85fe033dcdd3",
+          "reviewedBlockCount": 261,
+          "reviewedBlockIdsSha256": "e15eff0b52aafa2a6b97999ad75df1adbee9da43d43013ecfb1d6a86cf0a51ef",
+          "reviewedEntryCount": 2,
+          "reviewedEntryIdsSha256": "50077ebf5631d86a3651e331a3c999c82f840ee0778a87abbf235af1a91158ff"
         }
       }
     },
@@ -1624,17 +2491,38 @@
           "definitionEn": "Test something to see whether it works or is suitable.",
           "equivalentEs": "probar",
           "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e20-v06",
+          "sourceBlockId": "s09e20-b00030",
+          "expression": "come on",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "An exclamation urging someone to listen or respond.",
+          "equivalentEs": "vamos",
+          "reviewStatus": "reviewed"
         }
       ],
       "notApplicableBlockIds": [],
       "vocabularyCoverageReview": {
         "phrasalVerbs": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "16cec7505dd7dd159632bff9949323214741ae6b1d0c3e90c9ec5d76ca329959",
+          "reviewedBlockCount": 256,
+          "reviewedBlockIdsSha256": "9a9a105aac91f147bab76d795ca421b9f741abe171a65d2ac7003104967f7e66",
+          "reviewedEntryCount": 4,
+          "reviewedEntryIdsSha256": "4b08a0b1d6f0581b83418883a18bcadb5b696c76ef7ac8c8475a8b930623956b"
         },
         "idioms": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "16cec7505dd7dd159632bff9949323214741ae6b1d0c3e90c9ec5d76ca329959",
+          "reviewedBlockCount": 256,
+          "reviewedBlockIdsSha256": "9a9a105aac91f147bab76d795ca421b9f741abe171a65d2ac7003104967f7e66",
+          "reviewedEntryCount": 1,
+          "reviewedEntryIdsSha256": "a9aa92155faf744db874f9eae34caee85a6b3fb7695092f58917e9a2b0f983ad"
         }
       }
     },
@@ -1656,14 +2544,15 @@
         {
           "id": "s09e21-v02",
           "sourceBlockId": "s09e21-b00077",
-          "expression": "make up",
+          "expression": "make up with",
           "categories": [
             "phrasal verb"
           ],
-          "definitionEn": "Invent a story or excuse; also reconcile after an argument.",
-          "equivalentEs": "reconciliarse",
+          "definitionEn": "Become friendly again after an argument or disagreement.",
+          "equivalentEs": "reconciliarse con",
           "explanationEs": "Aquí significa poner fin a un desacuerdo.",
-          "reviewStatus": "reviewed"
+          "reviewStatus": "reviewed",
+          "sourceForm": "make up with"
         },
         {
           "id": "s09e21-v03",
@@ -1697,17 +2586,38 @@
           "definitionEn": "Tolerate something unpleasant.",
           "equivalentEs": "soportar",
           "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e21-v06",
+          "sourceBlockId": "s09e21-b00126",
+          "expression": "come on",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "An exclamation urging someone to listen or respond.",
+          "equivalentEs": "vamos",
+          "reviewStatus": "reviewed"
         }
       ],
       "notApplicableBlockIds": [],
       "vocabularyCoverageReview": {
         "phrasalVerbs": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "aace47d2ce67a1718bd16dd1e4b443ab1cd05fadf1d6c0c146f955f16322332f",
+          "reviewedBlockCount": 250,
+          "reviewedBlockIdsSha256": "6b027b8a7e07a02d7dbae5adcb97028bc4ed5153bf0b1560371960c8004a1b63",
+          "reviewedEntryCount": 5,
+          "reviewedEntryIdsSha256": "3506cb24e297b5900368930cd9a0bbb5b9da25d7e56d84fcc437e1b90930ecf3"
         },
         "idioms": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "aace47d2ce67a1718bd16dd1e4b443ab1cd05fadf1d6c0c146f955f16322332f",
+          "reviewedBlockCount": 250,
+          "reviewedBlockIdsSha256": "6b027b8a7e07a02d7dbae5adcb97028bc4ed5153bf0b1560371960c8004a1b63",
+          "reviewedEntryCount": 1,
+          "reviewedEntryIdsSha256": "c9d7a819f2c221b0ec85d9017c5badf5308143fe146fe15bf9458b15947fbf5e"
         }
       }
     },
@@ -1729,25 +2639,27 @@
         {
           "id": "s09e22-v02",
           "sourceBlockId": "s09e22-b00040",
-          "expression": "worked out",
+          "expression": "work out",
           "categories": [
             "phrasal verb"
           ],
           "definitionEn": "Found a solution or reached a successful result.",
           "equivalentEs": "resolvió",
-          "reviewStatus": "reviewed"
+          "reviewStatus": "reviewed",
+          "sourceForm": "worked out"
         },
         {
           "id": "s09e22-v03",
           "sourceBlockId": "s09e22-b00146",
-          "expression": "broke up",
+          "expression": "break up",
           "categories": [
             "phrasal verb"
           ],
           "definitionEn": "Ended a romantic relationship.",
           "equivalentEs": "terminar con",
           "explanationEs": "Se refiere a poner fin a una relación.",
-          "reviewStatus": "reviewed"
+          "reviewStatus": "reviewed",
+          "sourceForm": "broke up"
         },
         {
           "id": "s09e22-v04",
@@ -1763,23 +2675,47 @@
         {
           "id": "s09e22-v05",
           "sourceBlockId": "s09e22-b00241",
-          "expression": "turned out",
+          "expression": "turn out",
           "categories": [
             "phrasal verb"
           ],
           "definitionEn": "Developed or was discovered in a particular way.",
           "equivalentEs": "resultó",
-          "reviewStatus": "reviewed"
+          "reviewStatus": "reviewed",
+          "sourceForm": "turned out"
         },
         {
           "id": "s09e22-v06",
           "sourceBlockId": "s09e22-b00243",
-          "expression": "found out",
+          "expression": "find out",
           "categories": [
             "phrasal verb"
           ],
           "definitionEn": "Discovered information that was not known.",
           "equivalentEs": "averiguó",
+          "reviewStatus": "reviewed",
+          "sourceForm": "found out"
+        },
+        {
+          "id": "s09e22-v07",
+          "sourceBlockId": "s09e22-b00070",
+          "expression": "hang on",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Wait briefly or remain on the line.",
+          "equivalentEs": "esperar",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e22-v08",
+          "sourceBlockId": "s09e22-b00020",
+          "expression": "come on",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "An exclamation urging someone to listen or respond.",
+          "equivalentEs": "vamos",
           "reviewStatus": "reviewed"
         }
       ],
@@ -1787,11 +2723,21 @@
       "vocabularyCoverageReview": {
         "phrasalVerbs": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "4d4e5e430fea243e929872260635078a03d1a024b956ea241846f5d15e3d8515",
+          "reviewedBlockCount": 279,
+          "reviewedBlockIdsSha256": "7024e42215174399138e92c4d52df5def8da13e67fc664b4cae3850745563369",
+          "reviewedEntryCount": 6,
+          "reviewedEntryIdsSha256": "ae660e101496bc57ca30b85e7aae63513b4a88f70cd494cc4ac2940014ff72eb"
         },
         "idioms": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "4d4e5e430fea243e929872260635078a03d1a024b956ea241846f5d15e3d8515",
+          "reviewedBlockCount": 279,
+          "reviewedBlockIdsSha256": "7024e42215174399138e92c4d52df5def8da13e67fc664b4cae3850745563369",
+          "reviewedEntryCount": 1,
+          "reviewedEntryIdsSha256": "78387092689ef83ac573b5a4d70f4b2f4366d14ce7e1ad80280462654413b8b3"
         }
       }
     },
@@ -1850,21 +2796,32 @@
           "categories": [
             "phrasal verb"
           ],
-          "definitionEn": "Collect someone or something, or learn something informally.",
-          "equivalentEs": "aprender o captar",
+          "definitionEn": "Collect or retrieve a person or item from a place.",
+          "equivalentEs": "recoger",
           "explanationEs": "En este contexto significa adquirir algo de manera informal.",
-          "reviewStatus": "reviewed"
+          "reviewStatus": "reviewed",
+          "sourceForm": "pick up"
         }
       ],
       "notApplicableBlockIds": [],
       "vocabularyCoverageReview": {
         "phrasalVerbs": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "5889bb0329f3f22a66e9cf06171dee63534f002bc90cef7ef0c550067151cc37",
+          "reviewedBlockCount": 244,
+          "reviewedBlockIdsSha256": "64c2c09ea23c5a2638ec9a0634f8aff67b0c21a1a089f8e2adacc7f71f805705",
+          "reviewedEntryCount": 1,
+          "reviewedEntryIdsSha256": "536144f4a1e952bb9df5657c1011fb6aab103a724e427d82f63bee56e54f669b"
         },
         "idioms": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "5889bb0329f3f22a66e9cf06171dee63534f002bc90cef7ef0c550067151cc37",
+          "reviewedBlockCount": 244,
+          "reviewedBlockIdsSha256": "64c2c09ea23c5a2638ec9a0634f8aff67b0c21a1a089f8e2adacc7f71f805705",
+          "reviewedEntryCount": 1,
+          "reviewedEntryIdsSha256": "28b16eeab40bf3e61aedbff7c086fba066e437a5bfa1698d1d4ae83cce331a38"
         }
       }
     },
@@ -1937,17 +2894,49 @@
           "definitionEn": "Take control of something.",
           "equivalentEs": "hacerse cargo de",
           "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e24-v07",
+          "sourceBlockId": "s09e24-b00217",
+          "expression": "hang on",
+          "categories": [
+            "phrasal verb"
+          ],
+          "definitionEn": "Wait briefly or remain on the line.",
+          "equivalentEs": "esperar",
+          "reviewStatus": "reviewed"
+        },
+        {
+          "id": "s09e24-v08",
+          "sourceBlockId": "s09e24-b00015",
+          "expression": "come on",
+          "categories": [
+            "idiom"
+          ],
+          "definitionEn": "An exclamation urging someone to listen or respond.",
+          "equivalentEs": "vamos",
+          "reviewStatus": "reviewed"
         }
       ],
       "notApplicableBlockIds": [],
       "vocabularyCoverageReview": {
         "phrasalVerbs": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "4acd9d453280addd17c487f79b60a89d79e67f3dd62cf2f7dfd1b139c5e44f9e",
+          "reviewedBlockCount": 282,
+          "reviewedBlockIdsSha256": "6553cac87d3abb4d96b7ebc27fd58a700e2f252170a81004d586a2862c7a1627",
+          "reviewedEntryCount": 2,
+          "reviewedEntryIdsSha256": "fd2aea264c24bc1b38bb7d2a5498418284dc932a93a5b6bc7a54a3bb28436a90"
         },
         "idioms": {
           "reviewStatus": "reviewed",
-          "exhaustive": true
+          "exhaustive": true,
+          "sourceSha256": "4acd9d453280addd17c487f79b60a89d79e67f3dd62cf2f7dfd1b139c5e44f9e",
+          "reviewedBlockCount": 282,
+          "reviewedBlockIdsSha256": "6553cac87d3abb4d96b7ebc27fd58a700e2f252170a81004d586a2862c7a1627",
+          "reviewedEntryCount": 1,
+          "reviewedEntryIdsSha256": "48339856175cd17e6eaace061f6e9d2529ddd29900985666f79c41bb78292b54"
         }
       }
     }
