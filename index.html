@@ -778,7 +778,11 @@ function validateSeasonPackage(data, seasonNumber) {
             entry.reviewStatus !== 'reviewed' ||
             !(typeof entry.equivalentEs === 'string' && entry.equivalentEs.trim()) &&
               !(typeof entry.explanationEs === 'string' && entry.explanationEs.trim()) ||
-            !sourceBlock || !hasVocabularyExpression(sourceBlock.text, entry.expression.trim())) {
+            !sourceBlock || !hasVocabularyExpression(
+              sourceBlock.text,
+              (typeof entry.sourceForm === 'string' && entry.sourceForm.trim())
+                ? entry.sourceForm.trim() : entry.expression.trim()
+            )) {
           throw new Error(`Episode ${episode.id} has an invalid vocabulary entry`);
         }
       }

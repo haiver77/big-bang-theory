@@ -3,6 +3,7 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
+const vm = require('node:vm');
 const {
   applyLearningContent,
   createCompletenessReport,
@@ -364,6 +365,69 @@ test('canonical expressions retain an exact cited source form', () => {
     }]
   });
   assert.deepEqual(validateEpisodes([episode]), []);
+});
+
+test('browser package validation accepts an inflected source form for its canonical expression', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const validatorStart = html.indexOf('function hasVocabularyExpression');
+  const validatorEnd = html.indexOf('async function validateSeasonIntegrity', validatorStart);
+  assert.notEqual(validatorStart, -1);
+  assert.notEqual(validatorEnd, -1);
+
+  const episode = {
+    id: 's01e01',
+    season: 1,
+    episodeNumber: 1,
+    title: 'Pilot',
+    blocks: [{
+      id: 's01e01-b00001',
+      sequence: 1,
+      type: 'dialogue',
+      speaker: 'Sheldon',
+      text: 'She fell in love.'
+    }],
+    vocabulary: [{
+      id: 's01e01-v01',
+      sourceBlockId: 's01e01-b00001',
+      expression: 'fall in love',
+      sourceForm: 'fell in love',
+      categories: ['idiom'],
+      definitionEn: 'To begin to love someone.',
+      equivalentEs: 'enamorarse',
+      reviewStatus: 'reviewed'
+    }]
+  };
+  const data = {
+    schemaVersion: 3,
+    contentVersion: 3,
+    season: 1,
+    episodes: [episode]
+  };
+  const context = {
+    LEGACY_CONTENT_VERSION: 2,
+    CURRENT_CONTENT_VERSION: 3,
+    manifest: {
+      seasons: [{
+        season: 1,
+        episodeCount: 1,
+        episodes: [{
+          id: episode.id,
+          episodeNumber: episode.episodeNumber,
+          title: episode.title,
+          blockCount: episode.blocks.length,
+          dialogueBlockCount: 1,
+          vocabularyCount: episode.vocabulary.length
+        }]
+      }]
+    }
+  };
+  const browserValidators = html.slice(validatorStart, validatorEnd);
+  vm.runInNewContext(
+    `${browserValidators}\nthis.validateSeasonPackage = validateSeasonPackage;`,
+    context
+  );
+
+  assert.doesNotThrow(() => context.validateSeasonPackage(data, 1));
 });
 
 test('a shorter phrasal-verb entry cannot stand in for a distinct longer expression', () => {

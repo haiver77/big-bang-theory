@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'scene-reader-shell-v14';
+const SHELL_CACHE = 'scene-reader-shell-v15';
 const CONTENT_CACHE = 'scene-reader-content-v2';
 const APP_BASE = self.registration.scope;
 const CONTENT_BASE = new URL('content/', APP_BASE);
